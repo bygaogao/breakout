@@ -83,7 +83,17 @@ code { font: var(--regular) var(--note)/1.5 var(--mono); overflow-wrap: anywhere
 .micro,.ordinal,.kicker,.dateline { font-variant-numeric: tabular-nums }
 :focus-visible { outline: 2px solid var(--ember); outline-offset: 4px }
 .cover :focus-visible { outline-color: var(--flare) }
-#chapters:focus { outline: none }
+/* A fragment link can focus a whole chapter. Mark its title, even on long pages. */
+#chapters:focus,.chapter:focus-visible { outline: none }
+.chapter:focus-visible h2 { position: relative }
+.chapter:focus-visible h2::before {
+  content: "";
+  position: absolute;
+  inset-block: .1em;
+  left: -10px;
+  left: clamp(-1.25rem, -2.4cqi, -10px);
+  border-left: 4px solid var(--ember);
+}
 ::selection { background: #ffcfaf; color: var(--ink) }
 [hidden] { display: none !important }
 .skip:not(:focus),.sr-only,.mini span {
@@ -554,6 +564,7 @@ blockquote { border-left: 3px solid var(--flare); padding-left: clamp(.875rem, 3
   *,*::before,*::after { transition: none !important; animation: none !important; scroll-behavior: auto !important }
 }
 @media (forced-colors:active) {
+  .chapter:focus-visible h2::before { border-left-color: Highlight }
   .tab[aria-selected=true],.client-picker [aria-pressed=true],.copy-btn,.next { outline: 1px solid Highlight; outline-offset: -2px }
 }
 @media (scripting:none) {
