@@ -127,7 +127,34 @@ def check_links():
     return count
 
 
+def check_demo():
+    site = ROOT / "docs"
+    for filename in ("experience.js", "contours.js", "experience.css", "icon.svg",
+                     "dm-sans.woff2", "OFL.txt", ".nojekyll"):
+        require((site / filename).is_file(), f"Missing demo file: {filename}")
+    cases = read(site / "cases.js").split("const CASES = ", 1)
+    require(len(cases) == 2, "Missing demo cases")
+    pairs = json.loads(cases[1].strip().rstrip(";"))
+    source = read(ROOT / "tests" / "replay.md")
+    replies = re.findall(r"^> (.+)$", source, flags=re.M)[:6]
+    require([r for pair in pairs for r in pair["zh"]["drafts"]] == replies, "Demo reply drift")
+    labels = re.findall(r"^\| (?:开幕图|看板|展示架) \| [XY] \| ([XY]) \|", source, flags=re.M)
+    require(len(labels) == 3 and ["XY"[pair["skill"]] for pair in pairs] == labels, "Demo attribution")
+    for lang, page, guide in (("en", "index.html", "README.md"), ("zh", "zh.html", "README.zh-CN.md")):
+        doc = read(site / page)
+        address = re.search(r'<link rel="canonical" href="([^"]+)">', doc)
+        require(address and f"]({address.group(1)})" in read(ROOT / guide), f"{lang}: demo link")
+        picture = f"share-{lang}.png"
+        require(picture in doc and (site / picture).is_file(), f"{lang}: share card")
+        for pair in pairs:
+            answers = pair[lang]["drafts"]
+            marks = pair[lang]["highlights"]
+            require(len(answers) == len(marks) == 2 and all(m and m in r for m, r in zip(marks, answers)),
+                    f"{lang}: demo highlights")
+
+
 def check():
+    check_demo()
     files = {p.relative_to(SKILL).as_posix() for p in SKILL.rglob("*") if p.is_file()}
     required = {"SKILL.md", "agents/openai.yaml", "assets/icon.svg",
                 "references/external-review.md", "references/independent-review.md"}
@@ -202,6 +229,7 @@ def check():
     open_cases, quick = recount_open_cases()
     print(f"PASS | {len(files)} skill files | 2 guides | {check_links()} local links | MIT")
     print(f"PASS | {count} replays | {open_cases} open decisions | {quick} quick starts")
+    print("PASS | 3 interactive pairs | 6 original replies | 2 localized pages")
     print("Checks saved results only. No new model runs or independent semantic grading.")
 
 

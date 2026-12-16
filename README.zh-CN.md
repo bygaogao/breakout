@@ -1,6 +1,6 @@
 ![破局。保留上下文，跳出旧思路。](assets/cover-zh.png)
 
-**简体中文** · [英文版](README.md) · [试用](#try) · [安装](#install) · [对照结果](#evidence)
+**简体中文** · [英文版](README.md) · [三题盲测 ↗](https://designgaogao-star.github.io/breakout/zh.html) · [试用](#try) · [安装](#install)
 
 # 你想让智能体忘掉什么？
 
@@ -13,6 +13,8 @@
 ![三条路。沿用原案、改一处关键环节，或重新设计。](assets/paths-zh.png)
 
 沿用原案、只改一个关键环节，还是重新设计？原方案可以胜出，最后由你选。
+
+**[你会发出哪一份？](https://designgaogao-star.github.io/breakout/zh.html)** 三次返工，六份交付。先选稿，再揭晓哪份用了早期的「破局」。无需登录，选择只在当前页面保留。也可以[直接看对照结果](#evidence)。
 
 <a name="try" id="try"></a>
 
@@ -157,4 +159,4 @@
 
 [版本记录](CHANGELOG.zh-CN.md)　·　[切换至英文](README.md)　·　[许可协议](LICENSE)
 
-© 2026 GAOGAO。本项目原创的技能、代码、文档、测试案例、图标、插图和动图均采用 MIT 许可。
+© 2026 GAOGAO。本项目原创的技能、代码、文档、测试案例、图标、插图和动图均采用 MIT 许可。互动页使用的 DM Sans 字体遵循[开放字体许可](docs/OFL.txt)。

@@ -1,6 +1,6 @@
 ![Breakout. Keep the context. Break the pattern.](assets/cover.png)
 
-**English** · [简体中文](README.zh-CN.md) · [Try it](#try) · [Install](#install) · [Results](#evidence)
+**English** · [简体中文](README.zh-CN.md) · [Blind test ↗](https://designgaogao-star.github.io/breakout/) · [Try it](#try) · [Install](#install)
 
 # What do you wish your agent would forget?
 
@@ -13,6 +13,8 @@ Breakout is an agent skill for that moment. Call it in the conversation you alre
 ![Three ways forward. Keep the plan, change one part or redesign.](assets/paths-en.png)
 
 Keep the plan, change one part or redesign. You get the last word, even when your agent recommends something else.
+
+**[Which reply would you send?](https://designgaogao-star.github.io/breakout/)** Pick from three pairs of drafts before seeing which used an early version of Breakout. No sign-in. Your choices stay in the tab. [Read the results](#evidence).
 
 <a name="try" id="try"></a>
 
@@ -157,4 +159,4 @@ Then you can erase the word you just typed.
 
 [v0.1.0-alpha.1](https://github.com/designgaogao-star/breakout/releases/tag/v0.1.0-alpha.1)　·　[简体中文](README.zh-CN.md)　·　[MIT license](LICENSE)
 
-Copyright (c) 2026 GAOGAO. The MIT license covers the original skill, code, documentation, test cases, icon, illustrations and animations.
+Copyright (c) 2026 GAOGAO. The MIT license covers the original skill, code, documentation, test cases, icon, illustrations and animations. The demo's DM Sans font is distributed under the [SIL Open Font License](docs/OFL.txt).
