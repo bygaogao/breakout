@@ -19,8 +19,10 @@
 
 <p>
   <picture>
-    <source media="(max-width: 639px)" srcset="assets/thread-zh-compact.png">
-    <img src="assets/thread-zh.png" alt="橙线经过三个固定点，再穿出回环。保留决定，重审假设。">
+    <source media="(max-width: 639px) and (prefers-reduced-motion: reduce)" srcset="assets/thread-zh-compact.png">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/thread-zh.png">
+    <source media="(max-width: 639px)" srcset="assets/thread-zh-compact.gif">
+    <img src="assets/thread-zh.gif" alt="橙线经过三个固定点，再穿出回环。保留决定，重审假设。">
   </picture>
 </p>
 

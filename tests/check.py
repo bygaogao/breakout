@@ -206,7 +206,7 @@ def check_guide_art(md, lang):
     cover = "cover-zh.png" if lang == "zh" else "cover.png"
     pairs = [
         (cover, f"cover-{lang}-compact.png"),
-        (f"thread-{lang}.png", f"thread-{lang}-compact.png"),
+        (f"thread-{lang}.gif", f"thread-{lang}-compact.gif"),
         (f"paths-{lang}.gif", f"paths-{lang}-compact.gif"),
         ("keys.png", "keys-compact.png"),
         (f"summon-{lang}.gif", f"summon-{lang}-compact.gif"),
@@ -215,10 +215,21 @@ def check_guide_art(md, lang):
     require(len(pictures) == len(pairs), f"{lang}: responsive illustrations")
     for fragment, (regular, compact) in zip(pictures, pairs):
         tags = Page(fragment)
-        require([tag for tag, _ in tags.tags] == ["source", "img"], f"{lang}: picture structure")
-        source, image = tags.select("source")[0], tags.select("img")[0]
-        require(source.get("srcset") == f"assets/{compact}" and source.get("media") == "(max-width: 639px)",
-                f"{lang}: narrow version of {regular}")
+        narrow = "(max-width: 639px)"
+        expected = [(narrow, f"assets/{compact}")]
+        if regular == f"thread-{lang}.gif":
+            # Browsers use the first matching source. Reduced motion takes priority at both widths.
+            reduced = "(prefers-reduced-motion: reduce)"
+            expected = [
+                (f"{narrow} and {reduced}", f"assets/thread-{lang}-compact.png"),
+                (reduced, f"assets/thread-{lang}.png"),
+                *expected,
+            ]
+        require([tag for tag, _ in tags.tags] == ["source"] * len(expected) + ["img"],
+                f"{lang}: picture structure for {regular}")
+        sources = [(a.get("media"), a.get("srcset")) for a in tags.select("source")]
+        require(sources == expected, f"{lang}: responsive sources for {regular}")
+        image = tags.select("img")[0]
         require(image.get("src") == f"assets/{regular}" and image.get("alt", "").strip(),
                 f"{lang}: artwork or description for {regular}")
     closing = re.findall(r"^!\[[^\]\n]+\]\(assets/([^)\n]+)\)$", md, re.M)
@@ -348,8 +359,9 @@ def check():
     motion = {"coda.gif": (1600, 252)}
     for lang in ("en", "zh"):
         images[f"cover-{lang}-compact.png"] = (960, 478)
-        images[f"thread-{lang}.png"] = (1600, 700)
-        images[f"thread-{lang}-compact.png"] = (960, 568)
+        for suffix, size in (("", (1600, 700)), ("-compact", (960, 568))):
+            images[f"thread-{lang}{suffix}.png"] = size
+            motion[f"thread-{lang}{suffix}.gif"] = size
         motion[f"paths-{lang}.gif"] = (1500, 382)
         motion[f"paths-{lang}-compact.gif"] = (900, 720)
         motion[f"summon-{lang}.gif"] = (1200, 600)
@@ -420,7 +432,7 @@ def check():
     open_cases, quick = recount_open_cases()
     print(f"PASS | {len(files)} skill files | 2 guides | {check_links()} local links | MIT")
     print(f"PASS | {count} replays | {open_cases} open decisions | {quick} quick starts")
-    print(f"PASS | {len(motion)} README animations | {frames} frames | 3 animations and 4 stills per layout")
+    print(f"PASS | {len(motion)} README animations | {frames} frames | 4 animations and 3 stills by default")
     print("PASS | 4 chapters | 2 localized pages | 2 share cards | copy text and install paths")
     print("Checks saved results only. No new model runs or independent semantic grading.")
 

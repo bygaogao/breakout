@@ -19,8 +19,10 @@ Once an agent commits to a starting move, it easily gets trapped inside the orbi
 
 <p>
   <picture>
-    <source media="(max-width: 639px)" srcset="assets/thread-en-compact.png">
-    <img src="assets/thread-en.png" alt="An orange line passes through three fixed points and breaks out of a loop. Keep the decisions. Question the assumptions.">
+    <source media="(max-width: 639px) and (prefers-reduced-motion: reduce)" srcset="assets/thread-en-compact.png">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/thread-en.png">
+    <source media="(max-width: 639px)" srcset="assets/thread-en-compact.gif">
+    <img src="assets/thread-en.gif" alt="An orange line passes through three fixed points and breaks out of a loop. Keep the decisions. Question the assumptions.">
   </picture>
 </p>
 
