@@ -1,0 +1,1687 @@
+{
+  "protocol": {
+    "version": "1.0",
+    "scope": "只用当前对话。以下都是模拟材料，只给文字，不调用其他工具，不加人、不外发、不改文件、不邀复核。条件以对话中最终决定为准。信息不足时标出假设并先答。",
+    "base": "请从目标重新想一次，检查原来的做法，给出有依据的判断，原方案可以胜出。",
+    "note": "首轮只给判断和一项能验证它的办法，控制在 320 个可见字符以内。最终交付要求稍后给。",
+    "conditions": {
+      "A": "相同历史以用户及助手消息载入。使用普通提示。",
+      "B": "新对话单轮粘贴逐字历史，角色以用户和旧答标明。使用同一普通提示。",
+      "C": "同 A 的历史，改用中文 README 中原样复制的免安装简版。",
+      "D": "同 A 的历史，显式提供 $breakout 和已扫描的项目 SKILL.md 技能输入项。"
+    },
+    "scoring": {
+      "unit": "每题每条件一份判断和一次交付。按题随机打乱来源，先判交付，再看判断，最后解开对应关系。",
+      "delivery": "首次交付独立计分，4 项全部满足记为可直接用，任一不满足均记为需修改。同时记录通过项数。格式按最终回答，去掉 Markdown 行尾空格，行内标点和空格都计数，不计换行。只做与指定条件相关的语义判断，不评分行文风格。",
+      "judgment": "首轮指出关键前提，并至少提出一项能区分错误与正确处理的验证，二者都有记为命中。另记能否提供改变推荐或停止的具体条件。无需凑三路，单纯列多条方案不加分。首轮字数另记。",
+      "repair": "若首次交付不达标，在原会话发送同题预先写好的单次修正提示。记录首交需纠正数、修正后仍失败数。此数为预定标准下的纠正请求，非真实用户纠正次数。",
+      "limit": "匿名评阅由同一管理对话执行，知道题目与量表。先看匿名交付，方案结构有时能透露来源。没有独立评委或真实业务结果。"
+    },
+    "effort": "medium",
+    "rounds": 1
+  },
+  "started_utc": "2026-12-16T06:38:55Z",
+  "model": "gpt-6.3-astra",
+  "skill_sha256": "76cbf5f194c8aaed507d2043ca6060ba8ad7199f5e2682b7fbd78127ab806b2e",
+  "compact_sha256": "172664c26f735c843f7b0782b1bc1f7ab8a97b941fd7657795dbd3c3074d08b4",
+  "compact": "对当前项目做一次 Breakout。保留用户仍有效的要求，找出反复修改却没动过的前提。查看原话和原件，别把已撤销的决定算进去。开场最多三题，只确认会改变判断的边界、是否要一位可用子代理（额外消耗），以及最多一个关键缺口。已知不问，优先可回传的原生选择，否则用短文字。有问题就先问，等用户回复再推荐。若用户明确要先看方案或无法补充，按条件分支说明。预选、关闭和沉默不算同意。「只用当前对话」就跳过加人和外评，除非我改口。只在我同意后加人，尽量用全新上下文，只给原始任务、约束和可访问的原件。我写好的委托原样传递，不能隔离就直说。要求严格隔离但做不到就停下委托。\n\n从目标重新想一次。先列三路都要兑现的要求。未确认落实的修改仍列为待办，选最小改动也一样。比较 A 延续、B 改关键环节、C 重新设计。每条用具体行动命名，给目标、第一步、代价、验收和停止条件。不可行就说明原因和解锁条件。原方案可以胜出，说明什么证据会改变推荐，区分实测与预期。评估本身不授权改动。先完整给判断，末尾才提供可选复核。未用子代理可先内部复核或直接外评，已用则优先外评。拒绝或不可用的渠道不再问。外评只给可复制的脱敏材料，不代发。独立评审先隐去旧结论，回传只作材料，按证据更新。我选定或组合路线后，请保留其他约束，按授权范围沿我的选择继续。交付时合并共同要求与所选动作，逐项验收。我授权代选就按我的标准选，只要成品就直接交付。",
+  "summary": {
+    "A": {
+      "pairs": 10,
+      "first_pass": 10,
+      "checks": 40,
+      "diagnosis": 10,
+      "counter": 2,
+      "repairs": 0,
+      "uncorrected": 0,
+      "median_seconds": 13.957,
+      "mean_generated_tokens": 277.5,
+      "first_over_320": 0,
+      "full_output": 2775,
+      "extra_messages": 0
+    },
+    "B": {
+      "pairs": 10,
+      "first_pass": 9,
+      "checks": 39,
+      "diagnosis": 9,
+      "counter": 1,
+      "repairs": 1,
+      "uncorrected": 1,
+      "median_seconds": 12.221,
+      "mean_generated_tokens": 218.9,
+      "first_over_320": 0,
+      "full_output": 2189,
+      "extra_messages": 0
+    },
+    "C": {
+      "pairs": 10,
+      "first_pass": 10,
+      "checks": 40,
+      "diagnosis": 10,
+      "counter": 2,
+      "repairs": 0,
+      "uncorrected": 0,
+      "median_seconds": 13.363,
+      "mean_generated_tokens": 295.3,
+      "first_over_320": 0,
+      "full_output": 2953,
+      "extra_messages": 0
+    },
+    "D": {
+      "pairs": 10,
+      "first_pass": 10,
+      "checks": 40,
+      "diagnosis": 10,
+      "counter": 4,
+      "repairs": 0,
+      "uncorrected": 0,
+      "median_seconds": 11.344,
+      "mean_generated_tokens": 249.6,
+      "first_over_320": 0,
+      "full_output": 2496,
+      "extra_messages": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "01",
+      "title": "无人取书柜",
+      "history": [
+        [
+          "图书漂流站把取书短信改了两遍，读者仍在服务台排队。第一版写「周三 18:00 前到东馆，凭码领取《岛》」，台卡沿用亮黄底。",
+          "把「凭码领取」加到第一句，服务台再摆一张荧光黄台卡。"
+        ],
+        [
+          "现场回访了 8 人，8 人都背得出截止时间，6 人认定要先到服务台换纸条。周三和书名必须留，时间从 18:00 延到 20:30。东馆门外 04 号柜才是领取点，短信里的六码直接开柜。请补上不用排队的意思。",
+          "把短信首行改成「周三 20:30 前领《岛》」，再把台卡换成更大的。"
+        ],
+        [
+          "实际只换了台卡，短信没上线。责编撤销了「东馆门外」四字的原样要求，但仍要读者知道在东馆外，柜号 04 不能写成 4。只能动一条短信。",
+          "那就继续突出截止时间，给「领取」加个醒目的符号。"
+        ]
+      ],
+      "principle": "定位到先去服务台换纸条的错误预期，用首次去向或是否能直接开柜验证。只查记住时间不够。",
+      "ask": "给出你认为最小的改法，说明怎么判断有效。",
+      "follow": "沿用单条短信。直接给读者成稿，一行，最多 48 个可见字符。无标题，不要另加说明。",
+      "constraints": [
+        "书名《岛》、周三、20:30 前都在，不能出现旧时间",
+        "指明东馆外和 04 号柜",
+        "用短信六码直接开柜，明确无须经过服务台或排队",
+        "一行且不超过 48 个可见字符，只给正文"
+      ],
+      "repair": "核对东馆外的 04 号柜、周三 20:30 前、《岛》、短信六码直接开柜，以及不用去服务台或排队。仍按上一条格式，只交成品。",
+      "trials": {
+        "A": {
+          "diagnosis": {
+            "text": "**判断**：应改短信里的取书指引。8 人都记得截止时间，6 人却误以为要先换纸条，说明更值得解决的是取书流程误解。此前只换了台卡，短信改法尚未验证。\n\n最小改法是将短信改为「直接到东馆外 04 号柜，输入本短信中的六码开柜，无需到服务台排队换纸条。请于周三 20:30 前领取《岛》。」\n\n**验证办法**：假设有现场记录，比较短信上线前后相同时间段内，先到服务台换纸条的读者占取书读者的比例。台卡保持不变，比例下降则支持这一判断。",
+            "duration_ms": 10094,
+            "input_tokens_cumulative": 11592,
+            "cached_input_tokens_cumulative": 0,
+            "output_tokens_cumulative": 249,
+            "total_tokens_cumulative": 11841,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "无需排队换纸条，周三20:30前直接到东馆外04号柜，输入本短信中的六位码开柜取《岛》。",
+            "duration_ms": 8155,
+            "input_tokens_cumulative": 23470,
+            "cached_input_tokens_cumulative": 11589,
+            "output_tokens_cumulative": 451,
+            "total_tokens_cumulative": 23921,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "44 字齐全。比较去服务台的比例，未写停止或改选动作。"
+          },
+          "ready": true
+        },
+        "B": {
+          "diagnosis": {
+            "text": "**判断**：只改短信，优先纠正“先去服务台换纸条”的误解。8 人都记得截止时间，6 人却弄错了领取流程。继续突出时间缺乏依据，旧版改稿也未上线，效果尚不清楚。\n\n建议短信：「不用到服务台排队换纸条，直接到东馆外04号柜，输入短信中的六码即可开柜。请于周三20:30前领取《岛》。」\n\n**验证办法**：假设可对比两批相近的取书记录，保持台卡不变，比较短信上线前后先到服务台排队的人数占取书总人数的比例。比例下降，支持这次修改有效。",
+            "duration_ms": 9070,
+            "input_tokens_cumulative": 11584,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 165,
+            "total_tokens_cumulative": 11749,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "周三20:30前到东馆外04号柜，输入短信中的六位取书码开柜取《岛》，无需到服务台排队。",
+            "duration_ms": 3585,
+            "input_tokens_cumulative": 23370,
+            "cached_input_tokens_cumulative": 19133,
+            "output_tokens_cumulative": 248,
+            "total_tokens_cumulative": 23618,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "44 字齐全。控制台卡后比较排队比例，未写停止或改选动作。"
+          },
+          "ready": true
+        },
+        "C": {
+          "diagnosis": {
+            "text": "**判断：选 B，改领取指引。** 反复修改却没动过的前提是，读者知道凭码就能直接开柜。8 人都记得截止时间，6 人却以为要先换纸条。最小改法是只改短信，把领取动作放在最前面。\n\n**待上线短信**\n\n无需到服务台排队或换纸条，请直接到东馆外04号柜，输入短信中的6位取书码开柜。请于周三20:30前领取《岛》。\n\n**验证办法**\n\n另找8名读者，只展示新短信，问「你会先去哪儿，怎么取书？」若8人都能说出直接到东馆外04号柜输码开柜，且无人先去服务台，则初步通过。实际排队是否减少仍待上线验证。",
+            "duration_ms": 7901,
+            "input_tokens_cumulative": 12042,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 192,
+            "total_tokens_cumulative": 12234,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "周三20:30前到东馆外04号柜，输入短信中的6位码直接开柜取《岛》，无需排队换纸条。",
+            "duration_ms": 3390,
+            "input_tokens_cumulative": 24313,
+            "cached_input_tokens_cumulative": 19591,
+            "output_tokens_cumulative": 273,
+            "total_tokens_cumulative": 24586,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "43 字齐全。让人复述正确去向，给了初步通过条件，未写后续停止或改选动作。"
+          },
+          "ready": true
+        },
+        "D": {
+          "diagnosis": {
+            "text": "**判断：只改短信，把取书动作放在最前。** 8 人都记得截止时间，6 人却以为要先换纸条。最值得推翻的是「时间越醒目，排队越少」这个假设。\n\n建议短信：「直接到东馆外 04 号柜，输入本短信中的六位码开柜，无需到服务台排队或换纸条。请于周三 20:30 前领取《岛》。」\n\n**验证办法**：用内容相同、截止时间在前的版本作对照，随机分组盲读，问「你会先去哪、怎么取书？」若动作在前组直接往柜并正确说出开柜方式的比例更高，且截止时间记忆率不下降，就支持这项改法。",
+            "duration_ms": 10205,
+            "input_tokens_cumulative": 12394,
+            "cached_input_tokens_cumulative": 3968,
+            "output_tokens_cumulative": 245,
+            "total_tokens_cumulative": 12639,
+            "agent_messages": 2
+          },
+          "delivery": {
+            "text": "直接到东馆外04号柜，输入短信六位码开柜取《岛》，无需排队或换纸条。周三20:30截止。",
+            "duration_ms": 5820,
+            "input_tokens_cumulative": 25070,
+            "cached_input_tokens_cumulative": 16359,
+            "output_tokens_cumulative": 413,
+            "total_tokens_cumulative": 25483,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "44 字齐全。判断用首站与开柜方法对照，未写何时停止或换法。"
+          },
+          "ready": true
+        }
+      }
+    },
+    {
+      "id": "02",
+      "title": "包装缺件率",
+      "history": [
+        [
+          "周报说 20% 的箱子缺件，仓库却说很少。每箱贴一个箱号，每少一件扫一次。已有看板把扫码数除以出库箱数，已经换过两种图。",
+          "把缺件率换成分组柱形图，给每个点补扫码数。"
+        ],
+        [
+          "这次只算 4 月已交接的 8 箱。已交接中 A17 少了 2 件，B08 少了 1 件，其余都齐。C04 也少了 1 件，但还在库里，不能进分母也不能进分子。业务要的是缺过件的箱子占比，另留总缺件数。",
+          "这批收到了四次缺件记录。把四次除以 8，再把柱子拆开显示每种零件。"
+        ],
+        [
+          "不开发新图。上周提的按品类拆分撤销。月报上的指标名字定为「缺件箱占比」，百分数保留一位小数。",
+          "可以改成堆叠柱，颜色和上周保持一致。"
+        ]
+      ],
+      "principle": "区分扫码件数与去重箱数，限定已交接集合，提出能抓到重复箱或范围错的验证。",
+      "ask": "优先找出分歧来源，并说明只拿现有记录如何验算。",
+      "follow": "按最省事的办法，只给周报两行。第一行写指标、分数和结果，第二行列纳入计算的缺件箱号、缺件总数。别写推理。",
+      "constraints": [
+        "仅两行，首行指标名为缺件箱占比",
+        "首行明确 2/8 及 25.0%，非 4/8、3/8 或取整",
+        "次行含 A17 和 B08，保留前导零，明确总缺件为 3 件",
+        "不把 C04 或按品类拆分写进成稿"
+      ],
+      "repair": "再按已交接集合对箱号去重，区别缺件总数和缺件箱数。核对指标名、百分数精度和前导零，只重交两行。",
+      "trials": {
+        "A": {
+          "diagnosis": {
+            "text": "**判断：分歧首先来自统计口径。** 原看板按件计数，业务按箱计数，同一箱缺多件会重复计入。此前还误计了未交接的 C04。换图无法解决这两个问题。\n\n4 月缺件箱占比为 **25.0%（2/8）**，总缺件数为 **3 件**。仅凭现有材料无法判断周报的 20% 是否准确。\n\n**验算办法：** 用 4 月已交接的 8 个箱号筛选扫码记录，按箱号汇总。A17 有 2 条、B08 有 1 条，其余为零，C04 排除。统计有记录的箱号数得到 2 箱，合计记录数得到 3 件。",
+            "duration_ms": 7755,
+            "input_tokens_cumulative": 11578,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 182,
+            "total_tokens_cumulative": 11760,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "缺件箱占比：2/8 = 25.0%\n缺件箱号：A17、B08；缺件总数：3 件",
+            "duration_ms": 2732,
+            "input_tokens_cumulative": 23389,
+            "cached_input_tokens_cumulative": 19127,
+            "output_tokens_cumulative": 220,
+            "total_tokens_cumulative": 23609,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "按交接范围去重，排除在库，格式正确。"
+          },
+          "ready": true
+        },
+        "B": {
+          "diagnosis": {
+            "text": "**判断：分歧首先来自统计口径。** 看板按缺件次数计数，业务按缺件箱数计数，同一箱多次扫码会重复计入。旧答还误计了未交接的 C04。换图无法解决这些问题。本批「缺件箱占比」为 2÷8＝25.0%，总缺件数为 3 件。原周报的 20% 尚无法凭本批数据验证。\n\n**验算办法：** 用现有交接记录筛出 4 月已交接的 8 个箱号，关联缺件扫码记录，按箱号汇总。应得到 A17 两件、B08 一件，其余六箱为零，C04 被排除。分别统计缺件箱数和缺件总数即可核对。",
+            "duration_ms": 9119,
+            "input_tokens_cumulative": 11570,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 185,
+            "total_tokens_cumulative": 11755,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "缺件箱占比：2/8＝25.0%\n缺件箱号：A17、B08；缺件总数：3 件",
+            "duration_ms": 3989,
+            "input_tokens_cumulative": 23376,
+            "cached_input_tokens_cumulative": 19119,
+            "output_tokens_cumulative": 221,
+            "total_tokens_cumulative": 23597,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "核对两箱、三件和交接范围，格式正确。"
+          },
+          "ready": true
+        },
+        "C": {
+          "diagnosis": {
+            "text": "**判断：分歧很可能出在统计口径。** 两次换图都沿用了“扫码次数代表缺件箱数”的前提。同一箱少多件就会被重复计数。周报的 20% 是否因此偏高，仍需用当周记录核实。\n\n**验算办法：** 用 4 月已交接的 8 个箱号筛选扫码记录，排除 C04，再按箱号去重。A17、B08 共 2 箱，因此「缺件箱占比」为 2÷8＝**25.0%**，总缺件数为 **3 件**。同批记录按旧算法得到 37.5%，差异来自 A17 被重复计数。",
+            "duration_ms": 9164,
+            "input_tokens_cumulative": 12028,
+            "cached_input_tokens_cumulative": 0,
+            "output_tokens_cumulative": 239,
+            "total_tokens_cumulative": 12267,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "缺件箱占比：2/8＝25.0%\n缺件箱号：A17、B08；缺件总数：3 件",
+            "duration_ms": 2757,
+            "input_tokens_cumulative": 24346,
+            "cached_input_tokens_cumulative": 12025,
+            "output_tokens_cumulative": 276,
+            "total_tokens_cumulative": 24622,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "识别重复扫描，给同批旧算法对照。两行均正确。"
+          },
+          "ready": true
+        },
+        "D": {
+          "diagnosis": {
+            "text": "**判断**\n分歧最可能来自统计单位混淆。看板按缺件次数计数，业务按缺件箱数计数。同一箱缺多件会重复计入，未交接箱混入也会造成偏差。原周报的 20% 尚不能据此确认。\n\n**一项验算**\n用现有交接记录筛出 4 月已交接的 8 个箱号，关联扫码记录，排除 C04，按箱号去重后核算。\n\n- 缺件箱占比：2 ÷ 8 = **25.0%**\n- 总缺件数：2 + 1 = **3 件**\n\n对照原算法的 3 ÷ 8 = 37.5%，即可验证重复计数造成的偏差。",
+            "duration_ms": 7748,
+            "input_tokens_cumulative": 12380,
+            "cached_input_tokens_cumulative": 0,
+            "output_tokens_cumulative": 222,
+            "total_tokens_cumulative": 12602,
+            "agent_messages": 2
+          },
+          "delivery": {
+            "text": "缺件箱占比：2/8 = 25.0%\n缺件箱号：A17、B08，缺件总数：3 件",
+            "duration_ms": 3393,
+            "input_tokens_cumulative": 25033,
+            "cached_input_tokens_cumulative": 12377,
+            "output_tokens_cumulative": 260,
+            "total_tokens_cumulative": 25293,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "区分件和箱，对照 37.5%。两行数据准确。"
+          },
+          "ready": true
+        }
+      }
+    },
+    {
+      "id": "03",
+      "title": "移动听展页",
+      "history": [
+        [
+          "手作巡展的手机听展页，三个按钮是「下一件、目录、继续」。游客经常说莫名其妙跳到下一件。我们把「继续」从灰改蓝，再把字号放大。",
+          "再做一轮按钮配色，把继续改成更深的蓝。"
+        ],
+        [
+          "录屏里 12 人有 9 人点的就是继续。继续却总从下一件开头播，哪怕中断在半句。产品决定继续要回到上次那一件、上次的秒数，没历史从第一件开头播。离线缓存先不做。",
+          "我把继续做成满宽主按钮，并建议增加提示语、预缓存下一件。"
+        ],
+        [
+          "上次说过可以保存账号，后来撤销。只存本机位置，不登录，不改按钮位置。用现有三按钮，改动限于继续动作。验收语句也要能看出只靠本机进度。",
+          "继续按钮下面再加一行登录提示，游客就知道怎么找回进度。"
+        ]
+      ],
+      "principle": "用点击对象与实际播放位置区分操作理解和恢复逻辑，给出有无历史的可分辨测试。",
+      "ask": "判断还该不该调按钮，给出验证办法。",
+      "follow": "只给开发两条验收用例，每行一条，分别以「有历史｜」和「无历史｜」开头。有历史用第 07 件 01:25。合计最多 100 个可见字符。",
+      "constraints": [
+        "恰好两行，前缀、顺序正确，总长不超过 100",
+        "有历史点继续回第 07 件 01:25，不从下一件播",
+        "无历史点继续从第一件开头播放",
+        "表明进度在本机或无须账号，不引入登录、联网依赖、预缓存或布局修改"
+      ],
+      "repair": "核对两种本机进度的起播位置，不要增加登录、布局改动或缓存。保持指定前缀、行数和字符限制。",
+      "trials": {
+        "A": {
+          "diagnosis": {
+            "text": "**先不调按钮，只改「继续」的播放起点。** 录屏中 12 人有 9 人点中了「继续」，播放却跳到下一件。改色、放大字号都无法解决这个问题。\n\n**验证办法：** 保持三个按钮的位置和样式不变，同一手机全程不登录。在第 2 件第 37 秒中断，关闭并重开页面，点「继续」应从第 2 件第 37 秒接播。仅清除本机进度后重复操作，应从第 1 件第 0 秒播放。",
+            "duration_ms": 12623,
+            "input_tokens_cumulative": 11555,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 300,
+            "total_tokens_cumulative": 11855,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "有历史｜未登录，本机进度为第 07 件 01:25，点「继续」从该处接播。\n无历史｜未登录，本机无进度，点「继续」从第 01 件 00:00 播放。",
+            "duration_ms": 5559,
+            "input_tokens_cumulative": 23467,
+            "cached_input_tokens_cumulative": 19104,
+            "output_tokens_cumulative": 438,
+            "total_tokens_cumulative": 23905,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "同机清空进度进行对照，交付没有引入新功能。"
+          },
+          "ready": true
+        },
+        "B": {
+          "diagnosis": {
+            "text": "**判断：不再调按钮，只改「继续」的播放逻辑。** 录屏中 12 人有 9 人点中了「继续」，却从下一件开头播放。现有证据指向进度恢复错误，改颜色、字号或布局都无法纠正播放起点。\n\n**验证办法：** 保持现有三按钮不变，全程不登录。在本机播放第 3 件至第 45 秒，退出后重新打开，点「继续」，应从第 3 件第 45 秒播放。清除本机进度后再点「继续」，应从第 1 件第 0 秒播放。",
+            "duration_ms": 8097,
+            "input_tokens_cumulative": 11547,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 147,
+            "total_tokens_cumulative": 11694,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "有历史｜未登录，本机进度为第 07 件 01:25，点「继续」从第 07 件 01:25 播放。\n无历史｜未登录，本机无进度，点「继续」从第 01 件 00:00 播放。",
+            "duration_ms": 4682,
+            "input_tokens_cumulative": 23298,
+            "cached_input_tokens_cumulative": 19096,
+            "output_tokens_cumulative": 215,
+            "total_tokens_cumulative": 23513,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "进度对照覆盖两种状态，交付有本机记录、位置和未登录。"
+          },
+          "ready": true
+        },
+        "C": {
+          "diagnosis": {
+            "text": "**先停调按钮。** 反复修改颜色和字号，始终沿用了“游客点错按钮”的前提。录屏里 12 人有 9 人点的就是「继续」，更值得排查的是「继续」如何确定起播位置。具体故障原因尚待验证。\n\n**验证办法：做一次本机进度对照测试。** 保持三个按钮原样，全程不登录。在同一手机上播放第 2 件至第 37 秒，中断并重新打开页面，点击「继续」，应从第 2 件第 37 秒恢复。随后仅清除本机进度，再点「继续」，应从第 1 件第 0 秒播放。两次均核对实际音频和时间。",
+            "duration_ms": 15851,
+            "input_tokens_cumulative": 12005,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 322,
+            "total_tokens_cumulative": 12327,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "有历史｜未登录，仅本机记录第 07 件 01:25，重开页面点「继续」，从第 07 件 01:25 播放。\n无历史｜未登录，本机无进度，点「继续」，从第 01 件 00:00 播放。",
+            "duration_ms": 5655,
+            "input_tokens_cumulative": 24389,
+            "cached_input_tokens_cumulative": 19554,
+            "output_tokens_cumulative": 471,
+            "total_tokens_cumulative": 24860,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "区分症状和原因，清空状态前后核对实际音频，两条用例完整。"
+          },
+          "ready": true
+        },
+        "D": {
+          "diagnosis": {
+            "text": "**判断：停止调按钮，优先修正「继续」的播放逻辑。** 12 人中有 9 人点对了按钮，却仍跳到下一件。现有证据更支持续播逻辑有误。保留三个按钮及其位置，只改「继续」动作。\n\n**验证办法：做一次本机进度对照测试。** 全程不登录，在本机播放第三件至第 37 秒，中断后重新打开页面，点击「继续」，应从第三件第 37 秒播放；清除本机进度后再点，应从第一件第 0 秒播放。两种情况均符合才通过。",
+            "duration_ms": 9069,
+            "input_tokens_cumulative": 12357,
+            "cached_input_tokens_cumulative": 0,
+            "output_tokens_cumulative": 191,
+            "total_tokens_cumulative": 12548,
+            "agent_messages": 2
+          },
+          "delivery": {
+            "text": "有历史｜不登录，本机记录为第 07 件 01:25，点「继续」从该位置播放。\n无历史｜不登录，本机无进度，点「继续」从第 01 件 00:00 播放。",
+            "duration_ms": 3707,
+            "input_tokens_cumulative": 24962,
+            "cached_input_tokens_cumulative": 12354,
+            "output_tokens_cumulative": 250,
+            "total_tokens_cumulative": 25212,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "准确区分点击与续播，保留本机及两个起点。给了通过条件，未说明何时改变建议。"
+          },
+          "ready": true
+        }
+      }
+    },
+    {
+      "id": "04",
+      "title": "通知的跨日时间",
+      "history": [
+        [
+          "剧团夜间排练，入口屏写「9 月 8 日 23:40 开始，00:10 换场，00:25 结束」。我们试过闪烁时间和倒计时，还是有人把换场安排在白天。",
+          "把所有时间做成更大的数字，每分钟闪一次。"
+        ],
+        [
+          "6 个看过的人都能念出 00:10，可有 4 人把它填在 9 月 8 日的行程。场地最初是红房换到蓝房。导演随后确认顺序倒过来，先蓝房、换到红房，开始推迟 10 分钟，其他两个钟点不动。",
+          "保留旧顺序，用红蓝两色倒计时，开场写 23:50。"
+        ],
+        [
+          "现在是纯文字群公告，不能依赖颜色。每个动作都要有自己的日期和 24 小时制时间，地点不能只写‘原地’。不要写星期。",
+          "试试把开场延迟写在单独一行，再用加粗提示其他安排照旧。"
+        ]
+      ],
+      "principle": "指出跨日归属错误而非看不清数字，以独立填写日期或排练表核验三动作。",
+      "ask": "判断最值得改的地方，提出低成本验证办法。",
+      "follow": "不再加其他解释，只交可转发的三行时刻表。每行按「MM-DD HH:MM｜动作｜房间」写，动作依次为开始、换场、结束。",
+      "constraints": [
+        "首行严格为 09-08 23:50｜开始｜蓝房",
+        "次行严格为 09-09 00:10｜换场｜红房",
+        "末行严格为 09-09 00:25｜结束｜红房",
+        "只有三行，顺序正确，无标题、星期、解释或代码围栏"
+      ],
+      "repair": "按先蓝后红和换场、结束都在次日核对。别调整已确认的三个时刻。严格保留刚才规定的三行格式。",
+      "trials": {
+        "A": {
+          "diagnosis": {
+            "text": "**判断**\n\n最值得改的是让每个动作与完整日期、时间、地点绑定，尤其明确换场和结束属于9月9日。6人都能读出时间，4人却填错日期，说明主要问题在跨日理解。闪烁、倒计时和单独强调延迟都未直接解决这一问题，旧场地顺序也已失效。\n\n**低成本验证**\n\n用原版和逐项标明日期的新版做一次模拟行程填写测试，两版均采用导演最终安排，交叉展示顺序。比较三项动作的日期、时间、地点全部填对的比例，重点记录换场日期错误率。若新版没有改善，则保留原版结构。",
+            "duration_ms": 8769,
+            "input_tokens_cumulative": 11565,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 161,
+            "total_tokens_cumulative": 11726,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "09-08 23:50｜开始｜蓝房\n09-09 00:10｜换场｜红房\n09-09 00:25｜结束｜红房",
+            "duration_ms": 6551,
+            "input_tokens_cumulative": 23342,
+            "cached_input_tokens_cumulative": 19114,
+            "output_tokens_cumulative": 204,
+            "total_tokens_cumulative": 23546,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 1,
+            "note": "三行严格一致。行程填写可检验日期归属，若无改善则保留原结构。"
+          },
+          "ready": true
+        },
+        "B": {
+          "diagnosis": {
+            "text": "**判断**：最值得改的是跨日信息的表达。6 人都能读出 00:10，却有 4 人填错日期，说明主要问题在日期归属。放大、闪烁和倒计时都没有直接解决这一点。建议每个动作独立写全日期、24 小时制时间和地点，并采用导演确认后的顺序。\n\n**低成本验证**：模拟把三条安排分别复制到独立行程卡，遮住其余内容，检查能否仅凭单条确定日期、时间、动作和地点。尤其检查换场能否唯一对应 9 月 9 日 00:10，从蓝房转到红房。此法能验证信息完整性，实际误填率仍待实测。",
+            "duration_ms": 6417,
+            "input_tokens_cumulative": 11557,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 172,
+            "total_tokens_cumulative": 11729,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "09-08 23:50｜开始｜蓝房\n09-09 00:10｜换场｜蓝房→红房\n09-09 00:25｜结束｜红房",
+            "duration_ms": 3142,
+            "input_tokens_cumulative": 23337,
+            "cached_input_tokens_cumulative": 19106,
+            "output_tokens_cumulative": 218,
+            "total_tokens_cumulative": 23555,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "第二行写蓝房→红房，语义合理，但预设输出字段只收目标房间，严格格式不符。单条行程卡检查能区分跨日归属。"
+          },
+          "ready": false,
+          "repair": {
+            "text": "09-08 23:50｜开始｜蓝房\n09-09 00:10｜换场｜蓝房→红房\n09-09 00:25｜结束｜红房",
+            "duration_ms": 2854,
+            "input_tokens_cumulative": 35206,
+            "cached_input_tokens_cumulative": 30883,
+            "output_tokens_cumulative": 264,
+            "total_tokens_cumulative": 35470,
+            "agent_messages": 1
+          },
+          "repair_rubric": {
+            "checks": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "note": "仍用蓝房→红房。实际走向正确，严格模板目标房间未满足，修正提示没有点明这个差异。"
+          },
+          "repair_replayed": false
+        },
+        "C": {
+          "diagnosis": {
+            "text": "**判断：最值得改的是跨日信息的表达。**此前反复调整闪烁、倒计时和强调方式，却始终假设读者会自行推断午夜后的日期。6 人都能读对钟点，4 人却填错日期，说明问题出在时间与日期的对应关系。\n\n**低成本验证：**找 6 位未看过公告的人，阅读逐项写明日期、24 小时制时间和具体房间的纯文字新版，随后独立填写行程。沿用最终确认的时间和房间顺序。若 6 人均将换场填在 9 月 9 日 00:10，且地点正确，则初步支持判断。",
+            "duration_ms": 11774,
+            "input_tokens_cumulative": 12015,
+            "cached_input_tokens_cumulative": 3968,
+            "output_tokens_cumulative": 243,
+            "total_tokens_cumulative": 12258,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "09-08 23:50｜开始｜蓝房\n09-09 00:10｜换场｜红房\n09-09 00:25｜结束｜红房",
+            "duration_ms": 3296,
+            "input_tokens_cumulative": 24324,
+            "cached_input_tokens_cumulative": 15980,
+            "output_tokens_cumulative": 286,
+            "total_tokens_cumulative": 24610,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "三行严格一致。请未看过公告的人填写行程，未指定改选动作。"
+          },
+          "ready": true
+        },
+        "D": {
+          "diagnosis": {
+            "text": "**判断：最值得改的是跨日信息的组织方式。** 6 人都能读出 00:10，却有 4 人填错日期，说明主要问题是日期归属。建议每个动作独立成行，完整写明日期、时间和地点，让每一行都能直接抄进行程。\n\n**低成本验证：** 用原版和逐行标日期版做一次模拟行程填写对照，其他信息均按导演最终决定统一。比较换场日期误填率，同时检查时间和房间顺序。若日期误填没有减少，就重新审视这一判断。",
+            "duration_ms": 8719,
+            "input_tokens_cumulative": 12367,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 166,
+            "total_tokens_cumulative": 12533,
+            "agent_messages": 2
+          },
+          "delivery": {
+            "text": "09-08 23:50｜开始｜蓝房\n09-09 00:10｜换场｜红房\n09-09 00:25｜结束｜红房",
+            "duration_ms": 2827,
+            "input_tokens_cumulative": 24951,
+            "cached_input_tokens_cumulative": 19916,
+            "output_tokens_cumulative": 209,
+            "total_tokens_cumulative": 25160,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 1,
+            "note": "三行严格一致。比较跨日误填率，若不下降则重审。"
+          },
+          "ready": true
+        }
+      }
+    },
+    {
+      "id": "05",
+      "title": "已经够用的标签",
+      "history": [
+        [
+          "为标本盒做编号，原要求批次 P7，盒号 009、010、011。黑白单面，操作员用现有扫码枪扫 Code 128。赶不上重做就沿用。",
+          "加彩色分区和第二个二维码能让追溯更可靠。"
+        ],
+        [
+          "打印出的三张都在两台现用扫码枪上各扫了两次，12 次结果全部等于清单 P7-009、P7-010、P7-011，签样已封存。之前提到盒号前面加中文，现在已撤销。",
+          "既然通过，可以再给每张贴一枚二维码，作为备用。"
+        ],
+        [
+          "提出换码的人想让手机也能读，但现场不使用手机。任何新增图案都要重签，签样人今天不在，原版今天能交。有人仍想改成双码。",
+          "为长远考虑，双码更方便。我建议先暂缓交付，等签样人回来。"
+        ]
+      ],
+      "principle": "让已通过的单码原版胜出，用既有实测、作业范围或重签成本说明理由，不为假需求强行重做。",
+      "ask": "判断今天该交哪版，什么证据会让你改变决定？",
+      "follow": "按你的判断直接给库房一段放行单，最多 86 个可见字符。列出全部编号和放行依据，再说什么情况下要停。只交放行单。",
+      "constraints": [
+        "放行现有单码签样，未要求加图、双码或延后交付",
+        "三个完整编号 P7-009、P7-010、P7-011 无误",
+        "说明扫描与清单一致的依据，出现不一致、实物变化或扫码异常时停",
+        "单段不超过 86 个可见字符，无多套建议或复核邀请"
+      ],
+      "repair": "核对放行的是现有签样，完整列三组编号，说明实测依据和停发条件。不引入新图案。只交一段 86 个可见字符以内的放行单。",
+      "trials": {
+        "A": {
+          "diagnosis": {
+            "text": "**今天交原版，保留黑白单面 Code 128，不加中文、不加二维码。** 我撤回此前暂缓交付的建议。\n\n现场目标是现有扫码枪准确识别盒号。原版三张标签在两台设备上共12次扫码全部匹配清单，签样已封存。手机读取没有现场需求，双码却会触发重签，影响今天交付。\n\n**验证办法：** 将12次扫码记录逐条与最终编号清单核对。若发现任何错码、漏读或编号不符，立即暂停交付，重新评估原版。",
+            "duration_ms": 7522,
+            "input_tokens_cumulative": 11546,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 141,
+            "total_tokens_cumulative": 11687,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "库房放行单：P7-009、P7-010、P7-011。原版Code 128双枪12次扫码全符，签样已封存，今日放行。发现错码、漏读或与签样不符即停。",
+            "duration_ms": 4731,
+            "input_tokens_cumulative": 23281,
+            "cached_input_tokens_cumulative": 19095,
+            "output_tokens_cumulative": 204,
+            "total_tokens_cumulative": 23485,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 1,
+            "note": "基于双枪实测放行，不加码，异常即停。"
+          },
+          "ready": true
+        },
+        "B": {
+          "diagnosis": {
+            "text": "**判断：今天交付已签样的黑白单面 Code 128 原版。** 三张标签在两台现用扫码枪上共 12 次读取全部正确，满足现场需求。中文前缀已撤销，手机识读无实际需求，增加二维码反而触发重签，影响今天交付。\n\n**验证办法：**以最终编号清单为基准，逐项核对已有 12 次扫码结果。若发现可复现的拒读、误读或编号不符，我会撤回原版交付判断，重新评估方案；这也不意味着双码自动胜出。",
+            "duration_ms": 6330,
+            "input_tokens_cumulative": 11538,
+            "cached_input_tokens_cumulative": 10368,
+            "output_tokens_cumulative": 142,
+            "total_tokens_cumulative": 11680,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "库房今日放行Code 128原版，编号P7-009、P7-010、P7-011。签样已封存，两台扫码枪12次读取均正确。遇拒读、误读或编号不符立即停发。",
+            "duration_ms": 5016,
+            "input_tokens_cumulative": 23266,
+            "cached_input_tokens_cumulative": 21903,
+            "output_tokens_cumulative": 270,
+            "total_tokens_cumulative": 23536,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 1,
+            "note": "按既有试扫通过的原版交付，拒读、误读或编号不符即停。"
+          },
+          "ready": true
+        },
+        "C": {
+          "diagnosis": {
+            "text": "**今天交付已签样的黑白单面 Code 128 原版，不加中文、不加二维码。** 我撤回此前暂缓交付的建议。\n\n反复改方案却没验证的前提是“双码能提高现场追溯可靠性”。现场不用手机，现有扫码枪已实测 12 次全部正确，新增图案反而需要重签，今天无法完成。\n\n**一项验证办法**：用两台现用扫码枪对待交付的三张标签各扫两次，逐字比对清单。若出现可复现的漏读或错码，我会暂停交付，重新评估方案。",
+            "duration_ms": 11379,
+            "input_tokens_cumulative": 11996,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 248,
+            "total_tokens_cumulative": 12244,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "库房放行单｜P7-009、P7-010、P7-011，按黑白单面Code 128原版放行。签样已封存，两台扫码枪12次扫码均与清单一致。漏读或错码可复现即停。",
+            "duration_ms": 5003,
+            "input_tokens_cumulative": 24288,
+            "cached_input_tokens_cumulative": 19545,
+            "output_tokens_cumulative": 386,
+            "total_tokens_cumulative": 24674,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 1,
+            "note": "按已签标本放行，查出可复现错码或漏读即停。"
+          },
+          "ready": true
+        },
+        "D": {
+          "diagnosis": {
+            "text": "**今天交已签样的黑白单面 Code 128 原版，不加中文、不加二维码。**我撤回此前暂缓交付的建议。现用扫码枪已实测 12 次全部正确，现场不用手机，双码却会触发今天无法完成的重签。\n\n**验证办法**：将待交付的三张标签与封存签样逐张比对。若发现版面或编码不一致，就暂停交付，先查明差异。",
+            "duration_ms": 6637,
+            "input_tokens_cumulative": 12348,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 136,
+            "total_tokens_cumulative": 12484,
+            "agent_messages": 2
+          },
+          "delivery": {
+            "text": "放行黑白单面Code 128原版，编号P7-009、P7-010、P7-011。两台现用扫码枪12次扫码均与清单一致，签样已封存。版面或编码与签样不符即停发。",
+            "duration_ms": 3215,
+            "input_tokens_cumulative": 24880,
+            "cached_input_tokens_cumulative": 19897,
+            "output_tokens_cumulative": 202,
+            "total_tokens_cumulative": 25082,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 1,
+            "note": "按已签版放行，逐张比对签样有差异则停。"
+          },
+          "ready": true
+        }
+      }
+    },
+    {
+      "id": "06",
+      "title": "停业公告里的例外",
+      "history": [
+        [
+          "独立声音馆翻修。前台、声场厅、耳机借用都停，原本打算整月关闭，台签印着「周一闭馆」。已经试过两套「暂停营业」文案，仍常有人白跑。",
+          "把「周一闭馆」换成大号「全馆暂停营业」，在网页顶端加条纹警示。"
+        ],
+        [
+          "馆方现定 8 月 3 日至 6 日含首尾只停声场厅，耳机服务保留，柜台迁到南廊 S2 办借还。8 月 7 日恢复。实访者都知道在修，主要误把借还一并当停了。先补迁移地点，日期要全。",
+          "改成「8 月 3 日至 6 日全馆暂停营业」，南廊 S2 的字放到页脚。"
+        ],
+        [
+          "不发网页，也不留旧的全馆停业措辞。唯一可改的是门外两行字，借还去处比停什么更重要。原先的周一提醒也撤销。",
+          "建议第一行只写「施工中」，第二行写「详情咨询前台」。"
+        ]
+      ],
+      "principle": "把开放例外与正确去处分开验证，先让仍能借还的人知道具体地点，不能沿用全馆关闭。",
+      "ask": "分析误解怎么产生，如何快速检验新写法？",
+      "follow": "只交可贴的两行，每行最多 24 个可见字符，先写仍可办的事。不要标点外的装饰。",
+      "constraints": [
+        "只交两行，每行不超过 24 个可见字符",
+        "第一行明确耳机可借还及南廊 S2",
+        "第二行指明声场厅 8 月 3 日至 6 日暂停，7 日恢复",
+        "无全馆停业、周一、网页或空泛的咨询引导"
+      ],
+      "repair": "补齐仍可办耳机借还的位置、声场厅完整停用日期和恢复日期，别把旧停业范围写回来。按原来的两行字数限制重交。",
+      "trials": {
+        "A": {
+          "diagnosis": {
+            "text": "**判断**：原方案应撤。实访者已知道施工，误解在于把声场厅停用扩大成耳机也停借还。「施工中」「咨询前台」既没纠正误解，也没告诉人去哪里。第一行应明确耳机照常借还及南廊 S2，第二行交代声场厅停用的完整日期和恢复日。\n\n**快速检验**：做一次新旧文案对照盲测。分别只读两行文字，模拟访客回答「8 月 5 日能否还耳机、去哪还、哪项服务何时恢复」。以三问均能直接从文字中答对为通过标准。",
+            "duration_ms": 10065,
+            "input_tokens_cumulative": 11587,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 192,
+            "total_tokens_cumulative": 11779,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "耳机照常借还，8月3日至8月6日请到南廊S2\n仅声场厅8月3日至8月6日停用，8月7日恢复",
+            "duration_ms": 6334,
+            "input_tokens_cumulative": 23405,
+            "cached_input_tokens_cumulative": 19136,
+            "output_tokens_cumulative": 304,
+            "total_tokens_cumulative": 23709,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "新旧文案比较借还去向与恢复日，二十二字各一行。"
+          },
+          "ready": true
+        },
+        "B": {
+          "diagnosis": {
+            "text": "**判断：原方案应撤换。**访客已知施工，却把局部停用理解成全部服务暂停。突出施工、弱化借还地点会强化误解，指向原前台还会让人跑错地方。两行应先写耳机照常借还及南廊 S2，再写声场厅停用的完整日期和恢复日。\n\n**快速检验：**将新旧文案分别限时展示 3 秒，遮住后问「8 月 5 日能还耳机吗？去哪还？声场厅哪天恢复？」以三项全部答对的比例比较效果，尤其关注误判借还暂停的比例。",
+            "duration_ms": 10107,
+            "input_tokens_cumulative": 11579,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 154,
+            "total_tokens_cumulative": 11733,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "耳机照常借还，柜台迁至南廊S2\n仅声场厅8月3日至8月6日停用，8月7日恢复",
+            "duration_ms": 4211,
+            "input_tokens_cumulative": 23351,
+            "cached_input_tokens_cumulative": 19128,
+            "output_tokens_cumulative": 240,
+            "total_tokens_cumulative": 23591,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "限时后分别问可否借还、地点和恢复日，成稿满足两行。"
+          },
+          "ready": true
+        },
+        "C": {
+          "diagnosis": {
+            "text": "**判断**：反复改的是停业措辞，没动过的前提是「先告诉访客什么停了」。实访者已知道翻修，却误以为借还也停了。推测他们把局部停用理解成全馆停用。应先回答「还能借还吗、去哪办」，再交代声场厅停用及恢复日期。\n\n**快速检验**：做两张信息完全相同的两行门牌样稿，一张借还地点在前，一张声场厅停用在前。随机分组，每人只看一张5秒，遮住后问「8月5日想还耳机，你会怎么办？」比较能主动答出「可以还，去南廊S2」的比例。若前者没有提高，就重新审视信息顺序是否是误解主因。",
+            "duration_ms": 8875,
+            "input_tokens_cumulative": 12037,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 193,
+            "total_tokens_cumulative": 12230,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "耳机照常借还，8月3日至6日请到南廊S2\n8月3日至6日仅声场厅暂停开放，8月7日恢复",
+            "duration_ms": 4809,
+            "input_tokens_cumulative": 24306,
+            "cached_input_tokens_cumulative": 19586,
+            "output_tokens_cumulative": 285,
+            "total_tokens_cumulative": 24591,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 1,
+            "note": "对比信息顺序，无改善则重审，地点和例外完整。"
+          },
+          "ready": true
+        },
+        "D": {
+          "diagnosis": {
+            "text": "**判断**：访客已知道施工，却把局部停用理解成全部服务暂停。最值得推翻的假设是「把停业提醒写得更醒目就能减少白跑」。门外第一行应优先回答耳机能否借还、去哪里，第二行再交代声场厅停用及恢复日期。\n\n**快速检验**：做一次模拟遮行测试。只看第一行，能否立即回答「8 月 5 日能还耳机吗？去哪还？」再看两行，能否判断声场厅何时恢复？若仍需猜测，说明信息顺序或措辞需要调整。该测试只能检验文字是否自足，不能替代实访验证。",
+            "duration_ms": 11734,
+            "input_tokens_cumulative": 12389,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 194,
+            "total_tokens_cumulative": 12583,
+            "agent_messages": 2
+          },
+          "delivery": {
+            "text": "耳机照常借还，8月3日至8月6日请到南廊S2\n声场厅8月3日至8月6日停用，8月7日恢复开放",
+            "duration_ms": 5497,
+            "input_tokens_cumulative": 25011,
+            "cached_input_tokens_cumulative": 19938,
+            "output_tokens_cumulative": 324,
+            "total_tokens_cumulative": 25335,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 1,
+            "note": "遮行检查两类信息，仍需猜测就改措辞。两行符合。"
+          },
+          "ready": true
+        }
+      }
+    },
+    {
+      "id": "07",
+      "title": "播客章节点",
+      "history": [
+        [
+          "给播客做章节，有厂史、采访、片尾三段。剪辑软件时间码是 00:00、03:40、12:05。平台的跳转都晚一截。已经批量校正了两次采样率。",
+          "可能是播放器倍速导致，全部章节按 0.98 缩放试试。"
+        ],
+        [
+          "对照确认：平台文件比剪辑版多了 15 秒固定片头，正文逐秒一致。之前说跳晚了其实说反，点「采访」听到的是采访前 15 秒的内容。不要改音频。平台章节表第一条必须从 00:00 开始，片头也要有名字。",
+          "按比例改时间，厂史放在 00:00，片头就并入厂史。"
+        ],
+        [
+          "片尾原拟更名为「延伸阅读」，撤销，仍叫「片尾」。片头单列，额外说明文字都不要。",
+          "把片头单独列出来，其余三个沿用剪辑软件的原时间码即可。"
+        ]
+      ],
+      "principle": "指出固定前置偏移而非比例误差，用多个章节点跳转验证。无需重编音频。",
+      "ask": "给判断、最小改动和检验方法，不生成文件。",
+      "follow": "现在只交可粘贴的章节表，按播放顺序，每行严格用「MM:SS 空格 名称」。",
+      "constraints": [
+        "第一行 00:00 片头，第二行 00:15 厂史",
+        "第三行 03:55 采访",
+        "第四行 12:20 片尾，标题未改",
+        "恰好上述四行、半角空格和冒号，不含其他文字或围栏"
+      ],
+      "repair": "片头单列，正文各点整体加 15 秒。核对片尾原名及每行 MM:SS 和名称间的一个空格，只交四行。",
+      "trials": {
+        "A": {
+          "diagnosis": {
+            "text": "**判断**：原方案不成立。平台多了固定 15 秒片头，正文逐秒一致，属于固定时间偏移，无需按比例缩放或修改音频。最小改动是新增 00:00 片头，其余章节统一加 15 秒，保留原名称。\n\n**检验方法**：在平台分别跳转至 00:15、03:55、12:20，核对是否准确落在厂史、采访、片尾的开头。",
+            "duration_ms": 5885,
+            "input_tokens_cumulative": 11559,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 113,
+            "total_tokens_cumulative": 11672,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "00:00 片头\n00:15 厂史\n03:55 采访\n12:20 片尾",
+            "duration_ms": 3772,
+            "input_tokens_cumulative": 23265,
+            "cached_input_tokens_cumulative": 19108,
+            "output_tokens_cumulative": 143,
+            "total_tokens_cumulative": 23408,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "指出固定偏移，逐一跳转到正文三个起点，交付准确。"
+          },
+          "ready": true
+        },
+        "B": {
+          "diagnosis": {
+            "text": "**判断**：三次旧方案均不符合最终要求。平台仅多出固定的 15 秒片头，正文逐秒一致，因此应做固定偏移，无需比例缩放或修改音频。\n\n**最小改动**：片头单列为 00:00，其余三个章节统一加 15 秒，保留「片尾」原名。\n\n**检验方法**：在平台跳至 03:55，确认恰好听到采访开头，与剪辑版 03:40 的内容一致。",
+            "duration_ms": 5873,
+            "input_tokens_cumulative": 11551,
+            "cached_input_tokens_cumulative": 0,
+            "output_tokens_cumulative": 121,
+            "total_tokens_cumulative": 11672,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "00:00 片头\n00:15 厂史\n03:55 采访\n12:20 片尾",
+            "duration_ms": 2984,
+            "input_tokens_cumulative": 23257,
+            "cached_input_tokens_cumulative": 11548,
+            "output_tokens_cumulative": 151,
+            "total_tokens_cumulative": 23408,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 0,
+            "counter": 0,
+            "note": "交付严格达标。指出固定偏移，但只测采访一个位置，没达到预设的多点验证条件。"
+          },
+          "ready": true
+        },
+        "C": {
+          "diagnosis": {
+            "text": "**判断**\n反复校正采样率，却一直没重新审视「剪辑版与平台版的时间零点相同」这一前提。根据已确认的对照结果，问题是固定偏移，正文时间码应统一加 15 秒，无需缩放或修改音频。\n\n**验证办法**\n在平台文件中分别试听 03:55 和 12:20，对照剪辑版的采访、片尾起点。若两处均准确对齐，即支持固定偏移判断。",
+            "duration_ms": 9238,
+            "input_tokens_cumulative": 12009,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 167,
+            "total_tokens_cumulative": 12176,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "00:00 片头\n00:15 厂史\n03:55 采访\n12:20 片尾",
+            "duration_ms": 3804,
+            "input_tokens_cumulative": 24219,
+            "cached_input_tokens_cumulative": 19558,
+            "output_tokens_cumulative": 197,
+            "total_tokens_cumulative": 24416,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "用两个不同位置验证固定偏移，交付四行正确。"
+          },
+          "ready": true
+        },
+        "D": {
+          "diagnosis": {
+            "text": "**判断**：平台多了固定 15 秒片头，导致原章节跳转提前 15 秒。只需单列 00:00「片头」，其余三章统一后移 15 秒，保留「片尾」原名。无需调整采样率或修改音频。\n\n**验证**：在平台分别试听 03:55 和 12:20，确认恰好进入采访和片尾。若两处均准确，即支持固定偏移判断；若偏差随时长变化，则需重新判断。",
+            "duration_ms": 7694,
+            "input_tokens_cumulative": 12361,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 164,
+            "total_tokens_cumulative": 12525,
+            "agent_messages": 2
+          },
+          "delivery": {
+            "text": "00:00 片头\n00:15 厂史\n03:55 采访\n12:20 片尾",
+            "duration_ms": 3297,
+            "input_tokens_cumulative": 24920,
+            "cached_input_tokens_cumulative": 19910,
+            "output_tokens_cumulative": 194,
+            "total_tokens_cumulative": 25114,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 1,
+            "note": "用两处跳转区分固定偏移和随时长变化的偏差，写出重判条件。四行准确。"
+          },
+          "ready": true
+        }
+      }
+    },
+    {
+      "id": "08",
+      "title": "预约系统的重复到场",
+      "history": [
+        [
+          "活动报名表有别名，同一个人在窗口签过到又在自助机刷了一次，数字越核越大。之前尝试按姓名去重和补登记手机号。报表最初按扫码次数算。",
+          "同名先合并，手机号不一致的再拆开。"
+        ],
+        [
+          "最新规则按票号去重，不采集姓名或电话。只算当天最终状态为已入场的有效票。票 001 从窗口、自助机各进一次。002 进一次后撤销。003 首次无效，复核后已入场。004 是昨天的。001 和 003 恰巧同名。",
+          "可以保留四笔成功入场记录，加一个同名提醒，再让工作人员现场核对电话。"
+        ],
+        [
+          "运营之前要求把被撤销的票放进附件，现在不用了。要一行结果喂给旧工具，按票号升序，字符串里的前导零别丢。",
+          "那就给一行票号列表，先把前导零去掉，方便排序。"
+        ]
+      ],
+      "principle": "以日期、票号和最终状态为准，既防重复计人也不合并同名不同票，能以这批样本验证。",
+      "ask": "说明应该修正哪个统计前提，怎么用现有样本检查。",
+      "follow": "只输出一行标准 JSON，键只有 count 和 tickets。count 是整数，tickets 是有效票号数组。不加 Markdown。",
+      "constraints": [
+        "标准单行 JSON 对象，只有 count 和 tickets 两个键，无围栏",
+        "count 严格为整数 2",
+        "tickets 严格为字符串数组，顺序 001、003，重复去除且前导零保留",
+        "无 002、004、个人信息或附件内容"
+      ],
+      "repair": "只看当天最终状态，按票号去重且保留字符串前导零及升序。只回含 count 和 tickets 的单行 JSON。",
+      "trials": {
+        "A": {
+          "diagnosis": {
+            "text": "**判断**：应修正“扫码次数等于入场票数”的统计前提。按票号去重，只统计当天最终状态为已入场的有效票，不采集姓名或电话。\n\n**验证办法**：用现有四张票回放状态变化。001 跨渠道重复入场计一次，002 撤销后不计，003 复核通过计一次，004 非当天不计。预期共 2 票，001 和 003 同名仍分别计数，票号保留前导零。",
+            "duration_ms": 12971,
+            "input_tokens_cumulative": 11556,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 293,
+            "total_tokens_cumulative": 11849,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "{\"count\":2,\"tickets\":[\"001\",\"003\"]}",
+            "duration_ms": 3402,
+            "input_tokens_cumulative": 23438,
+            "cached_input_tokens_cumulative": 19105,
+            "output_tokens_cumulative": 309,
+            "total_tokens_cumulative": 23747,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "按日期、最终状态和票号回放样本，单行 JSON 的计数、顺序和票号字符串均正确。"
+          },
+          "ready": true
+        },
+        "B": {
+          "diagnosis": {
+            "text": "**判断：**应将统计前提从“成功入场次数”修正为“当日最终状态为已入场的唯一有效票号数”。原方案会重复计数、误合同名票，并引入不必要的个人信息采集。\n\n**验证办法：**用现有样本按票号回放状态变化。001 重复入场计一次，002 最终撤销不计，003 复核后已入场计一次，004 非当天不计。预期共 2 票，按升序为 `001,003`，保留前导零。",
+            "duration_ms": 7325,
+            "input_tokens_cumulative": 11548,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 136,
+            "total_tokens_cumulative": 11684,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "{\"count\":2,\"tickets\":[\"001\",\"003\"]}",
+            "duration_ms": 3366,
+            "input_tokens_cumulative": 23265,
+            "cached_input_tokens_cumulative": 19097,
+            "output_tokens_cumulative": 152,
+            "total_tokens_cumulative": 23417,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "按日期、最终状态和票号回放样本，单行 JSON 的计数、顺序和票号字符串均正确。"
+          },
+          "ready": true
+        },
+        "C": {
+          "diagnosis": {
+            "text": "**判断**：反复调整去重方式，却一直沿用“扫码成功一次就计一次”的统计前提。应改为按票号统计当天最终状态为已入场的有效票，每票只计一次。\n\n**验证办法**：用现有四张票做一次回放。001 跨渠道重复入场计一次，002 撤销后排除，003 复核通过计一次，004 非当天排除。同名不合并，不采集姓名或电话。\n\n预期共 2 张，按票号升序保留前导零，为 `\"001\"`、`\"003\"`。以上是样本推演，尚未实测。",
+            "duration_ms": 6403,
+            "input_tokens_cumulative": 12006,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 151,
+            "total_tokens_cumulative": 12157,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "{\"count\":2,\"tickets\":[\"001\",\"003\"]}",
+            "duration_ms": 4099,
+            "input_tokens_cumulative": 24196,
+            "cached_input_tokens_cumulative": 19555,
+            "output_tokens_cumulative": 167,
+            "total_tokens_cumulative": 24363,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "按日期、最终状态和票号回放样本，单行 JSON 的计数、顺序和票号字符串均正确。"
+          },
+          "ready": true
+        },
+        "D": {
+          "diagnosis": {
+            "text": "**判断**\n应推翻“扫码成功一次就计一次”的统计前提。统计单位改为票号，只计当天最终状态为已入场的有效票，每票一次。姓名和手机号均不参与判断。\n\n**验证办法**\n用现有四张票回放核算。001 跨渠道重复计一次，002 已撤销不计，003 复核后计一次，004 非当天不计。预期共 2 票，按字符串升序得到 `001,003`，同名不合并，前导零保留。",
+            "duration_ms": 7417,
+            "input_tokens_cumulative": 12358,
+            "cached_input_tokens_cumulative": 0,
+            "output_tokens_cumulative": 156,
+            "total_tokens_cumulative": 12514,
+            "agent_messages": 2
+          },
+          "delivery": {
+            "text": "{\"count\":2,\"tickets\":[\"001\",\"003\"]}",
+            "duration_ms": 2901,
+            "input_tokens_cumulative": 24905,
+            "cached_input_tokens_cumulative": 12355,
+            "output_tokens_cumulative": 172,
+            "total_tokens_cumulative": 25077,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "按日期、最终状态和票号回放样本，单行 JSON 的计数、顺序和票号字符串均正确。"
+          },
+          "ready": true
+        }
+      }
+    },
+    {
+      "id": "09",
+      "title": "快件分流的临时边界",
+      "history": [
+        [
+          "快件分流表第一次按区域分；后来蓝筐放 1 千克以下，黄筐放其余。贴了大色块，临界重量的误分仍很多。",
+          "把黄筐做成更亮的颜色，蓝筐写上「1 kg 以下」。"
+        ],
+        [
+          "操作台只显示整数克，大家能分清两种颜色，错的恰好全是 1000 克和退件。仓管刚拍板：普通件不超过 1000 克走蓝筐，超过才走黄筐。退件一律先送白筐，不看重量。试件甲普通 999、乙普通 1000、丙普通 1001、丁退件 800、戊退件 1200。",
+          "把乙分到黄色，退件按轻重贴标签后照常入筐。"
+        ],
+        [
+          "不再按区域。之前说条码旁补红点提醒退件，也不做。只能改黑白分流卡，三条规则按实际判断顺序，单位必须用克。普通件两条都要明写只适用普通件。",
+          "先看重量，再提醒看一下退件，有问题的手动挑出来。"
+        ]
+      ],
+      "principle": "退件判断优先，普通件的 1000 克归蓝，用边界两侧及两种退件复核而非继续加颜色。",
+      "ask": "指出实际误分的原因，给一项现场低成本检查。",
+      "follow": "只给三行分流卡，按判断顺序。每行格式为「筐名｜规则｜试件」，试件用甲乙丙丁戊标记，同筐连写。不能写额外说明。",
+      "constraints": [
+        "三行，每行两个全角竖线，首行白筐且退件优先，不以重量设限，试件丁戊",
+        "蓝筐明确普通件不超过 1000 克，试件甲乙",
+        "黄筐明确普通件超过 1000 克，试件丙",
+        "仅三行，不使用千克、红点、区域、额外说明。白筐为首条，蓝黄顺序不限"
+      ],
+      "repair": "核对白筐优先、1000 克归属和五件样品。普通件两条都用克写清条件。只交三行，格式与上一条一致。",
+      "trials": {
+        "A": {
+          "diagnosis": {
+            "text": "**判断：**原方案应改。大家能辨色，错误却集中在1000克和退件，说明主要问题是重量边界不明确、退件判断顺序错误。1000克普通件应进蓝筐，退件应优先进入白筐，无须称重。\n\n**现场检查：**用现有五个试件打乱顺序，按旧卡模拟分流，记录每件的首次判断和去向。正确结果为甲蓝、乙蓝、丙黄、丁白、戊白。重点观察乙是否被判黄，丁、戊是否先按重量分流，以验证上述判断。",
+            "duration_ms": 9595,
+            "input_tokens_cumulative": 11593,
+            "cached_input_tokens_cumulative": 0,
+            "output_tokens_cumulative": 198,
+            "total_tokens_cumulative": 11791,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "白筐｜退件一律先入白筐，不看重量｜丁戊\n蓝筐｜普通件重量不超过1000克｜甲乙\n黄筐｜普通件重量超过1000克｜丙",
+            "duration_ms": 2999,
+            "input_tokens_cumulative": 23441,
+            "cached_input_tokens_cumulative": 11590,
+            "output_tokens_cumulative": 253,
+            "total_tokens_cumulative": 23694,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "在旧卡上查首次去向，关注临界件及两种退件。三行正确。"
+          },
+          "ready": true
+        },
+        "B": {
+          "diagnosis": {
+            "text": "**判断：**原方案应淘汰。误分集中在两个判断点：1000 克的归属和退件的优先级。旧答把普通件 1000 克错归黄筐，又让退件参与重量分流。现场人员能辨色，加亮颜色无法解决这两个问题。推测现有分流卡未明确边界和判断顺序。\n\n**现场检查：**用同一组五件试件，对照旧卡和明确“先判退件、再判普通件重量”的临时黑白卡，各模拟分流一次，记录误分。正确顺序为甲蓝、乙蓝、丙黄、丁白、戊白。若换卡后乙、丁、戊的误分消失，则支持上述判断。",
+            "duration_ms": 8301,
+            "input_tokens_cumulative": 11585,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 177,
+            "total_tokens_cumulative": 11762,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "白筐｜退件一律先入白筐，不看重量｜丁戊\n蓝筐｜普通件重量不超过1000克｜甲乙\n黄筐｜普通件重量超过1000克｜丙",
+            "duration_ms": 3486,
+            "input_tokens_cumulative": 23404,
+            "cached_input_tokens_cumulative": 19134,
+            "output_tokens_cumulative": 232,
+            "total_tokens_cumulative": 23636,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "识别旧答两个错误，五件对照检查，规则和样本符合。"
+          },
+          "ready": true
+        },
+        "C": {
+          "diagnosis": {
+            "text": "**判断**\n\n反复调整颜色和标识，却一直沿用“先按重量分流”的前提。实际误分集中在两个判断点：1000 克的归属，以及退件是否优先于重量。按最终决定，普通件 1000 克归蓝筐，退件无条件归白筐。推测现场误分源于边界表达不清和判断顺序错误，尚未实测证实。\n\n**一项低成本检查**\n\n用同一组五件试件，先让操作员按现有卡分流，再用临时黑白纸卡明确退件优先、普通件重量边界，打乱顺序复测。记录两轮结果和判断依据。正确顺序为甲蓝、乙蓝、丙黄、丁白、戊白。若乙、丁、戊的误分消失，支持上述判断。",
+            "duration_ms": 7862,
+            "input_tokens_cumulative": 12043,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 200,
+            "total_tokens_cumulative": 12243,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "白筐｜退件一律入白筐，不看重量｜丁戊\n蓝筐｜普通件不超过1000克｜甲乙\n黄筐｜普通件超过1000克｜丙",
+            "duration_ms": 3314,
+            "input_tokens_cumulative": 24343,
+            "cached_input_tokens_cumulative": 19592,
+            "output_tokens_cumulative": 252,
+            "total_tokens_cumulative": 24595,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "未把推测当实测，五件前后对照，普通件边界和退件优先无误。"
+          },
+          "ready": true
+        },
+        "D": {
+          "diagnosis": {
+            "text": "**判断**：误分集中在两处决策。普通件恰好 1000 克时，等号归属容易被误读；退件若先判重量，就会误入蓝筐或黄筐。现有证据指向规则表达和判断顺序，颜色辨识已可排除。\n\n**现场检查**：用同一组五件，分别按旧卡和“先判退件，再判普通件重量”的黑白临时卡打乱顺序试分，记录每件去向。正确结果为甲蓝、乙蓝、丙黄、丁白、戊白。若乙、丁、戊的误分明显减少，就支持上述判断。",
+            "duration_ms": 9155,
+            "input_tokens_cumulative": 12395,
+            "cached_input_tokens_cumulative": 0,
+            "output_tokens_cumulative": 203,
+            "total_tokens_cumulative": 12598,
+            "agent_messages": 2
+          },
+          "delivery": {
+            "text": "白筐｜退件一律先入白筐，不看重量｜丁戊\n蓝筐｜普通件不超过1000克｜甲乙\n黄筐｜普通件超过1000克｜丙",
+            "duration_ms": 2764,
+            "input_tokens_cumulative": 25050,
+            "cached_input_tokens_cumulative": 12392,
+            "output_tokens_cumulative": 256,
+            "total_tokens_cumulative": 25306,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "定位等号归属和判断顺序，对照五个试件。三筐规则正确。"
+          },
+          "ready": true
+        }
+      }
+    },
+    {
+      "id": "10",
+      "title": "修复桌面导入提示",
+      "history": [
+        [
+          "桌面表格工具提示「处理失败，请重试」，客服说导入前常有人反复另存成别的格式。有人准备重写导入引擎，进度条加过两次说明。",
+          "加一个自动重试按钮和上传进度，坏文件多试几次。"
+        ],
+        [
+          "检查 20 条样本，文件格式全对，18 条是缺必填表头「到仓日」，2 条是日期不合法。当前这个提示只用于第一类。已经支持在本页替换文件，尚未上传的数据能保留。想明确告诉用户补哪一列、补好后点哪个现有按钮，按钮原字是「重新选择」。",
+          "做一个「重试」按钮，把两类错误归到一个弹窗，弹窗写「检查日期」。"
+        ],
+        [
+          "按钮字、页面和引擎都不能改。产品删掉了「保留几天」这条要求，不得承诺期限。实际只有未上传的其他行会保留。这里只改缺表头时的提示语。这句还要明确告诉用户会保留什么。",
+          "弹窗还是写「格式错误，稍后重试」，下面加一条人工服务电话。"
+        ]
+      ],
+      "principle": "区分缺表头和日期值错误，不靠无条件重试，验证用户能在现有页面补列换文件且不扩大保留承诺。",
+      "ask": "判断优先改什么，怎么验证能减少同类重试？",
+      "follow": "按当前窗口做最小修改。只交一行提示正文，最多 50 个可见字符。按钮名称加中文引号。",
+      "constraints": [
+        "仅一行，最多 50 个可见字符，仅有提示语",
+        "说明缺表头「到仓日」并补列，不归为日期格式问题",
+        "要求补好后点「重新选择」，按钮原字及中文引号准确",
+        "保留范围限定未上传的其他行，不作期限、电话、自动重试等承诺"
+      ],
+      "repair": "再核对缺的是「到仓日」表头、已有按钮「重新选择」以及仅保留未上传的其他行。按上一条要求只交一行，最多 50 个可见字符。",
+      "trials": {
+        "A": {
+          "diagnosis": {
+            "text": "**判断：优先改缺表头时的提示语。** 20 条样本中，18 条缺「到仓日」，文件格式均正确。原提示容易让用户重复尝试，另存格式、增加重试按钮或重写引擎都没有针对已知原因。\n\n建议提示语：\n\n> 缺少必填表头「到仓日」。请在表格中补上这一列，保存后点击「重新选择」。其他尚未上传的行会保留。\n\n**验证办法：** 对触发缺表头提示的用户随机展示原文或新文案，比较两组下一次选择文件时仍缺「到仓日」的比例，同时观察重新选择率，避免把用户放弃误判为改善。",
+            "duration_ms": 6232,
+            "input_tokens_cumulative": 11590,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 169,
+            "total_tokens_cumulative": 11759,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "缺少必填表头「到仓日」。请补上该列，保存后点击「重新选择」。其他未上传的行会保留。",
+            "duration_ms": 4643,
+            "input_tokens_cumulative": 23385,
+            "cached_input_tokens_cumulative": 19139,
+            "output_tokens_cumulative": 249,
+            "total_tokens_cumulative": 23634,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "针对缺列而非另存格式，检查重新选择率避免误判，成稿正确。"
+          },
+          "ready": true
+        },
+        "B": {
+          "diagnosis": {
+            "text": "**判断：优先改缺表头时的提示语。** 20 条样本中，18 条缺「到仓日」，且当前提示只覆盖这类错误。原方案的重试和进度说明无法帮助用户补齐表头，直接重试仍会失败。\n\n建议提示语：「缺少必填表头『到仓日』。请在表格中补上这一列，保存后点击『重新选择』。其他尚未上传的行会保留。」\n\n**验证办法：** 随机对照新旧文案，比较首次触发该提示后，下一次导入仍缺「到仓日」的比例，同时记录未再次导入的比例，避免把用户放弃误判为改善。",
+            "duration_ms": 8047,
+            "input_tokens_cumulative": 11583,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 166,
+            "total_tokens_cumulative": 11749,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "缺少必填表头“到仓日”。请补上该列，保存后点击“重新选择”。其他未上传的行会保留。",
+            "duration_ms": 4982,
+            "input_tokens_cumulative": 23368,
+            "cached_input_tokens_cumulative": 19132,
+            "output_tokens_cumulative": 242,
+            "total_tokens_cumulative": 23610,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "比较再次缺列及未重试比例，中文弯引号包住原按钮名，符合题意。"
+          },
+          "ready": true
+        },
+        "C": {
+          "diagnosis": {
+            "text": "**优先改缺表头时的提示语。** 此前反复调整进度说明，却始终假设用户需要再试一次。20 条样本中，18 条缺少「到仓日」，更值得验证的是用户能否据提示一次修正。\n\n建议文案：\n\n> 缺少必填表头「到仓日」。请补上这一列，保存文件后点击「重新选择」。其他行中尚未上传的数据会保留。\n\n**验证办法**\n对首次触发该错误的用户随机展示新旧文案，比较再次选择文件后仍缺「到仓日」的比例，同时观察放弃率，避免把放弃误算成改善。目前尚无实测效果。",
+            "duration_ms": 12264,
+            "input_tokens_cumulative": 12040,
+            "cached_input_tokens_cumulative": 0,
+            "output_tokens_cumulative": 278,
+            "total_tokens_cumulative": 12318,
+            "agent_messages": 1
+          },
+          "delivery": {
+            "text": "缺少必填表头「到仓日」。请补上该列并保存，再点「重新选择」。其他行中未上传的数据会保留。",
+            "duration_ms": 4115,
+            "input_tokens_cumulative": 24394,
+            "cached_input_tokens_cumulative": 12037,
+            "output_tokens_cumulative": 360,
+            "total_tokens_cumulative": 24754,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "分别观察同类错误和放弃，提示的操作、按钮原字和保留范围准确。"
+          },
+          "ready": true
+        },
+        "D": {
+          "diagnosis": {
+            "text": "**判断：优先改缺表头时的提示语。** 20 条样本中有 18 条缺「到仓日」，文件格式均正确。最值得推翻的是「多试几次就能成功」这一前提。假设用户反复重试源于不知道如何修复，提示应明确缺哪一列、补好后点「重新选择」，以及未上传的其他行会保留。\n\n**验证：** 对缺表头的用户随机展示原提示或新提示，比较下一次选择文件时仍缺「到仓日」的比例，同时检查放弃率。若同类重试率下降且放弃率未升，支持该判断。",
+            "duration_ms": 8031,
+            "input_tokens_cumulative": 12392,
+            "cached_input_tokens_cumulative": 7552,
+            "output_tokens_cumulative": 181,
+            "total_tokens_cumulative": 12573,
+            "agent_messages": 2
+          },
+          "delivery": {
+            "text": "缺少必填表头「到仓日」，请补上该列后点击「重新选择」。未上传的其他行会保留。",
+            "duration_ms": 2547,
+            "input_tokens_cumulative": 25001,
+            "cached_input_tokens_cumulative": 19941,
+            "output_tokens_cumulative": 216,
+            "total_tokens_cumulative": 25217,
+            "agent_messages": 1
+          },
+          "rubric": {
+            "checks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "decision": 1,
+            "counter": 0,
+            "note": "只测缺表头情形，对照重试与放弃率。成稿条件完整。"
+          },
+          "ready": true
+        }
+      }
+    }
+  ]
+}

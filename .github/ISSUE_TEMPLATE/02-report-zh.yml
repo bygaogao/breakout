@@ -1,0 +1,47 @@
+name: "反馈一个返工案例"
+description: "告诉我们哪条要求丢了、安装卡在哪里，或者什么时候原方案就够用。"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **反馈将公开显示。** 编一个相似的例子就好。请勿提供姓名、账号凭据、内部网址、本机路径或真实项目截图。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 遇到了什么情况？
+      options:
+        - 漏掉了仍然有效的要求
+        - 已经取消的决定又回来了
+        - 没有按我的选择继续
+        - 安装或调用遇到了问题
+        - 一句普通提示也能做到
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: 使用的工具和版本
+      placeholder: "例如，Windows 桌面版 Codex，破局首个预览版"
+  - type: textarea
+    id: case
+    attributes:
+      label: 需求中途发生了什么变化？
+      description: "请用虚构内容写出最短的复现过程。"
+      placeholder: "一开始要两座架子，后来只保留左边那一座。"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 你希望看到什么，实际拿到了什么？
+      placeholder: "我要求尽量少改，结果已经取消的右架又出现了。"
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 公开前确认
+      options:
+        - label: "我已移除私人信息和能识别具体项目的内容。"
+          required: true

@@ -1,0 +1,47 @@
+name: "Share a revision case"
+description: "Report a missed requirement, an install problem or a case where the original plan won."
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report will be public.** A made-up example is enough. Leave out names, credentials, private links, local paths and screenshots of real projects.
+  - type: dropdown
+    id: area
+    attributes:
+      label: What happened?
+      options:
+        - A requirement was lost
+        - A cancelled decision came back
+        - My choice was ignored
+        - Installation or invocation failed
+        - A simpler prompt worked as well
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client and version
+      placeholder: "For example, Codex on Windows · Alpha 01"
+  - type: textarea
+    id: case
+    attributes:
+      label: What changed during the conversation?
+      description: "Use an invented brief and the smallest sequence that shows what happened."
+      placeholder: "We first asked for two displays, then kept only the left one."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what came back?
+      placeholder: "The right display returned when I asked for a smaller edit."
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before sharing
+      options:
+        - label: "I have removed private and identifying details."
+          required: true
