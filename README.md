@@ -169,7 +169,7 @@ You'll pause for a second, press Backspace, and erase the word you just typed.
 
 ### A release note for the future
 
-*Pre-written in Alpha 01. Release date to be decided by the future.*
+*Written in Alpha 01 · For&nbsp;a&nbsp;day&nbsp;yet&nbsp;to&nbsp;come*
 
 > **Breakout — Final Release**
 >
