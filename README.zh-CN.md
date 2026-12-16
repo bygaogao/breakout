@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-**简体中文** · [English](README.md) · [交互单页 ↗](https://bygaogao.github.io/breakout/zh.html) · [工作原理](#how-it-works) · [安装](#install) · [试用](#try) · [终版说明](#final-release)
+**简体中文** · [English](README.md) · [交互单页&nbsp;↗](https://bygaogao.github.io/breakout/zh.html)<br>[工作原理](#how-it-works) · [安装](#install) · [试用](#try) · [终版说明](#final-release)
 
 # 你最想让 Agent 忘掉什么？
 

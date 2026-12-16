@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-**English** · [简体中文](README.zh-CN.md) · [Interactive monograph ↗](https://bygaogao.github.io/breakout/) · [How it works](#how-it-works) · [Install](#install) · [Try it](#try) · [Final release](#final-release)
+**English** · [简体中文](README.zh-CN.md) · [Interactive&nbsp;guide&nbsp;↗](https://bygaogao.github.io/breakout/)<br>[How&nbsp;it&nbsp;works](#how-it-works) · [Install](#install) · [Try&nbsp;it](#try) · [Final&nbsp;release](#final-release)
 
 # What do you wish your agent would forget?
 
