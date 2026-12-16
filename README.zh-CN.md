@@ -1,4 +1,4 @@
-![破局。留住来路，破开定式。](assets/cover-zh.png)
+![Breakout · 破局。留住来路，破开定式。](assets/cover-zh.gif)
 
 **简体中文** · [English](README.md) · [交互单页 ↗](https://bygaogao.github.io/breakout/zh.html) · [工作原理](#how-it-works) · [安装](#install) · [试用](#try) · [终版说明](#final-release)
 
@@ -12,11 +12,11 @@
 
 一旦落子，模型便很容易困在自己最初画下的轨道里：嘴上说着「你说得对」，端上来的仍是同一条死胡同的第五种写法。可真点下「新建对话」，半天磨出来的默契又得归零重讲。
 
+![一根橙线串起已经确认的决定，穿过假设打成的结。保留决定，重审假设。](assets/thread-zh.png)
+
 **Breakout（破局）** 就是为这一刻写的 Agent Skill。不必另起炉灶，就在原对话里点名唤出它——守住仍然有效的来路与约束，揪出那个历经数轮修补却从未被怀疑过的前提，为你摆出三条真正拉开了梯度的去路。
 
 平时静默无声，不占一字上下文，只在困局时登场。而在发布第一个预览版的今天，我们已经替它写好了[把自身彻底删空的那封终版说明](#final-release)。
-
-![三条去路：沿用原案、替换关键一环，或重新设计。](assets/paths-zh.png)
 
 <a name="how-it-works" id="how-it-works"></a>
 
@@ -27,6 +27,8 @@
 1. **先清底牌** —— 回溯你的原话与现有产出，剥离早已作废的旧决定，把所有「提过但还没落实」的修改锁进共同清单——哪怕你最后选了最小改动，未竟的要求也绝不会半路丢件。仅在关键边界不明时追问，至多三题，已知不问。
 2. **三路并列** —— 退回最初的目标，同时推演 **A · 沿用原案**、**B · 替换关键一环** 与 **C · 重新设计**。每条路都以具体动作命名，交出第一步、代价、最小验收测试与叫停红线。原方案依然可以胜出。
 3. **交还拍板权** —— 给出首推方案的同时，必须亮明**出现什么反例证据就该推翻这项推荐**。你可以采纳、混搭、要求派生独立视角盲审，也可以直接驳回首推——一旦你拍板，它严守你的决定直接交付，绝不劝回。
+
+![A 沿用原案，B 替换关键一环，C 重新设计。](assets/paths-zh.gif)
 
 | 工程边界 | 契约承诺 |
 | --- | --- |
@@ -55,6 +57,8 @@
 | [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/breakout/SKILL.md` | 输入 `/breakout`（建议在 `SKILL.md` 顶栏加 `disable-model-invocation: true` 关闭自动触发）。 |
 | [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/breakout/SKILL.md` | V2 输入 `@breakout`，或要求按 ID 加载 `breakout`（已装过上面两处之一可直接识别，无需重装）。 |
 
+![三种唤出方式。Codex 输入 $breakout，Claude Code 输入 /breakout，OpenCode V2 输入 @breakout。](assets/keys.png)
+
 底层指令由中文写就，Agent 会自动沿用你对话时的语言作答。
 
 <details>
@@ -75,6 +79,8 @@
 <a name="try" id="try"></a>
 
 ## 在卡住的那条对话里唤出它
+
+![在原对话输入 $breakout，先分清决定和假设。即使它推荐 B，你仍能选 A，并带上未完成的修改。](assets/summon-zh.gif)
 
 下次当某条对话改了三四轮还是别扭时，别点「新建对话」，直接在输入框里点名抛给它：
 
@@ -120,6 +126,8 @@ Breakout 从写下第一行起，走的就是相反的方向。
 
 那一天，我们少写了一句话。下一次，或许就能删掉一句。
 
+![脚手架一步步拆去，拱门和橙色的拱心石依然稳稳立着。](assets/scaffold.png)
+
 所有脚手架的宿命，都是在建筑落成的那一刻被拆去。我们希望 Breakout 就这样，一句一句做减法，**直至将自己彻底归还给空白**。
 
 也许终有一天，你又在某段漫长的对话里卡住，习惯性地敲下 `Breakout`。指尖还没落下回车，对面的 Agent 自己先停住了：
@@ -128,7 +136,7 @@ Breakout 从写下第一行起，走的就是相反的方向。
 
 那一刻，你会顿一下，然后按下退格键，把刚打好的那个词轻轻删掉。
 
-![一束发散的轨迹缓缓收束，最终化作一条橙线与一枚句点。](assets/coda.png)
+![逐字删去 Breakout，线条一根根退场，最后只剩一枚橙色句点。](assets/coda.gif)
 
 <a name="final-release" id="final-release"></a>
 

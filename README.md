@@ -1,4 +1,4 @@
-![Breakout. Keep the context. Break the pattern.](assets/cover.png)
+![Breakout. Keep the context. Break the pattern.](assets/cover-en.gif)
 
 **English** · [简体中文](README.zh-CN.md) · [Interactive monograph ↗](https://bygaogao.github.io/breakout/) · [How it works](#how-it-works) · [Install](#install) · [Try it](#try) · [Final release](#final-release)
 
@@ -12,11 +12,11 @@ You don't actually want a blank slate. Every decision you settled, every dead en
 
 Once an agent commits to a starting move, it easily gets trapped inside the orbit of its own premise—agreeing with every critique while handing back a fifth variation of the exact same dead end. Click *New chat*, and half a day of shared context evaporates.
 
+![An orange thread runs through four confirmed decisions and a knot. Keep the decisions and question the assumptions.](assets/thread-en.png)
+
 **Breakout** is an explicit-only agent skill built for that moment. Summon it inside the conversation you already have: it locks in the context that still holds, surfaces the premise that survived every patch, and lays out three genuinely distinct ways forward.
 
 Silent on normal turns, burning zero context tokens until you call its name. And on the day we shipped this first preview, we already wrote [the final release note for the day its last line is deleted](#final-release).
-
-![Three ways forward. Keep the plan, change one part or redesign.](assets/paths-en.png)
 
 <a name="how-it-works" id="how-it-works"></a>
 
@@ -27,6 +27,8 @@ When summoned, Breakout holds off all file edits and runs a strict three-step pr
 1. **Freeze the ground truth** — Reconciles your original brief against current work and feedback. Strips revoked decisions and locks every unconfirmed edit into a shared checklist—so even if you pick the smallest edit, unfinished requests never get silently dropped. Asks at most three targeted questions when a missing boundary changes the outcome; known facts are never re-asked.
 2. **Map three orthogonal routes** — Steps back to the original goal to compare **A · Keep the plan**, **B · Change one key part**, and **C · Redesign**. Every route is named as a concrete action with a first step, cost, falsifiable acceptance test, and stopping line. The current plan is allowed to win.
 3. **Return the last word** — Pairs its recommendation with the exact counter-evidence that would overturn it. Accept its pick, remix two routes, opt into an isolated fresh-eye review, or overrule it outright—once you decide, it merges the shared checklist with your call and delivers without arguing back.
+
+![A keeps the plan, B changes one key part, and C takes a new route.](assets/paths-en.gif)
 
 | Contract | Guarantee |
 | --- | --- |
@@ -55,6 +57,8 @@ Unzip the archive and place the `breakout` folder (or `skills/breakout` from a r
 | [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/breakout/SKILL.md` | `/breakout` (add `disable-model-invocation: true` below `name: breakout` in `SKILL.md` to keep it manual-only globally). |
 | [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/breakout/SKILL.md` | In V2 use `@breakout` or load skill ID `breakout` (OpenCode also discovers `~/.agents/skills` and `~/.claude/skills` automatically). |
 
+![Three ways to call Breakout. Use $breakout in Codex, /breakout in Claude Code, or @breakout in OpenCode V2.](assets/keys.png)
+
 Core instructions are authored in Chinese and instruct the agent to reply in your language.
 
 <details>
@@ -75,6 +79,8 @@ To update, move the old folder outside discovery paths, copy in the new folder, 
 <a name="try" id="try"></a>
 
 ## Summon it where you got stuck
+
+![Call $breakout in the current thread. It checks assumptions and suggests B. You choose A, and unfinished edits carry over.](assets/summon-en.gif)
 
 Next time a thread feels off after three or four rounds, skip *New chat* and call Breakout right where you are:
 
@@ -120,6 +126,8 @@ In an early self-review, Breakout proposed adding a new rule: check whether all 
 
 That day, we avoided adding one sentence. Next time, we hope to delete one.
 
+![As the scaffolding comes down, the arch and its orange keystone stand on their own.](assets/scaffold.png)
+
 Every scaffold exists for the day it can be taken down. We want Breakout to **iterate itself out of existence**, one line at a time—until nothing stands between you and a model that knows how to pause.
 
 Maybe one day you'll get stuck deep in a long thread and type `Breakout` out of habit. Before your finger hits Enter, your agent will stop on its own:
@@ -128,7 +136,7 @@ Maybe one day you'll get stuck deep in a long thread and type `Breakout` out of 
 
 You'll pause for a second, press Backspace, and erase the word you just typed.
 
-![Many trajectories converge into a single orange line and a full stop.](assets/coda.png)
+![The word Breakout is erased. The strands disappear one by one, leaving a single orange dot.](assets/coda.gif)
 
 <a name="final-release" id="final-release"></a>
 

@@ -140,6 +140,43 @@ def check_png(path, size):
         require(len(data) < 1_000_000, f"Social preview size: {path.name}")
 
 
+def check_animation(path, size):
+    """Read GIF block lengths so compressed data cannot be counted as extra frames."""
+    data = path.read_bytes()
+    require(data[:6] == b"GIF89a" and len(data) >= 14, f"GIF header: {path.name}")
+    require(struct.unpack_from("<HH", data, 6) == size, f"GIF size: {path.name}")
+
+    def palette_length(flags):
+        return 3 * (2 << (flags & 7)) if flags & 128 else 0
+
+    pos = 13 + palette_length(data[10])
+    frames, delay = 0, 0
+    while pos < len(data):
+        marker = data[pos]
+        pos += 1
+        if marker == 0x3B:
+            require(pos == len(data) and frames > 1, f"GIF timeline: {path.name}")
+            return frames
+        if marker == 0x21:
+            label = data[pos]
+            pos += 1
+            if label == 0xF9:
+                require(data[pos] == 4, f"GIF control: {path.name}")
+                delay = struct.unpack_from("<H", data, pos + 2)[0]
+        else:
+            require(marker == 0x2C and delay > 0, f"GIF frame: {path.name}")
+            x, y, w, h, flags = struct.unpack_from("<HHHHB", data, pos)
+            require(w and h and x + w <= size[0] and y + h <= size[1], f"GIF bounds: {path.name}")
+            if not frames:
+                require((w, h) == size, f"GIF poster: {path.name}")
+            pos += 9 + palette_length(flags) + 1  # descriptor, palette and minimum LZW code size
+            frames, delay = frames + 1, 0
+        while pos < len(data) and data[pos]:
+            pos += 1 + data[pos]
+        pos += 1
+    raise ValueError(f"Truncated GIF: {path.name}")
+
+
 class Page(HTMLParser):
     """Index the pre-rendered page without evaluating its scripts."""
 
@@ -279,9 +316,19 @@ def check():
     images = {
         "cover.png": (1600, 540), "cover-zh.png": (1600, 540),
         "paths-en.png": (1500, 328), "paths-zh.png": (1500, 328),
+        "thread-en.png": (1600, 500), "thread-zh.png": (1600, 500),
+        "keys.png": (1600, 368), "scaffold.png": (1600, 492),
         "release.png": (1600, 448), "social.png": (1280, 640), "coda.png": (1600, 172),
     }
-    require({f.name for f in (ROOT / "assets").iterdir()} == set(images), "Unexpected artwork")
+    motion = {"coda.gif": (1600, 252)}
+    for lang in ("en", "zh"):
+        motion[f"cover-{lang}.gif"] = (1600, 540)
+        motion[f"paths-{lang}.gif"] = (1500, 368)
+        motion[f"summon-{lang}.gif"] = (1200, 600)
+    assets = ROOT / "assets"
+    require({f.name for f in assets.iterdir()} == set(images) | set(motion), "Unexpected artwork")
+    require(not any(f.is_symlink() for f in assets.iterdir()), "Do not link artwork outside the repo")
+    frames = sum(check_animation(assets / name, size) for name, size in motion.items())
     for image, expected in images.items():
         check_png(ROOT / "assets" / image, expected)
     skill = read(SKILL / "SKILL.md")
@@ -319,9 +366,15 @@ def check():
                     f"{lang}: {project_dir} path")
         for marker in ("@breakout", "/breakout", "$breakout", "disable-model-invocation: true"):
             require(marker in md, f"{lang}: check activation instructions: {marker}")
-        cover = "cover-zh.png" if lang == "zh" else "cover.png"
-        for asset in (cover, f"paths-{lang}.png", "coda.png"):
-            require(f"(assets/{asset})" in md, f"{lang}: {asset}")
+        expected_art = [
+            f"cover-{lang}.gif", f"thread-{lang}.png", f"paths-{lang}.gif", "keys.png",
+            f"summon-{lang}.gif", "scaffold.png", "coda.gif",
+        ]
+        art = re.findall(r"^!\[[^\]\n]+\]\(assets/([^)\n]+)\)$", md, re.M)
+        require(art == expected_art, f"{lang}: artwork order, language and descriptions")
+        require("(assets/keys.png)" in personal, f"{lang}: missing invocation keys")
+        trial = md.split('name="try"')[-1].split('name="final-release"')[0]
+        require(f"(assets/summon-{lang}.gif)" in trial, f"{lang}: missing walkthrough")
         ending = md.split('name="final-release"')[-1]
         if lang == "zh":
             require("今天，我们删去了最后一行指令。" in ending and "至此，Breakout 真正完成。" in ending
@@ -341,6 +394,7 @@ def check():
     open_cases, quick = recount_open_cases()
     print(f"PASS | {len(files)} skill files | 2 guides | {check_links()} local links | MIT")
     print(f"PASS | {count} replays | {open_cases} open decisions | {quick} quick starts")
+    print(f"PASS | {len(motion)} README animations | {frames} frames | 4 animations and 3 stills per guide")
     print("PASS | 4 chapters | 2 localized pages | 2 share cards | copy text and install paths")
     print("Checks saved results only. No new model runs or independent semantic grading.")
 
