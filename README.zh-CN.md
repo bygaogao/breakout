@@ -1,4 +1,9 @@
-![Breakout · 破局。留住来路，破开定式。](assets/cover-zh.gif)
+<p>
+  <picture>
+    <source media="(max-width: 639px)" srcset="assets/cover-zh-compact.png">
+    <img src="assets/cover-zh.png" alt="Breakout　留住来路，破开定式。">
+  </picture>
+</p>
 
 **简体中文** · [English](README.md) · [交互单页 ↗](https://bygaogao.github.io/breakout/zh.html) · [工作原理](#how-it-works) · [安装](#install) · [试用](#try) · [终版说明](#final-release)
 
@@ -12,7 +17,12 @@
 
 一旦落子，模型便很容易困在自己最初画下的轨道里：嘴上说着「你说得对」，端上来的仍是同一条死胡同的第五种写法。可真点下「新建对话」，半天磨出来的默契又得归零重讲。
 
-![一根橙线串起已经确认的决定，穿过假设打成的结。保留决定，重审假设。](assets/thread-zh.png)
+<p>
+  <picture>
+    <source media="(max-width: 639px)" srcset="assets/thread-zh-compact.png">
+    <img src="assets/thread-zh.png" alt="橙线经过三个固定点，再穿出回环。保留决定，重审假设。">
+  </picture>
+</p>
 
 **Breakout（破局）** 就是为这一刻写的 Agent Skill。不必另起炉灶，就在原对话里点名唤出它——守住仍然有效的来路与约束，揪出那个历经数轮修补却从未被怀疑过的前提，为你摆出三条真正拉开了梯度的去路。
 
@@ -22,42 +32,52 @@
 
 ## 一次点名，三步破局
 
-唤出 Breakout 时，它会先按住改文件的手，在当前上下文中走完三步契约：
+唤出 **Breakout** 时，它会先按住改文件的手，在当前上下文中走完三步契约：
 
 1. **先清底牌** —— 回溯你的原话与现有产出，剥离早已作废的旧决定，把所有「提过但还没落实」的修改锁进共同清单——哪怕你最后选了最小改动，未竟的要求也绝不会半路丢件。仅在关键边界不明时追问，至多三题，已知不问。
 2. **三路并列** —— 退回最初的目标，同时推演 **A · 沿用原案**、**B · 替换关键一环** 与 **C · 重新设计**。每条路都以具体动作命名，交出第一步、代价、最小验收测试与叫停红线。原方案依然可以胜出。
 3. **交还拍板权** —— 给出首推方案的同时，必须亮明**出现什么反例证据就该推翻这项推荐**。你可以采纳、混搭、要求派生独立视角盲审，也可以直接驳回首推——一旦你拍板，它严守你的决定直接交付，绝不劝回。
 
-![A 沿用原案，B 替换关键一环，C 重新设计。](assets/paths-zh.gif)
+<p>
+  <picture>
+    <source media="(max-width: 639px)" srcset="assets/paths-zh-compact.gif">
+    <img src="assets/paths-zh.gif" alt="A 沿用原案，B 替换关键一环，C 重新设计。">
+  </picture>
+</p>
 
-| 工程边界 | 契约承诺 |
-| --- | --- |
-| **零常驻开销** | 默认关闭隐式触发（`allow_implicit_invocation: false`）。装在电脑里平时**零 Token 占用、不抢话**，仅在点名时唤醒。 |
-| **评估不越权** | 诊断与选路阶段严格只读，不擅改工程文件、不发外部请求；仅在你拍板选路后按授权范围执行。 |
-| **纯静态透明** | 全包仅 [5 个纯文本与 SVG 文件](skills/breakout/)——无执行脚本、无联网调用、无后台进程、无需额外密钥。 |
-| **可隔离盲审** | 仅经你明确同意才派生零污染子代理独立求解，或生成「先藏旧稿、后作比对」的两段式脱敏外评简报。 |
+### 工程边界与契约承诺
+
+- **零常驻开销** — 默认关闭隐式触发（`allow_implicit_invocation: false`）。装在电脑里平时**零 Token 占用、不抢话**，仅在点名时唤醒。
+- **评估不越权** — 诊断与选路阶段严格只读，不擅改工程文件、不发外部请求；仅在你拍板选路后按授权范围执行。
+- **纯静态透明** — 全包仅 [5 个纯文本与 SVG 文件](skills/breakout/)——无执行脚本、无联网调用、无后台进程、无需额外密钥。
+- **可隔离盲审** — 仅经你明确同意才派生零污染子代理独立求解，或生成「先藏旧稿、后作比对」的两段式脱敏外评简报。
 
 <a name="install" id="install"></a>
 
 ## 安装到你的电脑（一次落盘，所有项目随叫随到）
 
-你很难预料自己会在哪一个项目、哪一条对话的第几轮突然卡住。先把 Breakout 装进电脑的**个人全局技能目录**——平时在任何项目里都静默零消耗；无论哪天在哪座仓库里陷入死循环，敲下名字就能原地唤出。
+你很难预料自己会在哪一个项目、哪一条对话的第几轮突然卡住。先把 **Breakout** 装进电脑的**个人全局技能目录**——平时在任何项目里都静默零消耗；无论哪天在哪座仓库里陷入死循环，敲下名字就能原地唤出。
 
 **最快方式——直接把下面这句发给你的 Agent：**
 
 > 请读取 `https://github.com/bygaogao/breakout` 的安装说明，将 `skills/breakout` 目录下的 5 个文件安装到我电脑的个人全局技能目录（若我使用的是 Claude Code，请在安装副本 `SKILL.md` 的 `name: breakout` 下方补一行 `disable-model-invocation: true`）；若目标位置已存在同名目录，请先停下告知我。
 
-**手动全局安装：** **[下载技能压缩包](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip)**　·　[查看 5 个源文件](skills/breakout/)　·　[SHA-256 校验值](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
+**手动全局安装：** **[下载技能压缩包](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip)** · [查看 5 个源文件](skills/breakout/) · [SHA-256 校验值](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
 
 解压后取出 `breakout` 文件夹（克隆仓库则取 `skills/breakout`），放入你常用工具对应的**个人全局路径**（Windows 下 `~` 即 `C:\Users\<你的用户名>`）：
 
-| 客户端宿主 | 装进电脑的全局路径（所有项目可直接调用） | 在任意项目中如何唤出 |
-| --- | --- | --- |
-| [Codex](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/breakout/SKILL.md` | 桌面端输入 `$break` 点选条目；CLI 或 IDE 插件输入 `$breakout` 或 `/skills`。 |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/breakout/SKILL.md` | 输入 `/breakout`（建议在 `SKILL.md` 顶栏加 `disable-model-invocation: true` 关闭自动触发）。 |
-| [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/breakout/SKILL.md` | V2 输入 `@breakout`，或要求按 ID 加载 `breakout`（已装过上面两处之一可直接识别，无需重装）。 |
+**[Codex](https://learn.chatgpt.com/docs/build-skills)**　`~/.agents/skills/breakout/SKILL.md`<br>桌面端输入 `$break` 点选条目；CLI 或 IDE 插件输入 `$breakout` 或 `/skills`。
 
-![三种唤出方式。Codex 输入 $breakout，Claude Code 输入 /breakout，OpenCode V2 输入 @breakout。](assets/keys.png)
+**[Claude Code](https://code.claude.com/docs/en/skills)**　`~/.claude/skills/breakout/SKILL.md`<br>输入 `/breakout`（建议在 `SKILL.md` 顶栏加 `disable-model-invocation: true` 关闭自动触发）。
+
+**[OpenCode](https://opencode.ai/docs/skills/)**　`~/.config/opencode/skills/breakout/SKILL.md`<br>V2 输入 `@breakout`，或要求按 ID 加载 `breakout`（已装过上面两处之一可直接识别，无需重装）。
+
+<p>
+  <picture>
+    <source media="(max-width: 639px)" srcset="assets/keys-compact.png">
+    <img src="assets/keys.png" alt="三种唤出方式。Codex 输入 $breakout，Claude Code 输入 /breakout，OpenCode V2 输入 @breakout。">
+  </picture>
+</p>
 
 底层指令由中文写就，Agent 会自动沿用你对话时的语言作答。
 
@@ -66,11 +86,11 @@
 
 如果你希望把技能随某个代码仓库一起提交共享，或只想在单个空项目里隔离试用，把 `breakout` 文件夹放进**该项目根目录下**对应的隐藏目录即可（选一行落盘，新开项目会话后生效）：
 
-| 客户端宿主 | 相对单个项目根目录的路径 | 同名副本区分方式 |
-| --- | --- | --- |
-| Codex | `.agents/skills/breakout/SKILL.md` | 桌面端选择器右侧会分别标注「个人」或「项目」，悬停可核对完整路径。 |
-| Claude Code | `.claude/skills/breakout/SKILL.md` | 同样建议在副本 `SKILL.md` 的 `name: breakout` 下方加一行 `disable-model-invocation: true`。 |
-| OpenCode | `.opencode/skills/breakout/SKILL.md` | OpenCode 会同时扫描 `.agents` 与 `.claude`，同一项目内只放一份即可。 |
+**Codex**　`.agents/skills/breakout/SKILL.md`<br>桌面端选择器右侧会分别标注「个人」或「项目」，悬停可核对完整路径。
+
+**Claude Code**　`.claude/skills/breakout/SKILL.md`<br>同样建议在副本 `SKILL.md` 的 `name: breakout` 下方加一行 `disable-model-invocation: true`。
+
+**OpenCode**　`.opencode/skills/breakout/SKILL.md`<br>OpenCode 会同时扫描 `.agents` 与 `.claude`，同一项目内只放一份即可。
 
 更新版本时，先将旧目录移出扫描路径备份，再拷入新目录并按需补回宿主专属字段；移除时移走对应目录并新开会话确认即可。[查看各客户端实测兼容矩阵](tests/hosts.md)。
 
@@ -80,7 +100,12 @@
 
 ## 在卡住的那条对话里唤出它
 
-![在原对话输入 $breakout，先分清决定和假设。即使它推荐 B，你仍能选 A，并带上未完成的修改。](assets/summon-zh.gif)
+<p>
+  <picture>
+    <source media="(max-width: 639px)" srcset="assets/summon-zh-compact.gif">
+    <img src="assets/summon-zh.gif" alt="在原对话输入 $breakout，先分清决定和假设。即使它推荐 B，你仍能选 A，并带上未完成的修改。">
+  </picture>
+</p>
 
 下次当某条对话改了三四轮还是别扭时，别点「新建对话」，直接在输入框里点名抛给它：
 
@@ -110,7 +135,7 @@
 
 差异主要体现在随后三道不设字数上限的开放决策题里：完整版 Breakout **每一次（3/3）**都主动写明了足以推翻自身推荐的反例证据（普通提示为 1/3）；但在最后压缩为三行极简交接单时，更长的推演并不能自动保证零遗漏。两轮测试均为中文单次运行，样本量小，不构成普遍更准或更省时间的承诺。
 
-[完整试验设计与原始数据](tests/comparison.md)　·　[更多模拟题库](tests/cases.md)　·　[提交边界反馈](https://github.com/bygaogao/breakout/issues/new?template=02-report-zh.yml)
+[完整试验设计与原始数据](tests/comparison.md) · [更多模拟题库](tests/cases.md) · [提交边界反馈](https://github.com/bygaogao/breakout/issues/new?template=02-report-zh.yml)
 
 </details>
 
@@ -118,7 +143,7 @@
 
 世上绝大多数软件都在渴望生长：更多的功能、更长的指令、更深的依赖。
 
-Breakout 从写下第一行起，走的就是相反的方向。
+**Breakout** 从写下第一行起，走的就是相反的方向。
 
 我们也拿 Breakout 审视它自己——把同一段返工历史交给同一个模型，分别跑一次完整版、删去一条规则的版本，以及不挂任何技能的普通对话。只要某条规则拿掉之后，模型依然能稳稳守住约束、识破走偏的前提、听从你的拍板，那条规则就该退场。
 
@@ -156,6 +181,6 @@ Breakout 从写下第一行起，走的就是相反的方向。
 
 ---
 
-[版本记录](CHANGELOG.zh-CN.md)　·　[English](README.md)　·　[MIT 许可协议](LICENSE)
+[版本记录](CHANGELOG.zh-CN.md) · [English](README.md) · [MIT 许可协议](LICENSE)
 
 © 2026 GAOGAO。本项目原创的技能指令、代码、文档、评测记录与视觉图形均以 MIT 许可开源。

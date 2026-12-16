@@ -1,4 +1,9 @@
-![Breakout. Keep the context. Break the pattern.](assets/cover-en.gif)
+<p>
+  <picture>
+    <source media="(max-width: 639px)" srcset="assets/cover-en-compact.png">
+    <img src="assets/cover.png" alt="Breakout. Keep the context. Break the pattern.">
+  </picture>
+</p>
 
 **English** · [简体中文](README.zh-CN.md) · [Interactive monograph ↗](https://bygaogao.github.io/breakout/) · [How it works](#how-it-works) · [Install](#install) · [Try it](#try) · [Final release](#final-release)
 
@@ -12,7 +17,12 @@ You don't actually want a blank slate. Every decision you settled, every dead en
 
 Once an agent commits to a starting move, it easily gets trapped inside the orbit of its own premise—agreeing with every critique while handing back a fifth variation of the exact same dead end. Click *New chat*, and half a day of shared context evaporates.
 
-![An orange thread runs through four confirmed decisions and a knot. Keep the decisions and question the assumptions.](assets/thread-en.png)
+<p>
+  <picture>
+    <source media="(max-width: 639px)" srcset="assets/thread-en-compact.png">
+    <img src="assets/thread-en.png" alt="An orange line passes through three fixed points and breaks out of a loop. Keep the decisions. Question the assumptions.">
+  </picture>
+</p>
 
 **Breakout** is an explicit-only agent skill built for that moment. Summon it inside the conversation you already have: it locks in the context that still holds, surfaces the premise that survived every patch, and lays out three genuinely distinct ways forward.
 
@@ -22,42 +32,52 @@ Silent on normal turns, burning zero context tokens until you call its name. And
 
 ## One call. Three moves.
 
-When summoned, Breakout holds off all file edits and runs a strict three-step protocol against your live thread:
+When summoned, **Breakout** holds off all file edits and runs a strict three-step protocol against your live thread:
 
 1. **Freeze the ground truth** — Reconciles your original brief against current work and feedback. Strips revoked decisions and locks every unconfirmed edit into a shared checklist—so even if you pick the smallest edit, unfinished requests never get silently dropped. Asks at most three targeted questions when a missing boundary changes the outcome; known facts are never re-asked.
 2. **Map three orthogonal routes** — Steps back to the original goal to compare **A · Keep the plan**, **B · Change one key part**, and **C · Redesign**. Every route is named as a concrete action with a first step, cost, falsifiable acceptance test, and stopping line. The current plan is allowed to win.
-3. **Return the last word** — Pairs its recommendation with the exact counter-evidence that would overturn it. Accept its pick, remix two routes, opt into an isolated fresh-eye review, or overrule it outright—once you decide, it merges the shared checklist with your call and delivers without arguing back.
+3. **Return the last word** — Pairs its recommendation with the **exact counter-evidence that would overturn it**. Accept its pick, remix two routes, opt into an isolated fresh-eye review, or overrule it outright—once you decide, it merges the shared checklist with your call and delivers without arguing back.
 
-![A keeps the plan, B changes one key part, and C takes a new route.](assets/paths-en.gif)
+<p>
+  <picture>
+    <source media="(max-width: 639px)" srcset="assets/paths-en-compact.gif">
+    <img src="assets/paths-en.gif" alt="A keeps the plan, B changes one key part, and C takes a new route.">
+  </picture>
+</p>
 
-| Contract | Guarantee |
-| --- | --- |
-| **Zero idle token tax** | Implicit invocation is disabled (`allow_implicit_invocation: false`). Installed globally, it stays completely silent until summoned. |
-| **Read-only assessment** | Diagnosis grants zero write permission. Never mutates project files or makes external calls until you choose a route and authorize action. |
-| **5 static files** | Pure [Markdown, YAML, and SVG](skills/breakout/)—zero runtime scripts, zero network requests, zero background daemons, zero API keys. |
-| **Opt-in isolation** | Spawns a clean-context subagent only with explicit consent, or prepares a redacted two-stage brief you can take to an outside chat yourself. |
+### What the skill guarantees
+
+- **Zero idle token tax** — Implicit invocation is disabled (`allow_implicit_invocation: false`). Installed globally, it stays completely silent until summoned.
+- **Read-only assessment** — Diagnosis grants zero write permission. Never mutates project files or makes external calls until you choose a route and authorize action.
+- **5 static files** — Pure [Markdown, YAML, and SVG](skills/breakout/)—zero runtime scripts, zero network requests, zero background daemons, zero API keys.
+- **Opt-in isolation** — Spawns a clean-context subagent only with explicit consent, or prepares a redacted two-stage brief you can take to an outside chat yourself.
 
 <a name="install" id="install"></a>
 
 ## Install once on your machine (available in every project)
 
-You never know which project—or which fifth-turn conversation—will get stuck next. Install Breakout into your **personal user-level skill directory** once: because implicit invocation is off, it costs zero tokens during daily work and stands ready whenever you call its name.
+You never know which project—or which fifth-turn conversation—will get stuck next. Install **Breakout** into your **personal user-level skill directory** once: because implicit invocation is off, it costs zero tokens during daily work and stands ready whenever you call its name.
 
 **Fastest—send this single line to your agent:**
 
 > Read `https://github.com/bygaogao/breakout` and install the five files in `skills/breakout` into my personal user-level skill directory (if installing for Claude Code, add `disable-model-invocation: true` right below `name: breakout` in the installed `SKILL.md`). If a copy already exists at the destination, stop and tell me first.
 
-**Manual machine-wide install:** **[Download the skill ZIP](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip)**　·　[Inspect the 5 files](skills/breakout/)　·　[SHA-256 checksums](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
+**Manual machine-wide install:** **[Download the skill ZIP](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip)** · [Inspect the 5 files](skills/breakout/) · [SHA-256 checksums](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
 
 Unzip the archive and place the `breakout` folder (or `skills/breakout` from a repo clone) into your client's **user-level path** (on Windows, `~` is `C:\Users\<you>`):
 
-| Host | Personal machine-wide path (available everywhere) | How to summon in any project |
-| --- | --- | --- |
-| [Codex](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/breakout/SKILL.md` | On desktop type `$break` and pick the entry. In CLI or IDE, use `$breakout` or `/skills`. |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/breakout/SKILL.md` | `/breakout` (add `disable-model-invocation: true` below `name: breakout` in `SKILL.md` to keep it manual-only globally). |
-| [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/breakout/SKILL.md` | In V2 use `@breakout` or load skill ID `breakout` (OpenCode also discovers `~/.agents/skills` and `~/.claude/skills` automatically). |
+**[Codex](https://learn.chatgpt.com/docs/build-skills)**　`~/.agents/skills/breakout/SKILL.md`<br>On desktop type `$break` and pick the entry. In CLI or IDE, use `$breakout` or `/skills`.
 
-![Three ways to call Breakout. Use $breakout in Codex, /breakout in Claude Code, or @breakout in OpenCode V2.](assets/keys.png)
+**[Claude Code](https://code.claude.com/docs/en/skills)**　`~/.claude/skills/breakout/SKILL.md`<br>`/breakout` (add `disable-model-invocation: true` below `name: breakout` in `SKILL.md` to keep it manual-only globally).
+
+**[OpenCode](https://opencode.ai/docs/skills/)**　`~/.config/opencode/skills/breakout/SKILL.md`<br>In V2 use `@breakout` or load skill ID `breakout` (OpenCode also discovers `~/.agents/skills` and `~/.claude/skills` automatically).
+
+<p>
+  <picture>
+    <source media="(max-width: 639px)" srcset="assets/keys-compact.png">
+    <img src="assets/keys.png" alt="Three ways to call Breakout. Use $breakout in Codex, /breakout in Claude Code, or @breakout in OpenCode V2.">
+  </picture>
+</p>
 
 Core instructions are authored in Chinese and instruct the agent to reply in your language.
 
@@ -66,11 +86,11 @@ Core instructions are authored in Chinese and instruct the agent to reply in you
 
 To vendor Breakout inside one repository for teammates—or test it in an isolated sandbox—place the `breakout` folder inside that **project root** instead and start a new session:
 
-| Host | Project-relative path | Notes on duplicate copies |
-| --- | --- | --- |
-| Codex | `.agents/skills/breakout/SKILL.md` | Desktop pickers label entries as personal vs. project; hover to confirm the full path. |
-| Claude Code | `.claude/skills/breakout/SKILL.md` | Add `disable-model-invocation: true` below `name: breakout` to keep invocation explicit. |
-| OpenCode | `.opencode/skills/breakout/SKILL.md` | OpenCode scans `.agents` and `.claude` as well; keep only one copy per project. |
+**Codex**　`.agents/skills/breakout/SKILL.md`<br>Desktop pickers label entries as personal vs. project; hover to confirm the full path.
+
+**Claude Code**　`.claude/skills/breakout/SKILL.md`<br>Add `disable-model-invocation: true` below `name: breakout` to keep invocation explicit.
+
+**OpenCode**　`.opencode/skills/breakout/SKILL.md`<br>OpenCode scans `.agents` and `.claude` as well; keep only one copy per project.
 
 To update, move the old folder outside discovery paths, copy in the new folder, and reapply any host-specific line. To uninstall, remove the folder and verify in a fresh session. [See client verification details](tests/results.md#clients).
 
@@ -80,9 +100,14 @@ To update, move the old folder outside discovery paths, copy in the new folder, 
 
 ## Summon it where you got stuck
 
-![Call $breakout in the current thread. It checks assumptions and suggests B. You choose A, and unfinished edits carry over.](assets/summon-en.gif)
+<p>
+  <picture>
+    <source media="(max-width: 639px)" srcset="assets/summon-en-compact.gif">
+    <img src="assets/summon-en.gif" alt="Call $breakout in the current thread. It checks assumptions and suggests B. You choose A, and unfinished edits carry over.">
+  </picture>
+</p>
 
-Next time a thread feels off after three or four rounds, skip *New chat* and call Breakout right where you are:
+Next time a thread feels off after three or four rounds, skip *New chat* and call **Breakout** right where you are:
 
 > `$breakout` We've revised this several times and it still feels off. What premise have we been taking for granted? Stay in this chat and leave the files alone.
 
@@ -110,7 +135,7 @@ Often, yes. Across ten synthetic three-turn revision histories, a one-line promp
 
 Divergence appeared in three open-ended decisions without length caps: the full skill named concrete counter-evidence that would overturn its recommendation **3/3 times** (vs. 1/3 for a plain prompt), though longer reasoning still dropped details when compressed into a three-line handoff. These small single-run Chinese trials establish no universal accuracy or speed advantage.
 
-[Methods, rubric & raw JSON records](tests/results.md)　·　[Report an edge case](https://github.com/bygaogao/breakout/issues/new?template=01-report.yml)
+[Methods, rubric & raw JSON records](tests/results.md) · [Report an edge case](https://github.com/bygaogao/breakout/issues/new?template=01-report.yml)
 
 </details>
 
@@ -118,7 +143,7 @@ Divergence appeared in three open-ended decisions without length caps: the full 
 
 Most software is built to accumulate—more rules, longer prompts, deeper roots.
 
-From its very first line, Breakout was written to disappear.
+From its very first line, **Breakout** was written to disappear.
 
 We run Breakout against itself: feeding the exact same revision history to the same model with the full skill, with one rule removed, and without Breakout at all. Whenever a model reliably holds every constraint, catches its own wrong turn, and honors your call without an instruction, that instruction retires.
 
@@ -156,6 +181,6 @@ You'll pause for a second, press Backspace, and erase the word you just typed.
 
 ---
 
-[v0.1.0-alpha.1](https://github.com/bygaogao/breakout/releases/tag/v0.1.0-alpha.1)　·　[简体中文](README.zh-CN.md)　·　[MIT license](LICENSE)
+[v0.1.0-alpha.1](https://github.com/bygaogao/breakout/releases/tag/v0.1.0-alpha.1) · [简体中文](README.zh-CN.md) · [MIT license](LICENSE)
 
 Copyright (c) 2026 GAOGAO. The MIT license covers the original skill, code, documentation, evaluation records, icon, and illustrations.

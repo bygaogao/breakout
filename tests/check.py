@@ -120,7 +120,9 @@ def check_links():
         doc = read(file)
         require(doc.count("```") % 2 == 0, f"Unclosed fence in {file}")
         body = re.sub(r"```.*?```", "", doc, flags=re.S)
-        for href in re.findall(r"\]\(([^()\s]+)\)", body):
+        links = re.findall(r"\]\(([^()\s]+)\)", body)
+        links += re.findall(r'<(?:source|img)\s+[^>]*\bsrc(?:set)?="([^"]+)"', body)
+        for href in links:
             if href.startswith("https://"):
                 continue
             path, _, anchor = unquote(href).partition("#")
@@ -197,6 +199,30 @@ class Page(HTMLParser):
     def select(self, tag, **attrs):
         return [a for name, a in self.tags if name == tag
                 and all(a.get(k) == v for k, v in attrs.items())]
+
+
+def check_guide_art(md, lang):
+    """Check the compact and default illustrations together, including their alt text."""
+    cover = "cover-zh.png" if lang == "zh" else "cover.png"
+    pairs = [
+        (cover, f"cover-{lang}-compact.png"),
+        (f"thread-{lang}.png", f"thread-{lang}-compact.png"),
+        (f"paths-{lang}.gif", f"paths-{lang}-compact.gif"),
+        ("keys.png", "keys-compact.png"),
+        (f"summon-{lang}.gif", f"summon-{lang}-compact.gif"),
+    ]
+    pictures = re.findall(r"<picture>(.*?)</picture>", md, re.S)
+    require(len(pictures) == len(pairs), f"{lang}: responsive illustrations")
+    for fragment, (regular, compact) in zip(pictures, pairs):
+        tags = Page(fragment)
+        require([tag for tag, _ in tags.tags] == ["source", "img"], f"{lang}: picture structure")
+        source, image = tags.select("source")[0], tags.select("img")[0]
+        require(source.get("srcset") == f"assets/{compact}" and source.get("media") == "(max-width: 639px)",
+                f"{lang}: narrow version of {regular}")
+        require(image.get("src") == f"assets/{regular}" and image.get("alt", "").strip(),
+                f"{lang}: artwork or description for {regular}")
+    closing = re.findall(r"^!\[[^\]\n]+\]\(assets/([^)\n]+)\)$", md, re.M)
+    require(closing == ["scaffold.png", "coda.gif"], f"{lang}: closing illustrations")
 
 
 def element_text(doc, tag, element_id):
@@ -316,15 +342,18 @@ def check():
     images = {
         "cover.png": (1600, 540), "cover-zh.png": (1600, 540),
         "paths-en.png": (1500, 328), "paths-zh.png": (1500, 328),
-        "thread-en.png": (1600, 500), "thread-zh.png": (1600, 500),
-        "keys.png": (1600, 368), "scaffold.png": (1600, 492),
+        "keys.png": (1600, 368), "keys-compact.png": (900, 560), "scaffold.png": (1600, 492),
         "release.png": (1600, 448), "social.png": (1280, 640), "coda.png": (1600, 172),
     }
     motion = {"coda.gif": (1600, 252)}
     for lang in ("en", "zh"):
-        motion[f"cover-{lang}.gif"] = (1600, 540)
-        motion[f"paths-{lang}.gif"] = (1500, 368)
+        images[f"cover-{lang}-compact.png"] = (960, 478)
+        images[f"thread-{lang}.png"] = (1600, 700)
+        images[f"thread-{lang}-compact.png"] = (960, 568)
+        motion[f"paths-{lang}.gif"] = (1500, 382)
+        motion[f"paths-{lang}-compact.gif"] = (900, 720)
         motion[f"summon-{lang}.gif"] = (1200, 600)
+        motion[f"summon-{lang}-compact.gif"] = (900, 600)
     assets = ROOT / "assets"
     require({f.name for f in assets.iterdir()} == set(images) | set(motion), "Unexpected artwork")
     require(not any(f.is_symlink() for f in assets.iterdir()), "Do not link artwork outside the repo")
@@ -347,7 +376,10 @@ def check():
     for lang, guide in guides.items():
         md = read(ROOT / guide)
         other = guides["en" if lang == "zh" else "zh"]
-        require(f"]({other})" in md.splitlines()[2], f"{lang}: language switch")
+        require(f"]({other})" in md.partition("\n# ")[0], f"{lang}: language switch")
+        check_guide_art(md, lang)
+        steps = md.split('name="how-it-works"')[-1].split('name="install"')[0]
+        require("**Breakout**" in steps.partition("\n1. ")[0], f"{lang}: introduce Breakout in bold")
         require("](LICENSE)" in md and "2026 GAOGAO" in md and "MIT" in md, f"{lang}: license")
         require(md.count("<details>") == md.count("</details>") >= 2, f"{lang}: disclosures")
         form = "02-report-zh.yml" if lang == "zh" else "01-report.yml"
@@ -366,15 +398,9 @@ def check():
                     f"{lang}: {project_dir} path")
         for marker in ("@breakout", "/breakout", "$breakout", "disable-model-invocation: true"):
             require(marker in md, f"{lang}: check activation instructions: {marker}")
-        expected_art = [
-            f"cover-{lang}.gif", f"thread-{lang}.png", f"paths-{lang}.gif", "keys.png",
-            f"summon-{lang}.gif", "scaffold.png", "coda.gif",
-        ]
-        art = re.findall(r"^!\[[^\]\n]+\]\(assets/([^)\n]+)\)$", md, re.M)
-        require(art == expected_art, f"{lang}: artwork order, language and descriptions")
-        require("(assets/keys.png)" in personal, f"{lang}: missing invocation keys")
+        require('src="assets/keys.png"' in personal, f"{lang}: missing invocation keys")
         trial = md.split('name="try"')[-1].split('name="final-release"')[0]
-        require(f"(assets/summon-{lang}.gif)" in trial, f"{lang}: missing walkthrough")
+        require(f'src="assets/summon-{lang}.gif"' in trial, f"{lang}: missing walkthrough")
         ending = md.split('name="final-release"')[-1]
         if lang == "zh":
             require("今天，我们删去了最后一行指令。" in ending and "至此，Breakout 真正完成。" in ending
@@ -394,7 +420,7 @@ def check():
     open_cases, quick = recount_open_cases()
     print(f"PASS | {len(files)} skill files | 2 guides | {check_links()} local links | MIT")
     print(f"PASS | {count} replays | {open_cases} open decisions | {quick} quick starts")
-    print(f"PASS | {len(motion)} README animations | {frames} frames | 4 animations and 3 stills per guide")
+    print(f"PASS | {len(motion)} README animations | {frames} frames | 3 animations and 4 stills per layout")
     print("PASS | 4 chapters | 2 localized pages | 2 share cards | copy text and install paths")
     print("Checks saved results only. No new model runs or independent semantic grading.")
 
