@@ -28,14 +28,14 @@ body:
     attributes:
       label: What changed during the conversation?
       description: "Use an invented brief and the smallest sequence that shows what happened."
-      placeholder: "We first asked for two displays, then kept only the left one."
+      placeholder: "Four revisions in, I asked for a minimal edit—and an earlier decision we had explicitly cancelled came back."
     validations:
       required: true
   - type: textarea
     id: result
     attributes:
       label: What did you expect, and what came back?
-      placeholder: "The right display returned when I asked for a smaller edit."
+      placeholder: "I expected only the requested change. The revision also restored a cancelled requirement."
     validations:
       required: true
   - type: checkboxes

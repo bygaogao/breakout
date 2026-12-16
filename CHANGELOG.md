@@ -17,13 +17,13 @@ First public prerelease. [Skill ZIP](https://github.com/bygaogao/breakout/releas
 
 ### What changed during testing
 
-An early version treated a pending edit as finished. We moved the check for shared requirements ahead of the choice of route. Both repeat trials preserved the edit. [Read the example](README.md#evidence).
+Breakout checks shared requirements before comparing routes. A requested edit stays on the list until its completion is confirmed, including when you choose the smallest change. [Read the protocol](README.md#how-it-works).
 
 A Codex discovery check found missing display information. Removing an extra policy field restored it in that test. Project and personal copies can coexist. Check the path when names match.
 
 ### What is included
 
-The installable [folder](skills/breakout/) contains five files. The project also includes guides in English and simplified Chinese, illustrated replays, [test results](tests/results.md) and an [offline consistency check](tests/check.py). No script is required to use the skill.
+The installable [folder](skills/breakout/) contains five files. The project also includes guides in English and simplified Chinese, a [four-part interactive guide](https://bygaogao.github.io/breakout/), [test results](tests/results.md) and an [offline consistency check](tests/check.py). No script is required to use the skill.
 
 ### What remains open
 

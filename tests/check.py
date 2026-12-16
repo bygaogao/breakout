@@ -3,13 +3,18 @@ import hashlib
 import json
 import re
 import statistics
+import struct
 import sys
 import xml.etree.ElementTree as ET
+from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "breakout"
+INSTALL_PATHS = (("~/.agents", ".agents"), ("~/.claude", ".claude"),
+                 ("~/.config/opencode", ".opencode"))
 
 
 def require(ok, what):
@@ -96,7 +101,7 @@ def recount_open_cases():
         )
         require(calculated == data["summary"][arm], f"Open totals: {arm}")
     quick = data["quick_check"]
-    require(quick["message"] in read(ROOT / "README.zh-CN.md"), "Quick-start wording")
+    require(quick["message"] in read(ROOT / "tests" / "comparison.md"), "Archived quick-check wording")
     require(len(quick["runs"]) == len(cases), "Quick-start count")
     for case, run in zip(cases, quick["runs"]):
         require(run["id"] == case["id"] and len(run["first"]) == run["first_chars"], "Quick case")
@@ -127,30 +132,141 @@ def check_links():
     return count
 
 
+def check_png(path, size):
+    data = path.read_bytes()
+    require(data.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"), f"PNG header: {path.name}")
+    require(struct.unpack(">II", data[16:24]) == size, f"Dimensions: {path.name}")
+    if path.name.startswith(("share-", "social.")):
+        require(len(data) < 1_000_000, f"Social preview size: {path.name}")
+
+
+class Page(HTMLParser):
+    """Index the pre-rendered page without evaluating its scripts."""
+
+    def __init__(self, html):
+        super().__init__()
+        self.tags = []
+        self.ids = set()
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attr = dict(attrs)
+        self.tags.append((tag, attr))
+        if "id" in attr:
+            require(attr["id"] not in self.ids, f"Duplicate ID: {attr['id']}")
+            self.ids.add(attr["id"])
+
+    def select(self, tag, **attrs):
+        return [a for name, a in self.tags if name == tag
+                and all(a.get(k) == v for k, v in attrs.items())]
+
+
+def element_text(doc, tag, element_id):
+    match = re.search(fr'<{tag}\b[^>]* id="{element_id}"[^>]*>(.*?)</{tag}>', doc, re.S)
+    require(match, f"Missing {tag}#{element_id}")
+    return unescape(re.sub(r"<[^>]*>", "", match[1]))
+
+
 def check_demo():
     site = ROOT / "docs"
-    for filename in ("experience.js", "contours.js", "experience.css", "icon.svg",
-                     "dm-sans.woff2", "OFL.txt", ".nojekyll"):
-        require((site / filename).is_file(), f"Missing demo file: {filename}")
-    cases = read(site / "cases.js").split("const CASES = ", 1)
-    require(len(cases) == 2, "Missing demo cases")
-    pairs = json.loads(cases[1].strip().rstrip(";"))
-    source = read(ROOT / "tests" / "replay.md")
-    replies = re.findall(r"^> (.+)$", source, flags=re.M)[:6]
-    require([r for pair in pairs for r in pair["zh"]["drafts"]] == replies, "Demo reply drift")
-    labels = re.findall(r"^\| (?:开幕图|看板|展示架) \| [XY] \| ([XY]) \|", source, flags=re.M)
-    require(len(labels) == 3 and ["XY"[pair["skill"]] for pair in pairs] == labels, "Demo attribution")
-    for lang, page, guide in (("en", "index.html", "README.md"), ("zh", "zh.html", "README.zh-CN.md")):
-        doc = read(site / page)
-        address = re.search(r'<link rel="canonical" href="([^"]+)">', doc)
-        require(address and f"]({address.group(1)})" in read(ROOT / guide), f"{lang}: demo link")
+    expected = {"index.html", "zh.html", "experience.js", "contours.js", "experience.css",
+                "share-en.png", "share-zh.png", "icon.svg", "dm-sans.woff2", "OFL.txt", ".nojekyll"}
+    expected.update({"han-sans.woff2", "han-serif.woff2", "OFL-CJK.txt"})
+    actual = {p.name for p in site.iterdir() if p.is_file() and not p.is_symlink()}
+    require(actual == expected, f"Unexpected Pages files: {sorted(actual ^ expected)}")
+    css = read(site / "experience.css")
+    for font in ("dm-sans.woff2", "han-sans.woff2", "han-serif.woff2"):
+        require((site / font).read_bytes().startswith(b"wOF2") and font in css, f"Local font: {font}")
+    require("SIL OPEN FONT LICENSE" in read(site / "OFL-CJK.txt"), "Chinese font license")
+    require("SIL OPEN FONT LICENSE" in read(site / "OFL.txt"), "Font license")
+    require(read(site / "icon.svg") == read(SKILL / "assets" / "icon.svg"), "Page icon")
+    script = read(site / "experience.js")
+    require("illustration(tabIndex, false)" in script, "Chapter artwork")
+    require("prefers-reduced-motion" in read(site / "experience.css"), "Reduced motion")
+    base = "https://bygaogao.github.io/breakout/"
+    chapter_ids = ["protocol", "install", "summon", "final-release"]
+    policy = {"default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self'",
+              "font-src 'self'", "connect-src 'none'", "base-uri 'none'", "form-action 'none'"}
+    for lang, filename, guide in (("en", "index.html", "README.md"),
+                                  ("zh", "zh.html", "README.zh-CN.md")):
+        md = read(ROOT / guide)
+        doc = read(site / filename)
+        page = Page(doc)
+        canonical = base + ("zh.html" if lang == "zh" else "")
+        other = "index.html" if lang == "zh" else "zh.html"
+        headline = re.search(r"<h1>(.*?)</h1>", doc, re.S)
+        expected_title = "你最想让 Agent 忘掉什么？" if lang == "zh" else "What should your agent forget?"
+        require(headline and re.sub(r"<[^>]*>", "", headline[1]) == expected_title,
+                f"{lang}: cover question")
+        require(page.select("span", **{"class": "stem"}) and page.select("span", **{"class": "focus-word"}),
+                f"{lang}: two-line cover")
+        require(page.select("html", lang="zh-CN" if lang == "zh" else "en"), f"{lang}: language")
+        require(page.select("a", id="language", href=other), f"{lang}: language switch")
+        brand = "Breakout · 破局" if lang == "zh" else "Breakout"
+        require(page.select("meta", property="og:site_name", content=brand)
+                and f"<span>{brand}</span>" in doc and f"<title>{brand} — " in doc,
+                f"{lang}: page and brand name")
+        require(page.select("link", rel="canonical", href=canonical) and f"]({canonical})" in md,
+                f"{lang}: canonical URL")
         picture = f"share-{lang}.png"
-        require(picture in doc and (site / picture).is_file(), f"{lang}: share card")
-        for pair in pairs:
-            answers = pair[lang]["drafts"]
-            marks = pair[lang]["highlights"]
-            require(len(answers) == len(marks) == 2 and all(m and m in r for m, r in zip(marks, answers)),
-                    f"{lang}: demo highlights")
+        check_png(site / picture, (1280, 640))
+        for prop, value in (("url", canonical), ("image", base + picture),
+                            ("image:width", "1280"), ("image:height", "640")):
+            require(page.select("meta", property=f"og:{prop}", content=value), f"{lang}: og:{prop}")
+        require(page.select("meta", name="twitter:image", content=base + picture), f"{lang}: card")
+        csp = page.select("meta", **{"http-equiv": "Content-Security-Policy"})
+        require(len(csp) == 1 and {p.strip() for p in csp[0]["content"].split(";")} == policy,
+                f"{lang}: unexpected resource policy")
+        require([s.get("src") for s in page.select("script")] == ["contours.js", "experience.js"],
+                f"{lang}: scripts")
+        for tag, attrs in page.tags:
+            for key in ("src", "href"):
+                url = attrs.get(key, "")
+                if not url:
+                    continue
+                if url.startswith("#"):
+                    require(url[1:] in page.ids, f"{lang}: missing anchor {url}")
+                elif tag == "a" and url.startswith("https://github.com/bygaogao/breakout"):
+                    continue
+                elif tag == "link" and attrs.get("rel") in {"canonical", "alternate"}:
+                    require(url in {base, base + "zh.html"}, f"{lang}: unexpected alternate URL")
+                else:
+                    require(url in expected, f"{lang}: nonlocal resource {url}")
+        tabs = ["契约", "安装", "唤醒", "终版"] if lang == "zh" else ["Protocol", "Install", "Summon", "Coda"]
+        require([s["id"] for s in page.select("section")] == chapter_ids, f"{lang}: section order")
+        for i, (name, label) in enumerate(zip(chapter_ids, tabs)):
+            tab = f"tab-{i}"
+            require(page.select("a", id=tab, href="#" + name)
+                    and element_text(doc, "a", tab) == f"{i+1:02d} {label}", f"{lang}: {name} tab")
+        require(element_text(doc, "p", "starter-text") in md.replace("`", ""), f"{lang}: starter")
+        require(f"```text\n{element_text(doc, 'pre', 'compact-text')}\n```" in md,
+                f"{lang}: compact copy differs from README")
+        targets = {"install-text", "starter-text", "compact-text"}
+        targets.update(f"{scope}-{i}" for scope in ("global", "project") for i in range(3))
+        buttons = [b["data-copy"] for b in page.select("button") if "data-copy" in b]
+        require(len(buttons) == len(targets) and set(buttons) == targets and targets <= page.ids,
+                f"{lang}: missing or duplicate copy target")
+        instruction = element_text(doc, "p", "install-text")
+        for part in ("https://github.com/bygaogao/breakout", "skills/breakout",
+                     "disable-model-invocation: true", "先停下" if lang == "zh" else "stop and tell me"):
+            require(part in instruction, f"{lang}: install prompt missing {part}")
+        scope_options = page.select("details", **{"class": "project"})
+        require(len(scope_options) == 1 and "open" not in scope_options[0],
+                f"{lang}: alternate install must be collapsed")
+        for i, (user_dir, project_dir) in enumerate(INSTALL_PATHS):
+            for scope, prefix in (("global", user_dir), ("project", project_dir)):
+                target = element_text(doc, "code", f"{scope}-{i}")
+                require(target == f"{prefix}/skills/breakout/SKILL.md" and target in md,
+                        f"{lang}: {scope} path {i}")
+        for file in ("breakout-v0.1.0-alpha.1-skill.zip", "SHA256SUMS.txt"):
+            url = f"https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/{file}"
+            require(page.select("a", href=url), f"{lang}: {file}")
+        release = md.split('name="final-release"')[-1]
+        lines = re.findall(r"^> ([^*\n].+)$", release, re.M)
+        require(len(lines) == 4, f"{lang}: final letter length")
+        for line in lines:
+            require(line in unescape(doc), f"{lang}: release letter differs")
 
 
 def check():
@@ -164,19 +280,10 @@ def check():
         "cover.png": (1600, 540), "cover-zh.png": (1600, 540),
         "paths-en.png": (1500, 328), "paths-zh.png": (1500, 328),
         "release.png": (1600, 448), "social.png": (1280, 640), "coda.png": (1600, 172),
-        "replay-zh.gif": (1200, 546), "replay-en.gif": (1200, 546),
     }
+    require({f.name for f in (ROOT / "assets").iterdir()} == set(images), "Unexpected artwork")
     for image, expected in images.items():
-        data = (ROOT / "assets" / image).read_bytes()
-        if image.endswith(".gif"):
-            require(data.startswith(b"GIF89a"), f"GIF header: {image}")
-            dims = tuple(int.from_bytes(data[i:i + 2], "little") for i in (6, 8))
-        else:
-            require(data.startswith(b"\x89PNG\r\n\x1a\n"), f"PNG header: {image}")
-            dims = tuple(int.from_bytes(data[i:i + 4], "big") for i in (16, 20))
-        require(dims == expected, f"Dimensions: {image}")
-        if image == "social.png":
-            require(len(data) < 1_000_000, "Social preview size")
+        check_png(ROOT / "assets" / image, expected)
     skill = read(SKILL / "SKILL.md")
     header, body = skill.split("\n---\n", 1)
     require(header.startswith("---\nname: breakout\n") and "\ndescription:" in header, "Frontmatter")
@@ -203,16 +310,21 @@ def check():
             require(f"/releases/download/v0.1.0-alpha.1/{download})" in md, f"{lang}: {download}")
         blocks = re.findall(r"```text\n(.*?)\n```", md, re.S)
         require(len(blocks) == 1, f"{lang}: expected one copy block")
-        for host in ("agents", "claude", "opencode"):
-            require(f".{host}/skills/breakout/SKILL.md" in md, f"{lang}: {host} path")
+        install = md.split('name="install"')[-1].split('name="try"')[0]
+        personal, marker, project = install.partition("<details>")
+        require(marker and "</details>" in project, f"{lang}: project install disclosure")
+        for user_dir, project_dir in INSTALL_PATHS:
+            require(f"`{user_dir}/skills/breakout/SKILL.md`" in personal, f"{lang}: {user_dir} path")
+            require(f"`{project_dir}/skills/breakout/SKILL.md`" in project.split("</details>")[0],
+                    f"{lang}: {project_dir} path")
         for marker in ("@breakout", "/breakout", "$breakout", "disable-model-invocation: true"):
             require(marker in md, f"{lang}: check activation instructions: {marker}")
         cover = "cover-zh.png" if lang == "zh" else "cover.png"
-        for asset in (cover, f"paths-{lang}.png", f"replay-{lang}.gif", "coda.png"):
+        for asset in (cover, f"paths-{lang}.png", "coda.png"):
             require(f"(assets/{asset})" in md, f"{lang}: {asset}")
         ending = md.split('name="final-release"')[-1]
         if lang == "zh":
-            require("今天，我们删除了最后一条指令。" in ending and "使命完成了" in ending
+            require("今天，我们删去了最后一行指令。" in ending and "至此，Breakout 真正完成。" in ending
                     and "Final Release" not in md, "Chinese final letter")
         else:
             require("Today, we removed the last instruction." in ending and "Breakout is complete." in ending,
@@ -229,13 +341,13 @@ def check():
     open_cases, quick = recount_open_cases()
     print(f"PASS | {len(files)} skill files | 2 guides | {check_links()} local links | MIT")
     print(f"PASS | {count} replays | {open_cases} open decisions | {quick} quick starts")
-    print("PASS | 3 interactive pairs | 6 original replies | 2 localized pages")
+    print("PASS | 4 chapters | 2 localized pages | 2 share cards | copy text and install paths")
     print("Checks saved results only. No new model runs or independent semantic grading.")
 
 
 if __name__ == "__main__":
     try:
         check()
-    except (OSError, ET.ParseError, ValueError, KeyError, TypeError) as exc:
+    except (OSError, ET.ParseError, ValueError, KeyError, TypeError, IndexError, struct.error) as exc:
         print("FAIL |", exc, file=sys.stderr)
         sys.exit(1)

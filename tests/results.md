@@ -26,7 +26,9 @@ The one strict handoff miss in B wrote “Blue room → Red room” where the de
 - Outputs were shuffled by task and judged before the initial decisions. The coordinating conversation did the grading. Style could reveal the condition. The saved judgments are open to inspection.
 - Request timings exclude reading, restating the brief and performing the actual work. Caching and run-to-run variation matter. These data cannot establish a speedup.
 
-[All ten tasks, answers, rubric scores and usage data in Chinese](evidence/replay-10.json)
+[Ten tasks, answers, rubric scores and usage data in Chinese](evidence/replay-10.json)
+
+In task 02 the same interface label is rendered as “统计页” in the brief and three answers. These four substitutions are the only edits. Scores and usage are unchanged. The [original Alpha 01 record](https://github.com/bygaogao/breakout/blob/v0.1.0-alpha.1/tests/evidence/replay-10.json) is available for verbatim comparison.
 
 <a name="open-cases" id="open-cases"></a>
 
@@ -43,9 +45,9 @@ For a second experiment, we removed the initial length cap. Each method handled 
 
 Every method offered workable alternatives. All four omitted the 30-minute checkout period from the recorder handoff. Only the compact version preserved both the identical opening frame and a comparison of wrong-file selections. Every method scheduled the printmaking class correctly.
 
-A shorter Chinese starter was then tried with D on **the same three cases**. The median fell to 304 raw characters, including spaces, line breaks and formatting. Only one response stayed within a strict 300-character limit. All three named evidence for reconsideration. The recorder duration still went missing. The English wording was not tested here.
+The [shorter Chinese starter used in the experiment](comparison.md#quick-check) was then tried with D on **the same three cases**. The median fell to 304 raw characters, including spaces, line breaks and formatting. Only one response stayed within a strict 300-character limit. All three named evidence for reconsideration. The recorder duration still went missing. The English wording was not tested here.
 
-[Open decisions, returned answers and starter retest](evidence/open-3.json)　·　[Earlier Chinese replay and corrections](replay.md)
+[Open decisions, returned answers and starter retest](evidence/open-3.json)
 
 <a name="clients" id="clients"></a>
 

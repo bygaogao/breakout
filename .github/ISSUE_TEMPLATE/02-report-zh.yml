@@ -28,14 +28,14 @@ body:
     attributes:
       label: 需求中途发生了什么变化？
       description: "请用虚构内容写出最短的复现过程。"
-      placeholder: "一开始要两座架子，后来只保留左边那一座。"
+      placeholder: "四轮返修后我要求只做最小改动，结果早已确认取消的旧设定又回到了新方案里。"
     validations:
       required: true
   - type: textarea
     id: result
     attributes:
       label: 你希望看到什么，实际拿到了什么？
-      placeholder: "我要求尽量少改，结果已经取消的右架又出现了。"
+      placeholder: "我希望只改指定的部分，实际交付还恢复了一条已经撤销的要求。"
     validations:
       required: true
   - type: checkboxes

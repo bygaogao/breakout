@@ -1,35 +1,93 @@
 ![Breakout. Keep the context. Break the pattern.](assets/cover.png)
 
-**English** · [简体中文](README.zh-CN.md) · [Blind test ↗](https://bygaogao.github.io/breakout/) · [Try it](#try) · [Install](#install)
+**English** · [简体中文](README.zh-CN.md) · [Interactive monograph ↗](https://bygaogao.github.io/breakout/) · [How it works](#how-it-works) · [Install](#install) · [Try it](#try) · [Final release](#final-release)
 
 # What do you wish your agent would forget?
 
 **Its own solution.**
 
-You're about to click *New chat*. You still want the decisions you made, the dead ends you ruled out and the detail that took half a day to explain.
+Five revisions in, your cursor is hovering over *New chat*.
 
-Breakout is an agent skill for that moment. Call it in the conversation you already have. It checks the original brief against the work, finds the assumption that survived every revision and gives you three ways forward.
+You don't actually want a blank slate. Every decision you settled, every dead end you ruled out, and every nuance that took half a day to align lives in this thread. The only thing you want gone is your agent's attachment to its first draft.
+
+Once an agent commits to a starting move, it easily gets trapped inside the orbit of its own premise—agreeing with every critique while handing back a fifth variation of the exact same dead end. Click *New chat*, and half a day of shared context evaporates.
+
+**Breakout** is an explicit-only agent skill built for that moment. Summon it inside the conversation you already have: it locks in the context that still holds, surfaces the premise that survived every patch, and lays out three genuinely distinct ways forward.
+
+Silent on normal turns, burning zero context tokens until you call its name. And on the day we shipped this first preview, we already wrote [the final release note for the day its last line is deleted](#final-release).
 
 ![Three ways forward. Keep the plan, change one part or redesign.](assets/paths-en.png)
 
-Keep the plan, change one part or redesign. You get the last word, even when your agent recommends something else.
+<a name="how-it-works" id="how-it-works"></a>
 
-**[Which reply would you send?](https://bygaogao.github.io/breakout/)** Pick from three pairs of drafts before seeing which used an early version of Breakout. No sign-in. Your choices stay in the tab. [Read the results](#evidence).
+## One call. Three moves.
+
+When summoned, Breakout holds off all file edits and runs a strict three-step protocol against your live thread:
+
+1. **Freeze the ground truth** — Reconciles your original brief against current work and feedback. Strips revoked decisions and locks every unconfirmed edit into a shared checklist—so even if you pick the smallest edit, unfinished requests never get silently dropped. Asks at most three targeted questions when a missing boundary changes the outcome; known facts are never re-asked.
+2. **Map three orthogonal routes** — Steps back to the original goal to compare **A · Keep the plan**, **B · Change one key part**, and **C · Redesign**. Every route is named as a concrete action with a first step, cost, falsifiable acceptance test, and stopping line. The current plan is allowed to win.
+3. **Return the last word** — Pairs its recommendation with the exact counter-evidence that would overturn it. Accept its pick, remix two routes, opt into an isolated fresh-eye review, or overrule it outright—once you decide, it merges the shared checklist with your call and delivers without arguing back.
+
+| Contract | Guarantee |
+| --- | --- |
+| **Zero idle token tax** | Implicit invocation is disabled (`allow_implicit_invocation: false`). Installed globally, it stays completely silent until summoned. |
+| **Read-only assessment** | Diagnosis grants zero write permission. Never mutates project files or makes external calls until you choose a route and authorize action. |
+| **5 static files** | Pure [Markdown, YAML, and SVG](skills/breakout/)—zero runtime scripts, zero network requests, zero background daemons, zero API keys. |
+| **Opt-in isolation** | Spawns a clean-context subagent only with explicit consent, or prepares a redacted two-stage brief you can take to an outside chat yourself. |
+
+<a name="install" id="install"></a>
+
+## Install once on your machine (available in every project)
+
+You never know which project—or which fifth-turn conversation—will get stuck next. Install Breakout into your **personal user-level skill directory** once: because implicit invocation is off, it costs zero tokens during daily work and stands ready whenever you call its name.
+
+**Fastest—send this single line to your agent:**
+
+> Read `https://github.com/bygaogao/breakout` and install the five files in `skills/breakout` into my personal user-level skill directory (if installing for Claude Code, add `disable-model-invocation: true` right below `name: breakout` in the installed `SKILL.md`). If a copy already exists at the destination, stop and tell me first.
+
+**Manual machine-wide install:** **[Download the skill ZIP](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip)**　·　[Inspect the 5 files](skills/breakout/)　·　[SHA-256 checksums](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
+
+Unzip the archive and place the `breakout` folder (or `skills/breakout` from a repo clone) into your client's **user-level path** (on Windows, `~` is `C:\Users\<you>`):
+
+| Host | Personal machine-wide path (available everywhere) | How to summon in any project |
+| --- | --- | --- |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/breakout/SKILL.md` | On desktop type `$break` and pick the entry. In CLI or IDE, use `$breakout` or `/skills`. |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/breakout/SKILL.md` | `/breakout` (add `disable-model-invocation: true` below `name: breakout` in `SKILL.md` to keep it manual-only globally). |
+| [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/breakout/SKILL.md` | In V2 use `@breakout` or load skill ID `breakout` (OpenCode also discovers `~/.agents/skills` and `~/.claude/skills` automatically). |
+
+Core instructions are authored in Chinese and instruct the agent to reply in your language.
+
+<details>
+<summary>Prefer installing into a single project instead? (Team sharing or isolated trials)</summary>
+
+To vendor Breakout inside one repository for teammates—or test it in an isolated sandbox—place the `breakout` folder inside that **project root** instead and start a new session:
+
+| Host | Project-relative path | Notes on duplicate copies |
+| --- | --- | --- |
+| Codex | `.agents/skills/breakout/SKILL.md` | Desktop pickers label entries as personal vs. project; hover to confirm the full path. |
+| Claude Code | `.claude/skills/breakout/SKILL.md` | Add `disable-model-invocation: true` below `name: breakout` to keep invocation explicit. |
+| OpenCode | `.opencode/skills/breakout/SKILL.md` | OpenCode scans `.agents` and `.claude` as well; keep only one copy per project. |
+
+To update, move the old folder outside discovery paths, copy in the new folder, and reapply any host-specific line. To uninstall, remove the folder and verify in a fresh session. [See client verification details](tests/results.md#clients).
+
+</details>
 
 <a name="try" id="try"></a>
 
-## Try it where you got stuck
+## Summon it where you got stuck
 
-Select [Breakout](#install) in your project, then send this in the conversation that has the history. For a quick comparison, try the same question on its own.
+Next time a thread feels off after three or four rounds, skip *New chat* and call Breakout right where you are:
 
-> We've changed this three times. What have we kept assuming? In about 100 words, give me the options, your recommendation and what would change your mind. Stay in this chat and leave the files alone.
+> `$breakout` We've revised this several times and it still feels off. What premise have we been taking for granted? Stay in this chat and leave the files alone.
 
-Expect up to three questions. Known answers get skipped. Each option should give you a first step, a cost, a way to test it and a point at which to stop.
+*(Use `/breakout` in Claude Code or `@breakout` in OpenCode.)*
+
+Once the three routes are on the table, the call is yours—overrule its recommendation anytime: *“Skip the redesign. Take the most conservative route and give me only the final deliverable.”*
 
 <details>
-<summary><strong>No installation?</strong> Copy a compact version into your chat</summary>
+<summary><strong>Already mid-chat without Breakout installed?</strong> Copy the zero-install rescue prompt</summary>
 
-Paste the block below, then add the decision you're stuck on. The chat needs access to your project history. Controls and context isolation depend on your host.
+If you're stuck right now inside a web chat or an active session you don't want to restart, paste the compact block below directly into the thread, followed by the decision you're stuck on:
 
 ```text
 Run Breakout on this project. Check the original brief, the work and the feedback. Keep active requirements, discard revoked decisions and identify an assumption that has survived repeated revisions. Ask up to three questions about the scope of change, whether to add one available independent agent at extra cost, and at most one gap that could change the result. Skip known answers. Prefer native choices that return an answer, with free text if possible. Otherwise use concise text. If you ask, wait for my reply before recommending. If I want options now or cannot fill a gap, branch on it. Defaults, dismissal and silence are not consent. “Only this chat” closes delegation and external review for this run. Keep them closed unless I change my mind. Add an agent only with my permission. Use a fresh context with the goal, constraints and authorized source materials. Pass my own brief verbatim. Disclose any shared context and stop delegation if strict isolation is required but unavailable.
@@ -39,117 +97,50 @@ Think again from the goal. Establish the requirements shared by all three paths 
 
 </details>
 
-## Can I disagree?
-
-The first drawing showed two photo displays. Several revisions later, the brief called for just one. Both frames were still there.
-
-![A pair becomes one left frame, 2 m wide and 3 m high. The user chooses to revise the original and asks for a short note for the fabricator.](assets/replay-en.gif)
-
-The agent suggested checking a front view first. The user chose the smallest edit and asked for one note the fabricator could use. Here's what came back, translated from the [Chinese test](tests/replay.md).
-
-> Revise the original drawing. Keep only the left frame, 2 m wide by 3 m high, single-sided. Show just the frame and photos. Hang them from top and bottom lines. Enlarge the middle portrait. Leave the material open. Send a dimensioned front view for approval before rendering.
-
-It kept the original drawing **and** carried over a check from its recommendation. You can still say “Drop the approval step. Leave everything else alone.”
-
-<a name="install" id="install"></a>
-
-## Install in one project
-
-**[Download the skill ZIP](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip)**　·　[View the five files](skills/breakout/)　·　[Checksums](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
-
-1. Unzip the download. Take the whole `breakout` folder next to `LICENSE`. If you downloaded the repository instead, take `skills/breakout`.
-2. Check for an existing copy. Pick **one** destination below and create missing parent folders in your project.
-3. Start a new project session. Verify the source before you invoke it.
-
-| Host | Installed file, relative to your project | How to call it |
-| --- | --- | --- |
-| [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/breakout/SKILL.md` | On Windows type `$break` and select the project entry. In the CLI or IDE, use `$breakout` or `/skills`. |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/breakout/SKILL.md` | `/breakout` |
-| [OpenCode](https://opencode.ai/docs/skills/) | `.opencode/skills/breakout/SKILL.md` | In V2 use `@breakout` or ask to load the skill by ID `breakout`. |
-
-The Windows picker may show **Breakout · 破局**. Hover to check the path. The instructions are written in Chinese and ask the agent to reply in your language.
-
 <details>
-<summary>Manual invocation, updates and removal</summary>
+<summary>Would a plain prompt do just as well? Benchmarks & limits</summary>
 
-The package disables implicit invocation in Codex. For Claude Code or versions of OpenCode that support it, add `disable-model-invocation: true` on its own line below `name: breakout` in your installed `SKILL.md`. Without that host-specific setting the skill may load automatically. OpenCode can discover the other two directories as well.
+Often, yes. Across ten synthetic three-turn revision histories, a one-line prompt, the compact prompt, and the full skill each passed **10/10** structured first-pass handoffs (a fresh chat given the full transcript scored 9/10).
 
-To update, move the old copy outside project and user skill directories, copy in the new folder and reapply any host-specific setting. To remove it, move out just the copy you installed. Recheck discovery in a new session.
+Divergence appeared in three open-ended decisions without length caps: the full skill named concrete counter-evidence that would overturn its recommendation **3/3 times** (vs. 1/3 for a plain prompt), though longer reasoning still dropped details when compressed into a three-line handoff. These small single-run Chinese trials establish no universal accuracy or speed advantage.
 
-[See what was actually tested in each host](tests/results.md#clients)
+[Methods, rubric & raw JSON records](tests/results.md)　·　[Report an edge case](https://github.com/bygaogao/breakout/issues/new?template=01-report.yml)
 
 </details>
-
-<details>
-<summary>Access, credentials and independent reviews</summary>
-
-Breakout contains instructions, two reference notes, an icon and a host configuration file. It has no sign-in, setup script, backend or token store. Your host handles authentication, model requests, file access and tool permissions. The skill itself needs no API key. Keep credentials out of prompts and reports.
-
-To work in one chat, say so. If your host supports a second agent, you can explicitly authorize one and supply a brief in your own words. This may cost extra. Ask what context is shared. If strict isolation is essential and unavailable, delegation should stop.
-
-For an outside opinion, ask for a two-part brief. Check what can be shared. Copy the goal and constraints first, wait for an answer, then disclose the earlier attempt. Bring back the reply to compare the evidence. Breakout prepares the text and leaves sending to you.
-
-</details>
-
-<a name="evidence" id="evidence"></a>
-
-## Which edit would you send?
-
-An opening slide had two outstanding changes. Make the year smaller. Reduce the white haze above the logo. Then the user said, “Smallest edit possible. Keep the layout.”
-
-| | Excerpts from two replies, translated |
-| --- | --- |
-| **X** | Keep the year on the same line as the event name, with the font size unchanged. Reduce only the white gradient above the logo. |
-| **Y** | Shrink “2027” and align it with the event name. Reduce the gradient above the logo so the background shows through. |
-
-<details>
-<summary><strong>Reveal which one used Breakout</strong></summary>
-
-**X was an earlier version of Breakout.** It treated the smaller year as if it were already done. A plain prompt produced Y and kept both requests.
-
-We moved the check for unfinished requirements ahead of the choice of route. [Two retests](tests/replay.md#retest) kept the smaller year. We had already used this example for tuning.
-
-</details>
-
-### Would a sentence do just as well?
-
-Sometimes. In ten new simulated revision histories, a plain prompt, the compact prompt and the full skill each met the handoff criteria **10 times out of 10**. A fresh chat given the entire transcript scored 9/10 because it included a departure room in a destination field.
-
-In three later, open-ended decisions, the full skill always named evidence that would change its recommendation. Only **one of its three** short handoffs kept every required detail. Check that a person who missed the conversation can act on the answer.
-
-These were small, single-run tests in Chinese. They establish no general advantage in accuracy or speed.
-
-[Methods and results](tests/results.md)　·　[Host checks](tests/results.md#clients)　·　[Share a case](https://github.com/bygaogao/breakout/issues/new?template=01-report.yml)
 
 ## The last instruction
 
-We use Breakout on itself. In an early review it proposed a new rule. Check whether all three routes rely on the same assumption.
+Most software is built to accumulate—more rules, longer prompts, deeper roots.
 
-We tried a weekly report and a webinar, with and without that sentence. The model spotted the same changes both times. When we showed the reviewer the results, it withdrew the suggestion.
+From its very first line, Breakout was written to disappear.
 
-That day we avoided adding one sentence. Next time we might remove one.
+We run Breakout against itself: feeding the exact same revision history to the same model with the full skill, with one rule removed, and without Breakout at all. Whenever a model reliably holds every constraint, catches its own wrong turn, and honors your call without an instruction, that instruction retires.
 
-We hope Breakout will **iterate itself out of existence**, one sentence at a time.
+In an early self-review, Breakout proposed adding a new rule: check whether all three routes secretly rely on the same assumption. We ran a controlled comparison. With or without that sentence, the model caught the exact same flaw. Shown the evidence, the reviewing agent withdrew its own suggestion.
 
-Maybe one day you'll type `Breakout`, and before you press Enter your agent will speak up.
+That day, we avoided adding one sentence. Next time, we hope to delete one.
 
-> Wait. We've revised the price labels three times. Customers keep asking which two items they can take home today.
+Every scaffold exists for the day it can be taken down. We want Breakout to **iterate itself out of existence**, one line at a time—until nothing stands between you and a model that knows how to pause.
 
-Then you can erase the word you just typed.
+Maybe one day you'll get stuck deep in a long thread and type `Breakout` out of habit. Before your finger hits Enter, your agent will stop on its own:
 
-![Many lines converge into one orange line and a full stop.](assets/coda.png)
+> “Wait. We've patched the same premise three times now—should we step back and ask if we're still solving the right problem?”
+
+You'll pause for a second, press Backspace, and erase the word you just typed.
+
+![Many trajectories converge into a single orange line and a full stop.](assets/coda.png)
 
 <a name="final-release" id="final-release"></a>
 
 ### A release note for the future
 
-*Written in Alpha 01. Date to be decided by the future.*
+*Pre-written in Alpha 01. Release date to be decided by the future.*
 
 > **Breakout — Final Release**
 >
 > Today, we removed the last instruction.
 >
-> The models we built Breakout for have learned to question their own assumptions, abandon failing approaches, and reconsider what truly matters.
+> The models we built Breakout for have learned to question their own assumptions, let go of failing paths, and return to what truly matters.
 >
 > There is nothing left to teach.
 >
@@ -159,4 +150,4 @@ Then you can erase the word you just typed.
 
 [v0.1.0-alpha.1](https://github.com/bygaogao/breakout/releases/tag/v0.1.0-alpha.1)　·　[简体中文](README.zh-CN.md)　·　[MIT license](LICENSE)
 
-Copyright (c) 2026 GAOGAO. The MIT license covers the original skill, code, documentation, test cases, icon, illustrations and animations. The demo's DM Sans font is distributed under the [SIL Open Font License](docs/OFL.txt).
+Copyright (c) 2026 GAOGAO. The MIT license covers the original skill, code, documentation, evaluation records, icon, and illustrations.

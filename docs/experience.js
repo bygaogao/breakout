@@ -1,256 +1,224 @@
 'use strict';
 
-const repo = 'https://github.com/bygaogao/breakout';
-const $ = id => document.getElementById(id);
-const icon = d => '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+d+'"/></svg>';
-const arrow = icon('M2 10h15 M10 3l7 7-7 7');
-const back = icon('M18 10H3m7-7-7 7 7 7');
-const tick = icon('M4 10l4 4 8-9');
-const reset = icon('M3 4v5h5M3 9a7 7 0 1 1 1.2 5');
-const locales = {
-  en: {
-    brand:'Breakout', edition:'Alpha 01', repo:'GitHub', source:'Chinese originals',
-    skip:'Skip to the case', alternate:'简体中文', series:'Three cases, six replies',
-    heading:'Which one<br>would you<br>send<em>?</em>',
-    intro:'Read two replies. Pick what you’d send. Then see which used Breakout.',
-    revealed:'What did<br>you spot<em>?</em>',
-    hint:[
-      'Did “keep the layout” cancel an earlier request? Compare the highlighted words.',
-      'Which condition would make your colleague stop the test?',
-      'Did the fabricator get a clear instruction to edit the original drawing?'
-    ],
-    recap:'Your three<br>decisions<em>.</em>',
-    recapIntro:'See which drafts you kept and the rule we changed after this test.',
-    notice:'Your choices stay in this tab. Replies translated from Chinese.',
-    question:'Which reply would you send?', choose:'Choose a reply', reveal:'Reveal', either:'Either', neither:'Neither',
-    last:'Previous', next:'Next case', final:'My picks', restart:'Start over', return:'Back to picks',
-    labels:['X','Y'], plain:'Plain prompt', skill:'Early Breakout', you:'Your pick',
-    pick:['You’d send neither','You chose X','You chose Y','You’d send either'],
-    all:'See both replies in full', request:'Brief', summary:'Your choices', result:'Which drafts made the cut?',
-    units:'drafts accepted out of three', note:'“Either” counts for both. Select a case to review it.',
-    footnote:'Three edited briefs, one run per method. These choices show your preference. They cannot establish a speed or accuracy advantage.',
-    change:'We changed the skill after the first case. It now checks unfinished edits before suggesting a route. Both retests kept the smaller year.',
-    none:'You’d send none of the six drafts. Select a case to see what each one left out.',
-    install:'Try Breakout', issue:'The comparison could not load. You can still read the original cases below.',
-    meta:'Breakout · Which one would you send?', done:'Complete'
-  },
-  zh: {
-    brand:'破局', edition:'预览版 01', repo:'项目主页', source:'阅读原始记录',
-    skip:'跳到题目', alternate:'英文版', series:'三次返工，六份交付',
-    heading:'你会发出<br>哪一份<em>？</em>',
-    intro:'先读两份稿子，选出你愿意发给同事的那份，再揭晓哪一份用了「破局」。',
-    revealed:'差别在<br>哪一句<em>？</em>',
-    hint:[
-      '看看标出来的那句话。用户最后一次改口，撤销了之前的要求吗？',
-      '同事照着执行时，遇到什么情况就应该停下来？',
-      '没听过前面讨论的制作方，能一眼看出要在原稿上改吗？'
-    ],
-    recap:'回看你的<br>三次选择<em>。</em>',
-    recapIntro:'看看哪些稿子留了下来，以及测试后我们改了哪条指令。',
-    notice:'选择只在本页保留。题面有精简，交付为原文。',
-    question:'你会发出哪一份？', choose:'点选一份稿子', reveal:'揭晓', either:'两份都行', neither:'都退回',
-    last:'上一题', next:'下一题', final:'查看结果', restart:'重新开始', return:'回到结果',
-    labels:['甲','乙'], plain:'普通提示', skill:'早期「破局」', you:'你的选择',
-    pick:['你两份都退回了','你选了甲','你选了乙','你认为两份都行'],
-    all:'展开题目和两份完整交付', request:'题目', summary:'你的选择', result:'哪些稿子留了下来？',
-    units:'份可以发出，共三份', note:'选「两份都行」时，两边各计一份。点题目可以回看。',
-    footnote:'三道题每种方法各跑一次。这里记录的是你的偏好，不能据此判断哪种方法更快或更准。',
-    change:'第一题让我们改了一条指令。现在会先核对没做完的修改，再比较三条路线。同题复测两次，都保住了缩小年份的要求。',
-    none:'你退回了全部六份稿子。点题目可以回看当时的取舍。',
-    install:'试用「破局」', issue:'这次未能加载盲测，仍可通过下方链接阅读原始记录。',
-    meta:'破局 · 你会发出哪一份？', done:'已完成'
+// MONOGRAPH is typeset in each HTML document so every chapter survives without JS.
+(() => {
+  const find = (s, root = document) => root.querySelector(s);
+  const all = (s, root = document) => [...root.querySelectorAll(s)];
+  const MONOGRAPH = all('.tab').map(tab => ({
+    tab,
+    section: document.getElementById(tab.hash.slice(1)),
+    title: tab.textContent.trim()
+  }));
+  const spread = find('.spread');
+  const tabs = find('.tabs');
+  const next = find('.next');
+  const language = find('#language');
+  const alternate = language.getAttribute('href');
+  const announcement = find('#announcement');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const clients = ['codex','claude','opencode'];
+  let client = Math.max(0, clients.indexOf(location.hash.split('/')[1]));
+  let active = -1;
+  let copyRequest = 0;
+  let statusTimer;
+
+  // A URL fragment carries the client choice between languages without a server query.
+  function fragment(tab) {
+    return tab.hash + (client ? '/' + clients[client] : '');
   }
-};
+  function syncLinks(index) {
+    const here = MONOGRAPH[index].tab;
+    const after = MONOGRAPH[(index + 1) % MONOGRAPH.length].tab;
+    language.setAttribute('href', alternate + (index === 0 && !client ? '' : fragment(here)));
+    next.setAttribute('href', fragment(after));
+  }
 
-let lang = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
-let position = 0;
-let reviewing = false;
-const votes = [null, null, null];
-const drafts = [null, null, null];
-const number = n => String(n).padStart(2,'0');
+  // Three small engravings share the cover's line, point and circumference.
+  function mark(parent, name, attributes) {
+    const shape = document.createElementNS('http://www.w3.org/2000/svg', name);
+    for (const [key, value] of Object.entries(attributes)) shape.setAttribute(key, value);
+    parent.append(shape);
+  }
+  function engrave() {
+    const [stack, split, core] = all('.diagram');
+    const orange = '#f35127';
+    const paper = '#f8f7f1';
+    const path = (svg, d, attrs = {}) => mark(svg, 'path', {d, ...attrs});
+    const dot = (svg, cx, cy, r, fill = orange) => mark(svg, 'circle', {cx, cy, r, fill, stroke: 'none'});
+    for (let i = 5; i >= 0; i--) {
+      const y = 6 + i * 6;
+      path(stack, `M54 ${y}l41 17-41 17-41-17Z`, {fill:paper, opacity:1-i*.09});
+    }
+    dot(stack,54,23,5.2);
+    for (let i = -5; i <= 5; i++) {
+      path(split, `M12 38C47 38 49 ${38+i*5.4} 92 ${38+i*5.4}`, {opacity:.56});
+    }
+    path(split, 'M12 38C47 38 49 11 92 11', {stroke:orange,'stroke-width':3});
+    path(split,'M83 5l16 6-16 6 4-6Z', {fill:orange,stroke:'none'});
+    dot(split,12,38,5.2);
+    for (let i = 0; i < 12; i++) {
+      mark(core,'ellipse',{cx:55,cy:38,rx:39-i*.76,ry:12+i*.92,
+        transform:`rotate(${-36+i*6} 55 38)`, opacity:.78});
+    }
+    dot(core,55,38,5.2);
 
-function origin(index, slot) {
-  return CASES[index].skill === slot ? locales[lang].skill : locales[lang].plain;
-}
-function header(c, finished, open) {
-  const zh = lang === 'zh';
-  const landing = zh ? repo + '/blob/main/README.zh-CN.md' : repo;
-  document.documentElement.lang = zh ? 'zh-CN' : 'en';
-  document.title = c.meta;
-  $('name').textContent = c.brand;
-  $('edition').textContent = c.edition;
-  $('skip').textContent = c.skip;
-  $('question').innerHTML = finished ? c.recap : open ? c.revealed : c.heading;
-  $('description').textContent = finished ? c.recapIntro : open ? c.hint[position] : c.intro;
-  $('series').textContent = c.series;
-  $('notice').textContent = c.notice;
-  $('home').href = $('repository').href = landing;
-  $('repository').querySelector('span').textContent = c.repo;
-  $('source').querySelector('span').textContent = c.source;
-  const link = $('language');
-  link.querySelector('span').textContent = c.alternate;
-  link.href = zh ? './' : 'zh.html';
-  link.hreflang = zh ? 'en' : 'zh-CN';
-  link.lang = 'zh-CN';
-  const counter = finished ? c.done : '<b>'+number(position+1)+'</b> <span>/ 03</span>';
-  const slices = votes.map((v,i)=>'<i class="'+(position === i ? 'current' : v!==null ? 'done' : '')+'"></i>').join('');
-  $('progress').innerHTML = '<div>'+counter+'</div><div class="segments" aria-hidden="true">'+slices+'</div>';
-  if (typeof illustration === 'function') illustration(position,open);
-}
-function action(label, type, symbol=back) {
-  return '<button class="plain" type="button" data-action="'+type+'">'+symbol+label+'</button>';
-}
-function option(n, text, caption) {
-  const primary = n === 1 || n === 2;
-  const label = primary ? '<span class="letter">'+caption+'</span><span class="words">'+text+'</span>' : '<span>'+text+'</span>';
-  const checked = drafts[position] === n ? ' checked' : '';
-  return `<label class="option ${primary?'reply':'secondary'}">
-    <input type="radio" name="draft" value="${n}"${checked}>
-    ${label}<span class="signal" aria-hidden="true">${tick}</span></label>`;
-}
-function question(c, data) {
-  const previous = position ? '<button type="button" data-action="back" class="go-back">'+back+c.last+'</button>' : '';
-  return `<div class="lead"><span class="micro kicker">${data.field}　/　${c.choose}</span>${previous}</div>
-    <h2 id="case-heading">${data.title}</h2>
-    <p class="brief">${data.brief}</p>
-    <form id="pick">
-      <fieldset class="options">
-        <legend class="sr-only">${c.question}</legend>
-        ${data.drafts.map((s,i) => option(i+1,s,c.labels[i])).join('')}
-        <div class="actions">
-          <div class="more">${option(3,c.either)}${option(0,c.neither)}</div>
-          <button type="submit" class="primary" id="reveal"${drafts[position]===null?' disabled':''}>${c.reveal}${arrow}</button>
-        </div>
-      </fieldset>
-    </form>`;
-}
+    // At the last instruction the bundle unwinds into the full stop of the coda.
+    const trace = find('#last-trace');
+    for (let i=0; i<46; i++) {
+      const t=i/45;
+      path(trace, `M-315 ${83+320*t} C-90 ${136+380*t} 70 ${-110+764*t} 232 ${271+17*t} S 416 274 541 274`,
+        {stroke:'#f1e4c8','stroke-width':1.5,opacity:.25+t*.68});
+    }
+    const route = 'M-315 412C-90 17 49 600 232 273S416 274 541 274H657';
+    path(trace,route,{stroke:'#161614','stroke-width':23});
+    path(trace,route,{stroke:'#ff592e','stroke-width':8});
+    dot(trace,657,274,15,'#ff592e');
+  }
 
-function excerpt(text, phrase) {
-  const offset = text.indexOf(phrase);
-  const stop = /[.!?。！？]/;
-  const left = text.slice(0,offset).split(stop).pop().trimStart();
-  const right = text.slice(offset+phrase.length).match(/^[^.!?。！？]*[.!?。！？]?/)[0];
-  return left + '<mark>' + phrase + '</mark>' + right;
-}
-function reveal(c, data) {
-  const v = votes[position];
-  const items = data.drafts.map((s,i)=>{
-    const picked = !!(v & (1<<i));
-    return `<div class="reveal ${picked?'picked':''}">
-      <span class="letter">${c.labels[i]}</span>
-      <div>
-        <div class="label-line"><h3>${origin(position,i)}</h3>
-        ${picked?'<span class="chosen">'+tick+c.you+'</span>':''}</div>
-        <p class="keyline">${excerpt(s,data.highlights[i])}</p>
-      </div>
-    </div>`;
-  }).join('');
-  const full = data.drafts.map((s,i)=>'<p><b>'+c.labels[i]+'</b>'+s.replace(data.highlights[i],'<mark>'+data.highlights[i]+'</mark>')+'</p>').join('');
-  const next = reviewing ? c.return : position === 2 ? c.final : c.next;
-  return `<div class="lead"><span class="micro kicker">${data.field}　/　${c.pick[v]}</span></div>
-    <h2 id="case-heading">${data.lesson}</h2>
-    <p class="why">${data.why}</p>
-    <div class="reveals">${items}</div>
-    <details class="details">
-      <summary>${c.all}</summary>
-      <p><b>${c.request}</b>${data.brief}</p>${full}
-    </details>
-    <div class="result-nav">
-      ${position? action(c.last,'back'): action(c.restart,'again',reset)}
-      <button type="button" class="primary" data-action="next">${next}${arrow}</button>
-    </div>`;
-}
-function result(c) {
-  let counts = [0,0];
-  const rows = votes.map((v,i)=>{
-    const bit = 1 << CASES[i].skill;
-    if (v & bit) counts[1]++;
-    if (v & (3-bit)) counts[0]++;
-    const selected = v===3 ? c.either : v===0 ? c.neither : c.labels[v-1]+' · '+origin(i,v-1);
-    return `<button type="button" class="review" data-action="review" data-case="${i}">
-      <span class="num">${number(i+1)}</span><span>${CASES[i][lang].title}</span>
-      <small>${selected}</small>${arrow}</button>`;
-  }).join('');
-  const totals = counts.map((n,i)=>`<div class="total"><span>${[c.plain,c.skill][i]}</span>
-      <strong>${n}<small aria-hidden="true"> / 3</small><span class="sr-only"> ${c.units}</span></strong>
-      <div class="meter" aria-hidden="true">${[0,1,2].map(j=>'<i class="'+(j<n?'used':'')+'"></i>').join('')}</div></div>`).join('');
-  return `<div class="lead"><span class="micro kicker">${c.summary}</span></div>
-    <h2 id="case-heading">${c.result}</h2>
-    <div class="totals">${totals}</div>
-    <p class="result-note">${counts[0]+counts[1] ? c.note : c.none}</p>
-    <div class="review-list">${rows}</div>
-    <p class="outcome-note">${c.change}</p>
-    <p class="endnote">${c.footnote}</p>
-    <div class="result-nav">
-      ${action(c.restart,'again',reset)}
-      <a class="primary" target="_blank" rel="noopener noreferrer" href="${$('home').href}#try">${c.install}${arrow}</a>
-    </div>`;
-}
-function render(reason='load') {
-  const c = locales[lang];
-  const finished = position === 3;
-  const open = !finished && votes[position]!==null;
-  const data = finished ? null : CASES[position][lang];
-  const stage = $('case');
-  const expanded = reason==='language' && stage.querySelector('details[open]');
-  header(c,finished,open);
-  stage.innerHTML = finished ? result(c) : open ? reveal(c,data) : question(c,data);
-  if (expanded && open) stage.querySelector('details').open=true;
-  if (reason==='load') return;
-  $('announcement').textContent = (open?c.pick[votes[position]]+' · ':'') + $('case-heading').textContent;
-  if (reason==='language') return;
-  if (reason==='pick') stage.querySelector('.reveals').classList.add('enter');
-  stage.focus({preventScroll:true});
-  if (window.matchMedia('(max-width: 900px)').matches && reason!=='again') {
-    document.querySelector('main').scrollIntoView({block:'start'});
-  } else {
+  function indexAtLocation() {
+    return Math.max(0, MONOGRAPH.findIndex(({tab}) => tab.hash === location.hash.split('/')[0]));
+  }
+  function show(tabIndex, focus = false) {
+    if (active !== tabIndex) clearFeedback();
+    const {tab} = MONOGRAPH[tabIndex];
+    const nextIndex = (tabIndex + 1) % MONOGRAPH.length;
+    MONOGRAPH.forEach(({tab,section},i) => {
+      const selected = i === tabIndex;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      section.hidden = !selected;
+    });
+    syncLinks(tabIndex);
+    find('span',next).textContent = MONOGRAPH[nextIndex].title;
+    next.classList.toggle('restart', nextIndex === 0);
+    spread.dataset.chapter = tab.hash.slice(1);
+    if (typeof illustration === 'function') illustration(tabIndex, false);
+    if (focus) {
+      tab.focus({preventScroll:true});
+      const top = find('main').getBoundingClientRect().top;
+      if (top < 0) window.scrollTo(0, window.scrollY + top);
+    }
+    active = tabIndex;
+  }
+  function visit(i) {
+    if (i !== active) {
+      try { history.pushState(null,'',fragment(MONOGRAPH[i].tab)); }
+      catch { location.hash = fragment(MONOGRAPH[i].tab); }
+    }
+    show(i,true);
+  }
+  const plainClick = e => e.button===0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+  tabs.setAttribute('role','tablist');
+  MONOGRAPH.forEach(({tab,section},i) => {
+    tab.setAttribute('role','tab');
+    tab.setAttribute('aria-controls',section.id);
+    section.setAttribute('role','tabpanel');
+    section.setAttribute('aria-labelledby',tab.id);
+    section.tabIndex = 0;
+    tab.addEventListener('click',e => {
+      if (!plainClick(e)) return;
+      e.preventDefault();
+      visit(i);
+    });
+    tab.addEventListener('keydown',e => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const count = MONOGRAPH.length;
+      const keys = {ArrowRight:(i+1)%count, ArrowLeft:(i+count-1)%count, Home:0, End:count-1,' ':i};
+      if (!Object.hasOwn(keys,e.key)) return;
+      e.preventDefault();
+      visit(keys[e.key]);
+    });
+  });
+  next.addEventListener('click', e => {
+    if (!plainClick(e)) return;
+    e.preventDefault();
+    visit((active+1)%MONOGRAPH.length);
     window.scrollTo(0,0);
+  });
+  find('.skip').addEventListener('click', e => {
+    if (!plainClick(e)) return;
+    e.preventDefault();
+    MONOGRAPH[active].section.focus();
+  });
+  next.hidden = false;
+  function restore() {
+    const i = indexAtLocation();
+    const requested = Math.max(0, clients.indexOf(location.hash.split('/')[1]));
+    if (active !== i) show(i,true);
+    if (requested !== client) chooseClient(requested);
   }
-}
+  addEventListener('popstate',restore);
+  addEventListener('hashchange',restore);
 
-$('case').addEventListener('change', event=>{
-  if (event.target.name !== 'draft' || votes[position]!==null) return;
-  drafts[position] = Number(event.target.value);
-  $('reveal').disabled = false;
-});
-$('case').addEventListener('submit', event=>{
-  event.preventDefault();
-  if (position>=3 || votes[position]!==null || drafts[position]===null) return;
-  votes[position] = drafts[position];
-  render('pick');
-});
-$('case').addEventListener('click',event=>{
-  const control = event.target.closest('[data-action]');
-  if (!control) return;
-  const cmd = control.dataset.action;
-  if (cmd==='again') {
-    votes.fill(null);
-    drafts.fill(null);
-    position=0;
-    reviewing=false;
-  } else if (cmd==='review') {
-    position=Number(control.dataset.case);
-    reviewing=true;
-  } else if (cmd==='back') {
-    position=Math.max(0,position-1);
-  } else if (cmd==='next') {
-    position=reviewing ? 3 : Math.min(3,position+1);
-    reviewing=false;
-  } else return;
-  render(cmd);
-});
-$('language').addEventListener('click',event=>{
-  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const url = event.currentTarget.href;
-  if (location.protocol === 'file:') return;
-  event.preventDefault();
-  history.replaceState(null,'',url);
-  lang = lang==='en' ? 'zh' : 'en';
-  render('language');
-});
-try {
-  render();
-} catch (error) {
-  $('case').textContent = locales[lang].issue;
-  console.error('Unable to load the cases.',error);
-}
+  // Invalidate stale clipboard results when the user switches command or chapter.
+  function clearFeedback() {
+    copyRequest++;
+    clearTimeout(statusTimer);
+    announcement.textContent = '';
+    announcement.classList.add('sr-only');
+    for (const btn of all('.copy-btn.copied')) {
+      btn.classList.remove('copied');
+      find('span',btn).textContent=announcement.dataset.copy;
+    }
+  }
+  function chooseClient(index) {
+    clearFeedback();
+    client = index;
+    if (active !== -1) {
+      const current = fragment(MONOGRAPH[active].tab);
+      syncLinks(active);
+      try { history.replaceState(null,'',current); }
+      catch { location.hash = current; }
+    }
+    all('[data-client]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.client===index)));
+    all('[data-host]').forEach(p=>{p.hidden = +p.dataset.host !== index;});
+    find('#starter-text code').textContent = ['$breakout','/breakout','@breakout'][index];
+  }
+  all('.client-picker').forEach(picker=>{
+    picker.hidden=false;
+    all('button',picker).forEach(b=>b.addEventListener('click',()=>chooseClient(+b.dataset.client)));
+  });
+  chooseClient(client);
+
+  function notify(message,manual = false) {
+    clearTimeout(statusTimer);
+    announcement.classList.toggle('sr-only',!manual);
+    announcement.textContent=message;
+    statusTimer=setTimeout(clearFeedback,manual?5000:1900);
+  }
+  function selectText(node) {
+    const details = node.closest('details');
+    if (details) details.open = true;
+    const range=document.createRange();
+    range.selectNodeContents(node);
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    if (node.getBoundingClientRect().top > innerHeight - 60) {
+      node.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+    }
+    notify(announcement.dataset.manual,true);
+  }
+  all('button[data-copy]').forEach(b=>{
+    b.hidden=false;
+    b.addEventListener('click',async()=>{
+      clearFeedback();
+      const request = copyRequest;
+      const node = document.getElementById(b.dataset.copy);
+      try {
+        await navigator.clipboard.writeText(node.textContent);
+      } catch {
+        if (request === copyRequest) selectText(node);
+        return;
+      }
+      if (request !== copyRequest) return;
+      notify(announcement.dataset.copied);
+      b.classList.add('copied');
+      find('span',b).textContent=announcement.dataset.copied;
+    });
+  });
+
+  engrave();
+  show(indexAtLocation());
+  document.documentElement.classList.add('interactive');
+})();
