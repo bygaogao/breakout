@@ -1,6 +1,6 @@
 ![Breakout. Keep the context. Break the pattern.](assets/cover.png)
 
-**English** · [简体中文](README.zh-CN.md) · [Blind test ↗](https://designgaogao-star.github.io/breakout/) · [Try it](#try) · [Install](#install)
+**English** · [简体中文](README.zh-CN.md) · [Blind test ↗](https://bygaogao.github.io/breakout/) · [Try it](#try) · [Install](#install)
 
 # What do you wish your agent would forget?
 
@@ -14,7 +14,7 @@ Breakout is an agent skill for that moment. Call it in the conversation you alre
 
 Keep the plan, change one part or redesign. You get the last word, even when your agent recommends something else.
 
-**[Which reply would you send?](https://designgaogao-star.github.io/breakout/)** Pick from three pairs of drafts before seeing which used an early version of Breakout. No sign-in. Your choices stay in the tab. [Read the results](#evidence).
+**[Which reply would you send?](https://bygaogao.github.io/breakout/)** Pick from three pairs of drafts before seeing which used an early version of Breakout. No sign-in. Your choices stay in the tab. [Read the results](#evidence).
 
 <a name="try" id="try"></a>
 
@@ -55,7 +55,7 @@ It kept the original drawing **and** carried over a check from its recommendatio
 
 ## Install in one project
 
-**[Download the skill ZIP](https://github.com/designgaogao-star/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip)**　·　[View the five files](skills/breakout/)　·　[Checksums](https://github.com/designgaogao-star/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
+**[Download the skill ZIP](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip)**　·　[View the five files](skills/breakout/)　·　[Checksums](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
 
 1. Unzip the download. Take the whole `breakout` folder next to `LICENSE`. If you downloaded the repository instead, take `skills/breakout`.
 2. Check for an existing copy. Pick **one** destination below and create missing parent folders in your project.
@@ -119,7 +119,7 @@ In three later, open-ended decisions, the full skill always named evidence that 
 
 These were small, single-run tests in Chinese. They establish no general advantage in accuracy or speed.
 
-[Methods and results](tests/results.md)　·　[Host checks](tests/results.md#clients)　·　[Share a case](https://github.com/designgaogao-star/breakout/issues/new?template=01-report.yml)
+[Methods and results](tests/results.md)　·　[Host checks](tests/results.md#clients)　·　[Share a case](https://github.com/bygaogao/breakout/issues/new?template=01-report.yml)
 
 ## The last instruction
 
@@ -157,6 +157,6 @@ Then you can erase the word you just typed.
 
 ---
 
-[v0.1.0-alpha.1](https://github.com/designgaogao-star/breakout/releases/tag/v0.1.0-alpha.1)　·　[简体中文](README.zh-CN.md)　·　[MIT license](LICENSE)
+[v0.1.0-alpha.1](https://github.com/bygaogao/breakout/releases/tag/v0.1.0-alpha.1)　·　[简体中文](README.zh-CN.md)　·　[MIT license](LICENSE)
 
 Copyright (c) 2026 GAOGAO. The MIT license covers the original skill, code, documentation, test cases, icon, illustrations and animations. The demo's DM Sans font is distributed under the [SIL Open Font License](docs/OFL.txt).

@@ -2,9 +2,9 @@
 
 [English guide](README.md)　·　[中文版本记录](CHANGELOG.zh-CN.md)
 
-## [Alpha 01 · v0.1.0-alpha.1](https://github.com/designgaogao-star/breakout/releases/tag/v0.1.0-alpha.1)
+## [Alpha 01 · v0.1.0-alpha.1](https://github.com/bygaogao/breakout/releases/tag/v0.1.0-alpha.1)
 
-First public prerelease. [Skill ZIP](https://github.com/designgaogao-star/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip) · [SHA-256](https://github.com/designgaogao-star/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
+First public prerelease. [Skill ZIP](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip) · [SHA-256](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
 
 ![Breakout Alpha 01](assets/release.png)
 

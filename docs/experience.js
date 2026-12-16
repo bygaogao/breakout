@@ -1,6 +1,6 @@
 'use strict';
 
-const repo = 'https://github.com/designgaogao-star/breakout';
+const repo = 'https://github.com/bygaogao/breakout';
 const $ = id => document.getElementById(id);
 const icon = d => '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+d+'"/></svg>';
 const arrow = icon('M2 10h15 M10 3l7 7-7 7');

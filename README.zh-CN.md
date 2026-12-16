@@ -1,6 +1,6 @@
 ![破局。保留上下文，跳出旧思路。](assets/cover-zh.png)
 
-**简体中文** · [英文版](README.md) · [三题盲测 ↗](https://designgaogao-star.github.io/breakout/zh.html) · [试用](#try) · [安装](#install)
+**简体中文** · [英文版](README.md) · [三题盲测 ↗](https://bygaogao.github.io/breakout/zh.html) · [试用](#try) · [安装](#install)
 
 # 你想让智能体忘掉什么？
 
@@ -14,7 +14,7 @@
 
 沿用原案、只改一个关键环节，还是重新设计？原方案可以胜出，最后由你选。
 
-**[你会发出哪一份？](https://designgaogao-star.github.io/breakout/zh.html)** 三次返工，六份交付。先选稿，再揭晓哪份用了早期的「破局」。无需登录，选择只在当前页面保留。也可以[直接看对照结果](#evidence)。
+**[你会发出哪一份？](https://bygaogao.github.io/breakout/zh.html)** 三次返工，六份交付。先选稿，再揭晓哪份用了早期的「破局」。无需登录，选择只在当前页面保留。也可以[直接看对照结果](#evidence)。
 
 <a name="try" id="try"></a>
 
@@ -55,7 +55,7 @@
 
 ## 安装到一个项目
 
-**[下载技能压缩包](https://github.com/designgaogao-star/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip)**　·　[查看五个文件](skills/breakout/)　·　[核对文件校验值](https://github.com/designgaogao-star/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
+**[下载技能压缩包](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip)**　·　[查看五个文件](skills/breakout/)　·　[核对文件校验值](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
 
 1. 解压后，找到和 `LICENSE` 并排的 `breakout` 文件夹。如果下载的是整个仓库，就取里面的 `skills/breakout`。
 2. 先检查项目里有没有同名技能。下表**只选一行**，缺少上层目录就先创建，再把整个文件夹放进去。
@@ -119,7 +119,7 @@
 
 两轮测试都用中文，每种条件每题只跑一次。这些结果还不能证明「破局」更准或更省时。
 
-[方法与完整结果](tests/comparison.md)　·　[客户端验证](tests/hosts.md)　·　[更多模拟题](tests/cases.md)　·　[反馈一个案例](https://github.com/designgaogao-star/breakout/issues/new?template=02-report-zh.yml)
+[方法与完整结果](tests/comparison.md)　·　[客户端验证](tests/hosts.md)　·　[更多模拟题](tests/cases.md)　·　[反馈一个案例](https://github.com/bygaogao/breakout/issues/new?template=02-report-zh.yml)
 
 ## 最后一条指令
 
