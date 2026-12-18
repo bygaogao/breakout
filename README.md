@@ -1,11 +1,13 @@
 <p>
-  <picture>
-    <source media="(max-width: 639px)" srcset="assets/cover-en-compact.png">
-    <img src="assets/cover.png" alt="Breakout. Keep the context. Break the pattern.">
-  </picture>
+  <a href="https://bygaogao.github.io/breakout/film.html">
+    <picture>
+      <source media="(max-width: 639px)" srcset="assets/cover-en-compact.png">
+      <img src="assets/cover.png" alt="Breakout. Keep the context. Break the pattern. Watch the 45-second film.">
+    </picture>
+  </a>
 </p>
 
-**English** · [简体中文](README.zh-CN.md) · [Interactive&nbsp;guide&nbsp;↗](https://bygaogao.github.io/breakout/)<br>[How&nbsp;it&nbsp;works](#how-it-works) · [Install](#install) · [Try&nbsp;it](#try) · [Final&nbsp;release](#final-release)
+**English** · [简体中文](README.zh-CN.md) · [Film&nbsp;00:45&nbsp;↗](https://bygaogao.github.io/breakout/film.html) · [Interactive&nbsp;guide&nbsp;↗](https://bygaogao.github.io/breakout/)<br>[How&nbsp;it&nbsp;works](#how-it-works) · [Install](#install) · [Try&nbsp;it](#try) · [Final&nbsp;release](#final-release)
 
 # What do you wish your agent would forget?
 
@@ -75,10 +77,12 @@ Unzip the archive and place the `breakout` folder (or `skills/breakout` from a r
 **[OpenCode](https://opencode.ai/docs/skills/)**　`~/.config/opencode/skills/breakout/SKILL.md`<br>In V2 use `@breakout` or load skill ID `breakout` (OpenCode also discovers `~/.agents/skills` and `~/.claude/skills` automatically).
 
 <p>
-  <picture>
-    <source media="(max-width: 639px)" srcset="assets/keys-compact.png">
-    <img src="assets/keys.png" alt="Three ways to call Breakout. Use $breakout in Codex, /breakout in Claude Code, or @breakout in OpenCode V2.">
-  </picture>
+  <a href="https://bygaogao.github.io/breakout/#summon">
+    <picture>
+      <source media="(max-width: 639px)" srcset="assets/keys-compact.png">
+      <img src="assets/keys.png" alt="Choose a client and copy a starter prompt. Use $breakout in Codex, /breakout in Claude Code, or @breakout in OpenCode V2.">
+    </picture>
+  </a>
 </p>
 
 Core instructions are authored in Chinese and instruct the agent to reply in your language.

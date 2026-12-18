@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Breakout — The 45-second film</title>
+  <meta name="description" content="A 45-second film about keeping your decisions and letting go of a stuck solution. With music and English subtitles.">
+  <link rel="canonical" href="https://bygaogao.github.io/breakout/film.html">
+  <link rel="alternate" hreflang="en" href="https://bygaogao.github.io/breakout/film.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://bygaogao.github.io/breakout/film-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://bygaogao.github.io/breakout/film.html">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="Breakout — Round five. Still on draft one.">
+  <meta property="og:description" content="A 45-second film about keeping your decisions and letting go of a stuck solution. With music and English subtitles.">
+  <meta property="og:url" content="https://bygaogao.github.io/breakout/film.html">
+  <meta property="og:image" content="https://bygaogao.github.io/breakout/share-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bygaogao.github.io/breakout/share-en.png">
+  <link rel="icon" href="icon.svg">
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="film.css">
+  <script src="film.js" defer></script>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="brand" href="index.html" aria-label="Breakout guide"><img width="34" height="34" src="icon.svg" alt="">Breakout</a>
+    <nav aria-label="Links">
+      <a href="index.html" class="guide">Guide</a>
+      <a id="language" href="film-zh.html" lang="zh-CN" hreflang="zh-CN"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>简体中文</a>
+      <a href="https://github.com/bygaogao/breakout" class="repo">GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section id="player" aria-label="Breakout film">
+      <div id="picture">
+        <video id="film" src="film.mp4" preload="none" playsinline controls aria-label="Breakout, 45 seconds">
+          <track kind="subtitles" src="film-en.vtt" srclang="en" label="English" default>
+          <track kind="captions" src="film-zh.vtt" srclang="zh-CN" label="简体中文">
+        </video>
+        <button type="button" id="gate" aria-label="Play film with sound" hidden>
+          <picture>
+            <source media="(max-width: 47.99rem) and (orientation: portrait)" srcset="film-portrait.webp">
+            <img width="1600" height="900" alt="" src="film.webp">
+          </picture>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5.5 3.2 21 12 5.5 20.8Z"/></svg></span>
+        </button>
+      </div>
+      <div id="subtitle" hidden></div>
+      <div id="deck" hidden>
+        <input id="seek" aria-label="Playback position" type="range" min="0" max="45" step="0.05" value="0">
+        <div class="transport">
+          <button type="button" id="play" aria-label="Play" data-play="Play" data-pause="Pause" title="Play"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5.5 3.2 21 12 5.5 20.8Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+          <span class="clock"><span id="now">00:00</span><span class="total"> / 00:45</span></span>
+          <button type="button" id="sound" aria-label="Mute" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 8.5a5.4 5.4 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></svg></button>
+          <button type="button" id="cc" aria-label="English subtitles" aria-pressed="true"><span>CC</span></button>
+          <button type="button" id="full" aria-label="Full screen" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></svg></button>
+        </div>
+      </div>
+      <p id="problem" role="alert" hidden>Playback failed. <a href="film.mp4">Open the MP4</a></p>
+    </section>
+    <div class="notes">
+      <div class="eyebrow"><i></i>Short film <span>/</span> 00:45</div>
+      <h1>Round five.<br>Still on draft one<em>.</em></h1>
+      <nav id="chapters" aria-label="Jump to a scene" hidden>
+        <ol>
+          <li><button type="button" data-at="0" aria-current="true"><span class="beat"></span><span class="time">00:00</span>One more patch<span class="jump"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5.5 3.2 21 12 5.5 20.8Z"/></svg></span></button></li>
+          <li><button type="button" data-at="10"><span class="beat"></span><span class="time">00:10</span>Break the pattern<span class="jump"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5.5 3.2 21 12 5.5 20.8Z"/></svg></span></button></li>
+          <li><button type="button" data-at="16"><span class="beat"></span><span class="time">00:16</span>Three keys<span class="jump"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5.5 3.2 21 12 5.5 20.8Z"/></svg></span></button></li>
+          <li><button type="button" data-at="20"><span class="beat"></span><span class="time">00:20</span>Keep the decisions<span class="jump"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5.5 3.2 21 12 5.5 20.8Z"/></svg></span></button></li>
+          <li><button type="button" data-at="25.75"><span class="beat"></span><span class="time">00:25</span>Your call<span class="jump"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5.5 3.2 21 12 5.5 20.8Z"/></svg></span></button></li>
+          <li><button type="button" data-at="36"><span class="beat"></span><span class="time">00:36</span>Stay in the thread<span class="jump"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5.5 3.2 21 12 5.5 20.8Z"/></svg></span></button></li>
+        </ol>
+      </nav>
+      <a id="try" href="index.html#summon">Try it in your thread<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </main>
+  <footer>
+    <details>
+      <summary>Film transcript<span aria-hidden="true">+</span></summary>
+      <div class="script">
+        <p><time datetime="PT0S">00:00</time><span>You’re revising a plan with AI. By round five, you’re still patching the first draft. The cursor hovers over New chat. Is it worth losing half a day of shared context? The music stops.</span></p>
+        <p><time datetime="PT10S">00:10</time><span>An orange line breaks through the frame. Breakout keeps the context and asks the agent to let go of its old solution.</span></p>
+        <p><time datetime="PT16S">00:16</time><span>Three keys click in turn. In Codex, type $breakout. In Claude Code, type /breakout. In OpenCode, type @breakout. File edits pause.</span></p>
+        <p><time datetime="PT20S">00:20</time><span>The orange line passes through three rings, holding on to decisions you’ve already made. It cuts through an assumption no one has questioned.</span></p>
+        <p><time datetime="PT25.75S">00:25</time><span>Keep the plan, replace a key part, or redesign it. The agent recommends 02. The cursor chooses 01. It’s your call. Install once across projects. Five static files, silent until called.</span></p>
+        <p><time datetime="PT36S">00:36</time><span>The plus sign on New chat becomes a cursor in the original conversation. You type $breakout and press Send. The arrow threads three rings and settles into the Breakout mark. Keep the context. Break the pattern.</span></p>
+      </div>
+    </details>
+    <p>Film by GAOGAO <span>·</span> Music <cite>Axiom</cite> (Suno)</p>
+  </footer>
+</div>
+</body>
+</html>

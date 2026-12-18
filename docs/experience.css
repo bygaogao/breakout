@@ -108,7 +108,7 @@ code { font: var(--regular) var(--note)/1.5 var(--mono); overflow-wrap: anywhere
 .brand,.repository,#language,.next,.copy-btn,.files a {
   display: inline-flex; align-items: center; justify-content: center; gap: .48em;
 }
-.edition,.colophon,.ordinal,#language,.kicker,.terms,footer,.files,.host p,.project p,.copy-btn,.dateline,#announcement {
+.colophon,.ordinal,#language,.kicker,.terms,footer,.files,.host p,.project p,.copy-btn,.dateline,#announcement {
   font-size: var(--note);
   line-height: 1.5;
 }
@@ -142,8 +142,6 @@ code { font: var(--regular) var(--note)/1.5 var(--mono); overflow-wrap: anywhere
 .brand { gap: .44em; font-size: var(--subhead); line-height: 1; font-weight: var(--bold); letter-spacing: -.035em; white-space: nowrap; min-height: 44px }
 .brand img { margin-left: -.32em; display: block; width: 1.95em; height: 1.95em }
 html:lang(zh) .brand { letter-spacing: -.014em }
-.edition { color: #d3cbb8; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap }
-.edition::before { content:""; width: .5em; height: .5em; border-radius: 50%; margin-right: .75em; display: inline-block; background: var(--flare); vertical-align: .1em }
 .opener { margin-top: calc(2.75 * var(--rhythm)); position: relative; z-index: 1; container-type: inline-size; min-width: 0 }
 h1 {
   --first-line: min(11.4cqi, 6.9vh, 5.5rem);
@@ -428,7 +426,6 @@ blockquote { border-left: 3px solid var(--flare); padding-left: clamp(.875rem, 3
 @container page (max-width: 68rem) {
   .toolbar { gap: .75rem }
   .tab { gap: .25em }
-  .edition { letter-spacing: .06em }
 }
 
 /* A horizontal cover leaves a full reading column on portrait tablets and phones. */
@@ -450,7 +447,6 @@ blockquote { border-left: 3px solid var(--flare); padding-left: clamp(.875rem, 3
     grid-template-rows: auto auto auto;
   }
   .mast,.colophon { grid-column: 1 / -1; min-height: 44px }
-  .edition { display: none }
   .opener { grid-area: 2 / 1; width: 100%; max-width: 22.5rem; margin-block: 1.5rem 1rem }
   h1 { --first-line: 11.4cqi; --second-line: 15cqi }
   html:lang(zh) h1 { --first-line: 12.4cqi; --second-line: 20.1cqi }
@@ -543,7 +539,7 @@ blockquote { border-left: 3px solid var(--flare); padding-left: clamp(.875rem, 3
     .spread { display: block; background: var(--paper) }
     .cover,main { min-height: 0; padding: 1.25rem 5vw }
     .cover { position: relative; top: auto; height: auto; grid-template-rows: auto auto min(50vw, 16rem) auto }
-    .edition,.ordinal { display: none }
+    .ordinal { display: none }
     .stem,html:lang(zh) .stem { font-size: min(9vw, 3.5rem) }
     .focus-word { font-size: min(12vw, 4.5rem) }
     html:lang(zh) .focus-word { font-size: min(15vw, 6rem) }
@@ -573,4 +569,76 @@ blockquote { border-left: 3px solid var(--flare); padding-left: clamp(.875rem, 3
   .host { padding-block: 14px }
   .art noscript { display: block; position: relative; width: 100%; height: 100%; overflow: hidden }
   .art img { width: 200%; object-fit: contain; object-position: right; right: 0 }
+}
+
+
+/* The cover stays still. The reel loads only on the separate film page. */
+.watch {
+  display:inline-flex; align-items:center; gap:.58rem; color:var(--paper);
+  font-size:var(--note); font-weight:var(--medium); min-height:44px; white-space:nowrap;
+}
+.watch svg { fill:var(--flare); flex:none; width:1.6em; height:1.6em }
+.watch path { fill:var(--ink) }
+.watch .duration { color:#c3bfb3; font: .92em/1 var(--mono); letter-spacing:.025em }
+.watch:hover,.watch:hover .duration { color:var(--flare) }
+.watch:hover svg { fill:var(--paper) }
+.mast { flex-wrap:wrap; row-gap:0 }
+@container page (60rem <= width < 68rem) {
+  .watch .duration { display:none }
+}
+@container page (width < 60rem) or ((width <= 100vh) and (width < 75rem)) {
+  /* The language switch is positioned on this line on portrait layouts. */
+  .mast { padding-inline-end:6.6rem; column-gap:.6rem }
+}
+@container page (max-width: 32rem) {
+  .mast { padding-inline-end:5.75rem }
+  .watch { gap:.4rem }
+  .watch span:not(.duration) { display:none }
+  .watch .duration { font-size:1em }
+}
+@container page (max-width: 23.5rem) {
+  #language .globe { display:none }
+  .mast { padding-inline-end:3.8rem; column-gap:.25rem }
+  .brand { font-size:clamp(.975rem,4.92cqi,1.1rem); gap:.33em }
+  .watch { gap:.27rem }
+}
+@container page (width < 19rem) {
+  .mast { padding-inline-end:0 }
+  .watch { min-height:36px }
+}
+
+/* The three client switches repeat the keycaps at 00:16 in the film. */
+.summon-box .client-picker {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start;
+  gap:clamp(.25rem,2.4cqi,1.1rem);
+  padding:clamp(1rem,4.6cqi,2rem) clamp(.45rem,4.2cqi,2.25rem) .65rem;
+  background-color:var(--ink); background-image:radial-gradient(#373730 .8px, transparent 1px);
+  background-size:16px 16px; border:0; border-radius:5px 5px 0 0;
+}
+.summon-box .client-picker button {
+  display:grid; justify-items:center; gap:.4rem; padding:0 0 .5rem;
+  color:#d2cfc4; font-size:clamp(.75rem,2.85cqi,1rem); line-height:1.3;
+}
+.summon-box .client-picker button::after { display:none }
+.summon-box .client-picker button:focus-visible { outline-color:var(--flare) }
+.summon-box .client-picker :is(button:hover,[aria-pressed=true]) { color:var(--paper) }
+.summon-box .client-picker [aria-pressed=true] span { color:#ff7a56 }
+.key { display:block; width:100%; max-width:12rem; overflow:visible; fill:none; stroke:#bcb7a9; stroke-width:1.2 }
+.key .socket { fill:var(--ink); stroke:#918e84 }
+.key .switch { fill:#292824 }
+.key .keytop { fill:#f6f5ee; stroke:#161614; stroke-width:1.8 }
+.key text { fill:var(--ink); stroke:none; font:600 25px/1 var(--mono); letter-spacing:-.03em }
+.key circle { fill:#b7b4ab; stroke:none }
+.key .cap { transition:transform .17s cubic-bezier(.18,.8,.36,1) }
+[aria-pressed=true] .key .cap { transform:translateY(11px) }
+[aria-pressed=true] .key :is(tspan,circle) { fill:#dc421b }
+[aria-pressed=true] .key .switch { fill:#88351e; stroke:var(--flare) }
+@media (hover:hover) {
+  button[aria-pressed=false]:hover .key .cap { transform: translateY(-3px) }
+}
+.summon-box .client-picker button:active .cap { transform:translateY(15px) }
+@media (prefers-reduced-motion:reduce) { .key .cap { transition:none } }
+@media (forced-colors:active) {
+  .summon-box .client-picker [aria-pressed=true] { outline:3px solid Highlight }
+  .key text { fill:ButtonText }
 }

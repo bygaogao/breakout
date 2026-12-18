@@ -242,13 +242,80 @@ def element_text(doc, tag, element_id):
     return unescape(re.sub(r"<[^>]*>", "", match[1]))
 
 
+def check_film_media(site):
+    """Check container structure and cue boundaries without installing a decoder."""
+    for name in ("film", "film-portrait"):
+        with (site / (name + ".webp")).open("rb") as stream:
+            header = stream.read(12)
+        require(header[:4] == b"RIFF" and header[8:] == b"WEBP", f"Invalid cover: {name}")
+        movie = site / (name + ".mp4")
+        with movie.open("rb") as stream:
+            header = stream.read(1_000_000)
+        moov, mdat = header.find(b"moov"), header.find(b"mdat")
+        require(header[4:8] == b"ftyp" and 0 < moov < mdat, f"{name}: fast start")
+        require(b"avc1" in header[moov:mdat] and b"mp4a" in header[moov:mdat],
+                f"{name}: expected H.264 picture and AAC audio")
+        require(mdat - 4 + struct.unpack_from(">I", header, mdat - 4)[0] == movie.stat().st_size,
+                f"{name}: truncated media")
+        mvhd = header.index(b"mvhd", moov, mdat)
+        require(header[mvhd + 4] == 0, f"{name}: movie header version")
+        scale, length = struct.unpack_from(">II", header, mvhd + 16)
+        require(scale and length == 45 * scale, f"{name}: expected 45 seconds")
+
+    timelines = []
+    for lang in ("en", "zh"):
+        blocks = read(site / f"film-{lang}.vtt").strip().split("\n\n")
+        require(blocks[0] == "WEBVTT" and len(blocks) > 1, f"{lang}: WebVTT header")
+        boundaries = ["00:00:00.000"]
+        for block in blocks[1:]:
+            timing, _, line = block.partition("\n")
+            start, _, end = timing.partition(" --> ")
+            require(start == boundaries[-1] and start < end and line.strip()
+                    and re.fullmatch(r"00:00:[0-4]\d\.\d{3}", end), f"{lang}: cue {timing}")
+            boundaries.append(end)
+        require(boundaries[-1] == "00:00:45.000", f"{lang}: captions end with film")
+        timelines.append(boundaries)
+    require(timelines[0] == timelines[1], "Subtitle timing differs between languages")
+
+
+def check_film_page(site, base, policy, lang, guide, md, page):
+    zh = lang == "zh"
+    film = "film-zh.html" if zh else "film.html"
+    other = "film.html" if zh else "film-zh.html"
+    require(page.select("a", id="watch", href=film), f"{lang}: guide film link")
+    require(f'<a href="{base}{film}">' in md and f"]({base}{film})" in md,
+            f"{lang}: README cover and text film links")
+    require(f'<a href="{base}{"zh.html" if zh else ""}#summon">' in md, f"{lang}: keycap link")
+    reel = Page(read(site / film))
+    require(reel.select("html", lang="zh-CN" if zh else "en")
+            and reel.select("link", rel="canonical", href=base + film)
+            and reel.select("a", id="language", href=other)
+            and reel.select("a", id="try", href=guide + "#summon"), f"{lang}: film navigation")
+    csp = reel.select("meta", **{"http-equiv": "Content-Security-Policy"})
+    require(len(csp) == 1 and {s.strip() for s in csp[0]["content"].split(";")}
+            == policy | {"media-src 'self'"}, f"{lang}: film resource policy")
+    videos = reel.select("video")
+    require(len(videos) == 1 and videos[0].get("src") == "film.mp4"
+            and videos[0].get("preload") == "none" and "controls" in videos[0]
+            and "autoplay" not in videos[0], f"{lang}: on-demand playback")
+    tracks = reel.select("track")
+    require({t["src"] for t in tracks} == {"film-en.vtt", "film-zh.vtt"}
+            and [t["src"] for t in tracks if "default" in t] == [f"film-{lang}.vtt"],
+            f"{lang}: caption tracks")
+    require([float(t["data-at"]) for t in reel.select("button") if "data-at" in t]
+            == [0, 10, 16, 20, 25.75, 36], f"{lang}: film chapters")
+
+
 def check_demo():
     site = ROOT / "docs"
     expected = {"index.html", "zh.html", "experience.js", "contours.js", "experience.css",
                 "share-en.png", "share-zh.png", "icon.svg", "dm-sans.woff2", "OFL.txt", ".nojekyll"}
     expected.update({"han-sans.woff2", "han-serif.woff2", "OFL-CJK.txt"})
+    expected.update({"film.html", "film-zh.html", "film.css", "film.js", "film-en.vtt",
+                     "film-zh.vtt", "film.mp4", "film-portrait.mp4", "film.webp", "film-portrait.webp"})
     actual = {p.name for p in site.iterdir() if p.is_file() and not p.is_symlink()}
     require(actual == expected, f"Unexpected Pages files: {sorted(actual ^ expected)}")
+    check_film_media(site)
     css = read(site / "experience.css")
     for font in ("dm-sans.woff2", "han-sans.woff2", "han-serif.woff2"):
         require((site / font).read_bytes().startswith(b"wOF2") and font in css, f"Local font: {font}")
@@ -268,6 +335,7 @@ def check_demo():
         doc = read(site / filename)
         page = Page(doc)
         canonical = base + ("zh.html" if lang == "zh" else "")
+        check_film_page(site, base, policy, lang, filename, md, page)
         other = "index.html" if lang == "zh" else "zh.html"
         headline = re.search(r"<h1>(.*?)</h1>", doc, re.S)
         expected_title = "你最想让 Agent 忘掉什么？" if lang == "zh" else "What should your agent forget?"
@@ -434,6 +502,7 @@ def check():
     print(f"PASS | {count} replays | {open_cases} open decisions | {quick} quick starts")
     print(f"PASS | {len(motion)} README animations | {frames} frames | 4 animations and 3 stills by default")
     print("PASS | 4 chapters | 2 localized pages | 2 share cards | copy text and install paths")
+    print("PASS | 45-second film | landscape and portrait | 2 caption tracks | 6 scene links")
     print("Checks saved results only. No new model runs or independent semantic grading.")
 
 

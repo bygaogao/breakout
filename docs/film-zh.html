@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Breakout · 破局 — 45 秒短片</title>
+  <meta name="description" content="一支 45 秒短片。留住已经做好的决定，只让 AI 忘掉旧解法。">
+  <link rel="canonical" href="https://bygaogao.github.io/breakout/film-zh.html">
+  <link rel="alternate" hreflang="en" href="https://bygaogao.github.io/breakout/film.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://bygaogao.github.io/breakout/film-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://bygaogao.github.io/breakout/film.html">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="Breakout · 破局 — 改到第五轮，还困在第一版。">
+  <meta property="og:description" content="一支 45 秒短片。留住已经做好的决定，只让 AI 忘掉旧解法。">
+  <meta property="og:url" content="https://bygaogao.github.io/breakout/film-zh.html">
+  <meta property="og:image" content="https://bygaogao.github.io/breakout/share-zh.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bygaogao.github.io/breakout/share-zh.png">
+  <link rel="icon" href="icon.svg">
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="film.css">
+  <script src="film.js" defer></script>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="brand" href="zh.html" aria-label="Breakout · 破局 使用指南"><img width="34" height="34" src="icon.svg" alt="">Breakout · 破局</a>
+    <nav aria-label="导航">
+      <a href="zh.html" class="guide">使用指南</a>
+      <a id="language" href="film.html" lang="en" hreflang="en"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>English</a>
+      <a href="https://github.com/bygaogao/breakout" class="repo">GitHub<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section id="player" aria-label="破局短片">
+      <div id="picture">
+        <video id="film" src="film.mp4" preload="none" playsinline controls aria-label="破局，45 秒">
+          <track kind="subtitles" src="film-en.vtt" srclang="en" label="English">
+          <track kind="captions" src="film-zh.vtt" srclang="zh-CN" label="简体中文" default>
+        </video>
+        <button type="button" id="gate" aria-label="有声播放短片" hidden>
+          <picture>
+            <source media="(max-width: 47.99rem) and (orientation: portrait)" srcset="film-portrait.webp">
+            <img width="1600" height="900" alt="" src="film.webp">
+          </picture>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5.5 3.2 21 12 5.5 20.8Z"/></svg></span>
+        </button>
+      </div>
+      <div id="subtitle" hidden></div>
+      <div id="deck" hidden>
+        <input id="seek" aria-label="播放进度" type="range" min="0" max="45" step="0.05" value="0">
+        <div class="transport">
+          <button type="button" id="play" aria-label="播放" data-play="播放" data-pause="暂停" title="播放"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5.5 3.2 21 12 5.5 20.8Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+          <span class="clock"><span id="now">00:00</span><span class="total"> / 00:45</span></span>
+          <button type="button" id="sound" aria-label="静音" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z"/><path d="M16 8.5a5.4 5.4 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></svg></button>
+          <button type="button" id="cc" aria-label="中文字幕" aria-pressed="false"><span>字幕</span></button>
+          <button type="button" id="full" aria-label="全屏" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></svg></button>
+        </div>
+      </div>
+      <p id="problem" role="alert" hidden>暂时无法播放。 <a href="film.mp4">直接打开视频</a></p>
+    </section>
+    <div class="notes">
+      <div class="eyebrow"><i></i>宣传短片 <span>/</span> 00:45</div>
+      <h1>改到第五轮，<br>还困在第一版<em>。</em></h1>
+      <nav id="chapters" aria-label="跳转到片段" hidden>
+        <ol>
+          <li><button type="button" data-at="0" aria-current="true"><span class="beat"></span><span class="time">00:00</span>又一个补丁<span class="jump"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5.5 3.2 21 12 5.5 20.8Z"/></svg></span></button></li>
+          <li><button type="button" data-at="10"><span class="beat"></span><span class="time">00:10</span>破开定式<span class="jump"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5.5 3.2 21 12 5.5 20.8Z"/></svg></span></button></li>
+          <li><button type="button" data-at="16"><span class="beat"></span><span class="time">00:16</span>三枚键帽<span class="jump"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5.5 3.2 21 12 5.5 20.8Z"/></svg></span></button></li>
+          <li><button type="button" data-at="20"><span class="beat"></span><span class="time">00:20</span>锁住决定<span class="jump"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5.5 3.2 21 12 5.5 20.8Z"/></svg></span></button></li>
+          <li><button type="button" data-at="25.75"><span class="beat"></span><span class="time">00:25</span>你来拍板<span class="jump"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5.5 3.2 21 12 5.5 20.8Z"/></svg></span></button></li>
+          <li><button type="button" data-at="36"><span class="beat"></span><span class="time">00:36</span>留在原对话<span class="jump"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5.5 3.2 21 12 5.5 20.8Z"/></svg></span></button></li>
+        </ol>
+      </nav>
+      <a id="try" href="zh.html#summon">回到原对话试试<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </main>
+  <footer>
+    <details>
+      <summary>画面与声音文字稿<span aria-hidden="true">+</span></summary>
+      <div class="script">
+        <p><time datetime="PT0S">00:00</time><span>和 AI 改方案。第一轮，第三轮，第五轮。旧补丁越叠越厚，光标悬在「新建对话」上。半天默契，全部清零？音乐停了半秒。</span></p>
+        <p><time datetime="PT10S">00:10</time><span>橙线划开画面，穿过「破局」两个字。留住来路，破开定式。只让 AI 忘掉旧解法。</span></p>
+        <p><time datetime="PT16S">00:16</time><span>三枚键帽依次按下。Codex 用 $breakout，Claude Code 用 /breakout，OpenCode 用 @breakout。先暂停修改文件。</span></p>
+        <p><time datetime="PT20S">00:20</time><span>橙线从 @ 的末笔穿出，沿途扣住三个环，锁住已经做出的决定，斩断一直没有被质疑的假设。</span></p>
+        <p><time datetime="PT25.75S">00:25</time><span>三条路并排展开。沿用原案、替换关键一环、重新设计。它首推 02，你选了 01。拍板权归你。一次装入电脑，全项目待命。五个静态文件，平时保持静默。</span></p>
+        <p><time datetime="PT36S">00:36</time><span>「新建对话」的加号收成一根输入光标。留在原对话，输入 $breakout，发送。箭头穿过三个环，收进 Breakout 的标志。留住来路，破开定式。</span></p>
+      </div>
+    </details>
+    <p>不愧是高高 <span>·</span> 配乐 <cite>Axiom</cite>（Suno）</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -37,7 +37,7 @@
     <header class="cover">
       <div class="mast">
         <a href="https://github.com/bygaogao/breakout/blob/main/README.zh-CN.md" class="brand" target="_blank" rel="noopener noreferrer"><img src="icon.svg" alt="" width="44" height="44"><span>Breakout · 破局</span></a>
-        <span class="edition micro" title="5 个纯静态文件 · 零常驻 Token 税">Alpha 01</span>
+        <a class="watch" id="watch" href="film-zh.html" aria-label="观看 45 秒短片"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M9 6.7 18 12l-9 5.3Z"/></svg><span>观看短片</span><span class="duration">00:45</span></a>
       </div>
       <div class="opener">
         <h1><span class="stem">你最想让 <span lang="en">Agent</span></span> <span class="focus-word">忘掉什么<em>？</em></span></h1>
@@ -134,9 +134,45 @@
           </header>
           <div class="summon-box">
             <div class="client-picker" role="group" aria-label="选择客户端" hidden>
-              <button type="button" data-client="0" aria-pressed="true">Codex</button>
-              <button type="button" data-client="1" aria-pressed="false">Claude Code</button>
-              <button type="button" data-client="2" aria-pressed="false">OpenCode</button>
+              <button type="button" data-client="0" aria-pressed="true">
+                <svg class="key" viewBox="0 0 200 100" aria-hidden="true">
+                  <path class="socket" d="M12 16Q14 7 24 7H176Q186 7 188 16L198 85Q200 97 188 97H12Q0 97 2 85Z"/>
+                  <path class="switch" d="M12 14H188L198 79Q199 88 189 88H11Q1 88 2 79Z"/>
+                  <g class="cap">
+                    <path class="keytop" d="M12 12Q14 3 23 3H177Q186 3 188 12L195 57Q197 68 185 68H15Q3 68 5 57Z"/>
+                    <path d="M17 13Q18 8 25 8H175Q182 8 183 13L189 56Q190 62 183 62H17Q10 62 11 56Z"/>
+                    <text x="100" y="44" text-anchor="middle"><tspan>$</tspan>breakout</text>
+                    <circle cx="170" cy="17" r="2.7"/>
+                  </g>
+                </svg>
+                <span>Codex</span>
+              </button>
+              <button type="button" data-client="1" aria-pressed="false">
+                <svg class="key" viewBox="0 0 200 100" aria-hidden="true">
+                  <path class="socket" d="M12 16Q14 7 24 7H176Q186 7 188 16L198 85Q200 97 188 97H12Q0 97 2 85Z"/>
+                  <path class="switch" d="M12 14H188L198 79Q199 88 189 88H11Q1 88 2 79Z"/>
+                  <g class="cap">
+                    <path class="keytop" d="M12 12Q14 3 23 3H177Q186 3 188 12L195 57Q197 68 185 68H15Q3 68 5 57Z"/>
+                    <path d="M17 13Q18 8 25 8H175Q182 8 183 13L189 56Q190 62 183 62H17Q10 62 11 56Z"/>
+                    <text x="100" y="44" text-anchor="middle"><tspan>/</tspan>breakout</text>
+                    <circle cx="170" cy="17" r="2.7"/>
+                  </g>
+                </svg>
+                <span>Claude Code</span>
+              </button>
+              <button type="button" data-client="2" aria-pressed="false">
+                <svg class="key" viewBox="0 0 200 100" aria-hidden="true">
+                  <path class="socket" d="M12 16Q14 7 24 7H176Q186 7 188 16L198 85Q200 97 188 97H12Q0 97 2 85Z"/>
+                  <path class="switch" d="M12 14H188L198 79Q199 88 189 88H11Q1 88 2 79Z"/>
+                  <g class="cap">
+                    <path class="keytop" d="M12 12Q14 3 23 3H177Q186 3 188 12L195 57Q197 68 185 68H15Q3 68 5 57Z"/>
+                    <path d="M17 13Q18 8 25 8H175Q182 8 183 13L189 56Q190 62 183 62H17Q10 62 11 56Z"/>
+                    <text x="100" y="44" text-anchor="middle"><tspan>@</tspan>breakout</text>
+                    <circle cx="170" cy="17" r="2.7"/>
+                  </g>
+                </svg>
+                <span>OpenCode</span>
+              </button>
             </div>
             <div class="prompt">
               <div class="prompt-heading"><h3>已安装技能 · <span class="unit">自然唤醒示例</span></h3><button type="button" class="copy-btn" data-copy="starter-text" aria-label="复制 · 已安装技能 · 自然唤醒示例" hidden><svg class="glyph copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16h-.5A1.5 1.5 0 0 1 3 14.5V4.7C3 3.8 3.8 3 4.7 3h9.6c1 0 1.7.8 1.7 1.7V5"/></svg><svg class="glyph check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5.5 5.5L20 6"/></svg><span>复制</span></button></div>

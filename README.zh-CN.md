@@ -1,11 +1,13 @@
 <p>
-  <picture>
-    <source media="(max-width: 639px)" srcset="assets/cover-zh-compact.png">
-    <img src="assets/cover-zh.png" alt="Breakout　留住来路，破开定式。">
-  </picture>
+  <a href="https://bygaogao.github.io/breakout/film-zh.html">
+    <picture>
+      <source media="(max-width: 639px)" srcset="assets/cover-zh-compact.png">
+      <img src="assets/cover-zh.png" alt="Breakout　留住来路，破开定式。 观看 45 秒短片。">
+    </picture>
+  </a>
 </p>
 
-**简体中文** · [English](README.md) · [交互单页&nbsp;↗](https://bygaogao.github.io/breakout/zh.html)<br>[工作原理](#how-it-works) · [安装](#install) · [试用](#try) · [终版说明](#final-release)
+**简体中文** · [English](README.md) · [短片&nbsp;00:45&nbsp;↗](https://bygaogao.github.io/breakout/film-zh.html) · [交互单页&nbsp;↗](https://bygaogao.github.io/breakout/zh.html)<br>[工作原理](#how-it-works) · [安装](#install) · [试用](#try) · [终版说明](#final-release)
 
 # 你最想让 Agent 忘掉什么？
 
@@ -75,10 +77,12 @@
 **[OpenCode](https://opencode.ai/docs/skills/)**　`~/.config/opencode/skills/breakout/SKILL.md`<br>V2 输入 `@breakout`，或要求按 ID 加载 `breakout`（已装过上面两处之一可直接识别，无需重装）。
 
 <p>
-  <picture>
-    <source media="(max-width: 639px)" srcset="assets/keys-compact.png">
-    <img src="assets/keys.png" alt="三种唤出方式。Codex 输入 $breakout，Claude Code 输入 /breakout，OpenCode V2 输入 @breakout。">
-  </picture>
+  <a href="https://bygaogao.github.io/breakout/zh.html#summon">
+    <picture>
+      <source media="(max-width: 639px)" srcset="assets/keys-compact.png">
+      <img src="assets/keys.png" alt="选择客户端并复制唤醒口令。Codex 输入 $breakout，Claude Code 输入 /breakout，OpenCode V2 输入 @breakout。">
+    </picture>
+  </a>
 </p>
 
 底层指令由中文写就，Agent 会自动沿用你对话时的语言作答。

@@ -13,6 +13,8 @@
   const tabs = find('.tabs');
   const next = find('.next');
   const language = find('#language');
+  const film = find('#watch');
+  const filmPage = film.getAttribute('href');
   const alternate = language.getAttribute('href');
   const announcement = find('#announcement');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -31,6 +33,7 @@
     const after = MONOGRAPH[(index + 1) % MONOGRAPH.length].tab;
     language.setAttribute('href', alternate + (index === 0 && !client ? '' : fragment(here)));
     next.setAttribute('href', fragment(after));
+    film.setAttribute('href', filmPage + (client ? '#' + clients[client] : ''));
   }
 
   // Three small engravings share the cover's line, point and circumference.
