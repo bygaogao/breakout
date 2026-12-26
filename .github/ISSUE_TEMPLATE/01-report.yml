@@ -13,7 +13,9 @@ body:
         - A requirement was lost
         - A cancelled decision came back
         - My choice was ignored
-        - Installation or invocation failed
+        - A short handoff dropped an important condition
+        - A targeted edit changed other text
+        - Installation, upgrade or invocation failed
         - A simpler prompt worked as well
         - Something else
     validations:
@@ -22,7 +24,7 @@ body:
     id: client
     attributes:
       label: Client and version
-      placeholder: "For example, Codex on Windows · Alpha 01"
+      placeholder: "For example, Codex on Windows · Alpha 02"
   - type: textarea
     id: case
     attributes:

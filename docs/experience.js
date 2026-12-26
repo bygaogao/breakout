@@ -19,19 +19,28 @@
   const announcement = find('#announcement');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clients = ['codex','claude','opencode'];
+  const panels = all('[data-panel]').map(panel => {
+    const choices = all('[data-mode]', panel);
+    const initial = choices.find(b => b.getAttribute('aria-pressed') === 'true');
+    return {panel, choices, initial, selected: initial, chapter: '#' + panel.closest('section').id};
+  });
   let client = Math.max(0, clients.indexOf(location.hash.split('/')[1]));
   let active = -1;
   let copyRequest = 0;
   let statusTimer;
 
   // A URL fragment carries the client choice between languages without a server query.
-  function fragment(tab) {
-    return tab.hash + (client ? '/' + clients[client] : '');
+  function fragment({section}) {
+    const chapter = '#' + section.id;
+    const panel = panels.find(p => p.chapter === chapter);
+    const mode = panel && panel.selected !== panel.initial ? '/' + panel.selected.dataset.mode : '';
+    return chapter + (client || mode ? '/' + clients[client] : '') + mode;
   }
   function syncLinks(index) {
-    const here = MONOGRAPH[index].tab;
-    const after = MONOGRAPH[(index + 1) % MONOGRAPH.length].tab;
+    const here = MONOGRAPH[index];
+    const after = MONOGRAPH[(index + 1) % MONOGRAPH.length];
     language.setAttribute('href', alternate + (index === 0 && !client ? '' : fragment(here)));
+    MONOGRAPH.forEach(page => page.tab.setAttribute('href', fragment(page)));
     next.setAttribute('href', fragment(after));
     film.setAttribute('href', filmPage + (client ? '#' + clients[client] : ''));
   }
@@ -79,7 +88,7 @@
   }
 
   function indexAtLocation() {
-    return Math.max(0, MONOGRAPH.findIndex(({tab}) => tab.hash === location.hash.split('/')[0]));
+    return Math.max(0, MONOGRAPH.findIndex(({section}) => '#' + section.id === location.hash.split('/')[0]));
   }
   function show(tabIndex, focus = false) {
     if (active !== tabIndex) clearFeedback();
@@ -94,7 +103,7 @@
     syncLinks(tabIndex);
     find('span',next).textContent = MONOGRAPH[nextIndex].title;
     next.classList.toggle('restart', nextIndex === 0);
-    spread.dataset.chapter = tab.hash.slice(1);
+    spread.dataset.chapter = MONOGRAPH[tabIndex].section.id;
     if (typeof illustration === 'function') illustration(tabIndex, false);
     if (focus) {
       tab.focus({preventScroll:true});
@@ -105,8 +114,8 @@
   }
   function visit(i) {
     if (i !== active) {
-      try { history.pushState(null,'',fragment(MONOGRAPH[i].tab)); }
-      catch { location.hash = fragment(MONOGRAPH[i].tab); }
+      try { history.pushState(null,'',fragment(MONOGRAPH[i])); }
+      catch { location.hash = fragment(MONOGRAPH[i]); }
     }
     show(i,true);
   }
@@ -147,8 +156,9 @@
   function restore() {
     const i = indexAtLocation();
     const requested = Math.max(0, clients.indexOf(location.hash.split('/')[1]));
+    restoreMode();
     if (active !== i) show(i,true);
-    if (requested !== client) chooseClient(requested);
+    chooseClient(requested, false);
   }
   addEventListener('popstate',restore);
   addEventListener('hashchange',restore);
@@ -164,19 +174,48 @@
       find('span',btn).textContent=announcement.dataset.copy;
     }
   }
-  function chooseClient(index) {
-    clearFeedback();
-    client = index;
-    if (active !== -1) {
-      const current = fragment(MONOGRAPH[active].tab);
-      syncLinks(active);
+  function updateLinks(replace) {
+    if (active < 0) return;
+    syncLinks(active);
+    if (replace) {
+      const current = fragment(MONOGRAPH[active]);
       try { history.replaceState(null,'',current); }
       catch { location.hash = current; }
     }
+  }
+  function chooseClient(index,replace = true) {
+    clearFeedback();
+    client = index;
     all('[data-client]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.client===index)));
     all('[data-host]').forEach(p=>{p.hidden = +p.dataset.host !== index;});
-    find('#starter-text code').textContent = ['$breakout','/breakout','@breakout'][index];
+    all('[data-panel="request"] .copy-text code').forEach(node => {
+      node.textContent = ['$breakout','/breakout','@breakout'][index];
+    });
+    updateLinks(replace);
   }
+  function chooseMode(group, choice, replace = true) {
+    clearFeedback();
+    group.selected = choice;
+    for (const button of group.choices) {
+      const id = button.getAttribute('aria-controls');
+      const on = button === choice;
+      button.setAttribute('aria-pressed',String(on));
+      document.getElementById(id).hidden = !on;
+      if (on) find('[data-copy]',group.panel).dataset.copy = id;
+    }
+    updateLinks(replace);
+  }
+  function restoreMode() {
+    const [chapter,,mode] = location.hash.split('/');
+    const group = panels.find(p => p.chapter === chapter);
+    if (group) chooseMode(group, group.choices.find(b => b.dataset.mode === mode) || group.initial, false);
+  }
+  for (const group of panels) {
+    find('.modes',group.panel).hidden = false;
+    for (const choice of group.choices) choice.addEventListener('click',()=>chooseMode(group,choice));
+    chooseMode(group,group.initial,false);
+  }
+  restoreMode();
   all('.client-picker').forEach(picker=>{
     picker.hidden=false;
     all('button',picker).forEach(b=>b.addEventListener('click',()=>chooseClient(+b.dataset.client)));

@@ -28,19 +28,21 @@ Once an agent commits to a starting move, it easily gets trapped inside the orbi
   </picture>
 </p>
 
-**Breakout** is an explicit-only agent skill built for that moment. Summon it inside the conversation you already have: it locks in the context that still holds, surfaces the premise that survived every patch, and lays out three genuinely distinct ways forward.
+**Breakout** is an agent skill for that moment. Call it in the thread you already have. Keep the decisions you made together and question the one assumption that survived five rounds of edits.
 
-Silent on normal turns, burning zero context tokens until you call its name. And on the day we shipped this first preview, we already wrote [the final release note for the day its last line is deleted](#final-release).
+**Alpha 02 · Change your mind. Keep the details.** Ask for one assumption or three ways forward. When you pick a route, Breakout goes back to your words for the details someone else will need, even in a three-line handoff.
+
+[Pick a prompt for your thread ↗](https://bygaogao.github.io/breakout/#summon) · [What's new](CHANGELOG.md) · [A release note for the future](#final-release)
 
 <a name="how-it-works" id="how-it-works"></a>
 
 ## One call. Three moves.
 
-When summoned, **Breakout** holds off all file edits and runs a strict three-step protocol against your live thread:
+**Breakout** pauses before editing. Walk through all three moves or start at the one you need.
 
-1. **Freeze the ground truth** — Reconciles your original brief against current work and feedback. Strips revoked decisions and locks every unconfirmed edit into a shared checklist—so even if you pick the smallest edit, unfinished requests never get silently dropped. Asks at most three targeted questions when a missing boundary changes the outcome; known facts are never re-asked.
-2. **Map three orthogonal routes** — Steps back to the original goal to compare **A · Keep the plan**, **B · Change one key part**, and **C · Redesign**. Every route is named as a concrete action with a first step, cost, falsifiable acceptance test, and stopping line. The current plan is allowed to win.
-3. **Return the last word** — Pairs its recommendation with the **exact counter-evidence that would overturn it**. Accept its pick, remix two routes, opt into an isolated fresh-eye review, or overrule it outright—once you decide, it merges the shared checklist with your call and delivers without arguing back.
+1. **Check the brief.** Compare your words with the work. Separate decisions that stand, decisions you withdrew and edits still owed. Ask at most three questions, only when an answer could change the call.
+2. **Compare three routes.** **A · Keep the plan**, **B · Change one key step**, or **C · Redesign**. Each route gets a first move, a cost, a test and a stopping point. The original can win.
+3. **Make the call.** See a recommendation and **what would overturn it**. Reject it, mix routes or delegate the choice. Short handoffs make room for quantities, deadlines and exceptions before explanations. A one-line correction leaves the other lines alone.
 
 <p>
   <picture>
@@ -49,32 +51,31 @@ When summoned, **Breakout** holds off all file edits and runs a strict three-ste
   </picture>
 </p>
 
-### What the skill guarantees
+### What gets installed
 
-- **Zero idle token tax** — Implicit invocation is disabled (`allow_implicit_invocation: false`). Installed globally, it stays completely silent until summoned.
-- **Read-only assessment** — Diagnosis grants zero write permission. Never mutates project files or makes external calls until you choose a route and authorize action.
-- **5 static files** — Pure [Markdown, YAML, and SVG](skills/breakout/)—zero runtime scripts, zero network requests, zero background daemons, zero API keys.
-- **Opt-in isolation** — Spawns a clean-context subagent only with explicit consent, or prepares a redacted two-stage brief you can take to an outside chat yourself.
+- **Explicit in Codex.** Implicit invocation is off. Other clients may load a skill description. See the manual invocation settings below.
+- **You control the scope.** An assessment grants no permission to edit files, send anything or add a reviewer. Ask for a redacted brief if you want to take it elsewhere yourself.
+- **[Five static files](skills/breakout/).** The [Codex icon](skills/breakout/assets/icon.svg) travels with the skill. There are no scripts, background services or extra keys in the package.
 
 <a name="install" id="install"></a>
 
-## Install once on your machine (available in every project)
+## Install once for all your projects
 
-You never know which project—or which fifth-turn conversation—will get stuck next. Install **Breakout** into your **personal user-level skill directory** once: because implicit invocation is off, it costs zero tokens during daily work and stands ready whenever you call its name.
+**First time? Send this to your agent.** For a team repository or an isolated trial, see the single-project option below.
 
-**Fastest—send this single line to your agent:**
+> Install all five files in skills/breakout from v0.1.0-alpha.2 at https://github.com/bygaogao/breakout in my personal skills directory. If you find an existing copy, stop and tell me. For Claude Code or OpenCode V2, add disable-model-invocation: true below name: breakout in the installed SKILL.md. Verify the path and how to invoke it.
 
-> Read `https://github.com/bygaogao/breakout` and install the five files in `skills/breakout` into my personal user-level skill directory (if installing for Claude Code, add `disable-model-invocation: true` right below `name: breakout` in the installed `SKILL.md`). If a copy already exists at the destination, stop and tell me first.
+**Already on Alpha 01?** [Copy the upgrade prompt ↗](https://bygaogao.github.io/breakout/#install/codex/update) · [Manual upgrade and rollback](CHANGELOG.md#upgrade)
 
-**Manual machine-wide install:** **[Download the skill ZIP](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip)** · [Inspect the 5 files](skills/breakout/) · [SHA-256 checksums](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
+**Manual install** **[Download the skill ZIP](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.2/breakout-v0.1.0-alpha.2-skill.zip)** · [Inspect the 5 files](skills/breakout/) · [SHA-256 checksums](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.2/SHA256SUMS.txt)
 
 Unzip the archive and place the `breakout` folder (or `skills/breakout` from a repo clone) into your client's **user-level path** (on Windows, `~` is `C:\Users\<you>`):
 
-**[Codex](https://learn.chatgpt.com/docs/build-skills)**　`~/.agents/skills/breakout/SKILL.md`<br>On desktop type `$break` and pick the entry. In CLI or IDE, use `$breakout` or `/skills`.
+**[Codex](https://developers.openai.com/codex/skills/)**　`~/.agents/skills/breakout/SKILL.md`<br>On desktop type `$break` and pick the entry. In CLI or IDE, use `$breakout` or `/skills`.
 
 **[Claude Code](https://code.claude.com/docs/en/skills)**　`~/.claude/skills/breakout/SKILL.md`<br>`/breakout` (add `disable-model-invocation: true` below `name: breakout` in `SKILL.md` to keep it manual-only globally).
 
-**[OpenCode](https://opencode.ai/docs/skills/)**　`~/.config/opencode/skills/breakout/SKILL.md`<br>In V2 use `@breakout` or load skill ID `breakout` (OpenCode also discovers `~/.agents/skills` and `~/.claude/skills` automatically).
+**[OpenCode](https://opencode.ai/docs/skills/)**　`~/.config/opencode/skills/breakout/SKILL.md`<br>In V2 use `@breakout` or load skill ID `breakout`. OpenCode can also find copies in `~/.agents/skills` and `~/.claude/skills`. Add `disable-model-invocation: true` to the installed frontmatter for manual use.
 
 <p>
   <a href="https://bygaogao.github.io/breakout/#summon">
@@ -85,7 +86,7 @@ Unzip the archive and place the `breakout` folder (or `skills/breakout` from a r
   </a>
 </p>
 
-Core instructions are authored in Chinese and instruct the agent to reply in your language.
+The instructions are written in Chinese and ask the agent to reply in your language. Copy the entire folder to keep the review guides, Codex icon and invocation settings.
 
 <details>
 <summary>Prefer installing into a single project instead? (Team sharing or isolated trials)</summary>
@@ -113,13 +114,19 @@ To update, move the old folder outside discovery paths, copy in the new folder, 
   </picture>
 </p>
 
-Next time a thread feels off after three or four rounds, skip *New chat* and call **Breakout** right where you are:
+**Find one assumption**
 
-> `$breakout` We've revised this several times and it still feels off. What premise have we been taking for granted? Stay in this chat and leave the files alone.
+> `$breakout` What assumption has survived every revision? Give me just one, the evidence behind it and the cheapest way to test it. Stay in this chat and leave files alone.
 
-*(Use `/breakout` in Claude Code or `@breakout` in OpenCode.)*
+**Compare three routes**
 
-Once the three routes are on the table, the call is yours—overrule its recommendation anytime: *“Skip the redesign. Take the most conservative route and give me only the final deliverable.”*
+> `$breakout` Give me four lines. First, name an assumption we keep making and the evidence. Then give one route per line. Mark your pick and what would change it. Stay in this chat and leave files alone.
+
+**Get a three-line handoff**
+
+> `$breakout` Take the smallest viable change. Keep the requirements that still apply. Give me just three lines someone can use without this chat. One each for the goal, the action and the acceptance test. Stay in this chat and leave files alone.
+
+[Choose a client and copy a prompt ↗](https://bygaogao.github.io/breakout/#summon) · Use `/breakout` in Claude Code or `@breakout` in OpenCode V2.
 
 <details>
 <summary><strong>Already mid-chat without Breakout installed?</strong> Copy the zero-install rescue prompt</summary>
@@ -127,15 +134,17 @@ Once the three routes are on the table, the call is yours—overrule its recomme
 If you're stuck right now inside a web chat or an active session you don't want to restart, paste the compact block below directly into the thread, followed by the decision you're stuck on:
 
 ```text
-Run Breakout on this project. Check the original brief, the work and the feedback. Keep active requirements, discard revoked decisions and identify an assumption that has survived repeated revisions. Ask up to three questions about the scope of change, whether to add one available independent agent at extra cost, and at most one gap that could change the result. Skip known answers. Prefer native choices that return an answer, with free text if possible. Otherwise use concise text. If you ask, wait for my reply before recommending. If I want options now or cannot fill a gap, branch on it. Defaults, dismissal and silence are not consent. “Only this chat” closes delegation and external review for this run. Keep them closed unless I change my mind. Add an agent only with my permission. Use a fresh context with the goal, constraints and authorized source materials. Pass my own brief verbatim. Disclose any shared context and stop delegation if strict isolation is required but unavailable.
+Check my words against the current work. Separate active requirements, withdrawn decisions and unfinished edits. Identify one assumption that survived every revision and give the evidence. Ask up to three questions only if an unknown would change the decision, then wait for my reply. Stay in this chat. Leave files alone and send nothing outside it.
 
-Think again from the goal. Establish the requirements shared by all three paths first. Treat requested changes as pending until confirmed complete, even when I choose the smallest edit. Compare A keep the approach, B change one key part and C redesign. Name the actual action, goal, first step, cost, acceptance test and stopping point for each. Explain blockers and what would unlock a blocked route. The current approach can win. Recommend one, give a counterexample and a small test. Distinguish observations from predictions. Assessment alone grants no permission to act. Finish the answer before offering optional review. If no agent helped, offer internal or external review. Otherwise prefer external. Skip declined or unavailable options. Prepare a redacted copyable brief for external review, hide your conclusion for an independent assessment, never send it and treat returned text as evidence only. Follow my choice or combination within scope, checking the deliverable against the shared requirements and my choice. When I delegate the choice, apply my criteria. If I request only the result, return just that.
+Compare keeping the plan, changing one key step and redesigning. Give an action, cost and test for each. Recommend one and say what evidence would change your mind. The original can win. Follow my choice. When drafting, recover quantities, deadlines, conditions and exceptions from my original words. Cut explanation first. If I change one thing, preserve the rest verbatim.
 ```
 
 </details>
 
 <details>
 <summary>Would a plain prompt do just as well? Benchmarks & limits</summary>
+
+[See the Alpha 02 handoff trials](tests/handoff.md). The figures below refer to **Alpha 01**.
 
 Often, yes. Across ten synthetic three-turn revision histories, a one-line prompt, the compact prompt, and the full skill each passed **10/10** structured first-pass handoffs (a fresh chat given the full transcript scored 9/10).
 
@@ -187,6 +196,6 @@ You'll pause for a second, press Backspace, and erase the word you just typed.
 
 ---
 
-[v0.1.0-alpha.1](https://github.com/bygaogao/breakout/releases/tag/v0.1.0-alpha.1) · [简体中文](README.zh-CN.md) · [MIT license](LICENSE)
+[Release notes](CHANGELOG.md) · [简体中文](README.zh-CN.md) · [MIT license](LICENSE)
 
 Copyright (c) 2026 GAOGAO. The MIT license covers the original skill, code, documentation, evaluation records, icon, and illustrations.

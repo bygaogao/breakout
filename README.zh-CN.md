@@ -28,19 +28,21 @@
   </picture>
 </p>
 
-**Breakout（破局）** 就是为这一刻写的 Agent Skill。不必另起炉灶，就在原对话里点名唤出它——守住仍然有效的来路与约束，揪出那个历经数轮修补却从未被怀疑过的前提，为你摆出三条真正拉开了梯度的去路。
+**Breakout · 破局** 就是为这一刻写的 Agent Skill。在原对话里唤出它，留住已经拍板的事，找出那个改了五轮却从没动过的前提。
 
-平时静默无声，不占一字上下文，只在困局时登场。而在发布第一个预览版的今天，我们已经替它写好了[把自身彻底删空的那封终版说明](#final-release)。
+**Alpha 02 · 改主意，别漏条件。** 你可以只问一个前提，也可以要三条去路。等你选定，哪怕最后只交三行，写给接手人的条件也要从原话里找回来。
+
+[选一句带回你的对话 ↗](https://bygaogao.github.io/breakout/zh.html#summon) · [看看这次改了什么](CHANGELOG.zh-CN.md) · [读那封预写的终版说明](#final-release)
 
 <a name="how-it-works" id="how-it-works"></a>
 
 ## 一次点名，三步破局
 
-唤出 **Breakout** 时，它会先按住改文件的手，在当前上下文中走完三步契约：
+唤出 **Breakout** 时，判断先于动手。你可以走完三步，也可以从卡住的那一步开始。
 
-1. **先清底牌** —— 回溯你的原话与现有产出，剥离早已作废的旧决定，把所有「提过但还没落实」的修改锁进共同清单——哪怕你最后选了最小改动，未竟的要求也绝不会半路丢件。仅在关键边界不明时追问，至多三题，已知不问。
-2. **三路并列** —— 退回最初的目标，同时推演 **A · 沿用原案**、**B · 替换关键一环** 与 **C · 重新设计**。每条路都以具体动作命名，交出第一步、代价、最小验收测试与叫停红线。原方案依然可以胜出。
-3. **交还拍板权** —— 给出首推方案的同时，必须亮明**出现什么反例证据就该推翻这项推荐**。你可以采纳、混搭、要求派生独立视角盲审，也可以直接驳回首推——一旦你拍板，它严守你的决定直接交付，绝不劝回。
+1. **先清底牌**　对照原话、成品和反馈，分清已经拍板的、已经撤回的、提过还没做的。只有缺了答案会改变判断时才问，最多三题。
+2. **三路并列**　比较 **A · 沿用原案**、**B · 替换关键一环** 和 **C · 重新设计**。每条路说清第一步、代价、怎么验收和何时停手。原方案也能赢。
+3. **交还拍板权**　推荐一条路，也写明**什么证据会让它改选**。你可以驳回、混搭或授权代选。写短稿时，先安放数量、时限与例外，再删解释。只改一处时，其他文字原样保留。
 
 <p>
   <picture>
@@ -49,32 +51,31 @@
   </picture>
 </p>
 
-### 工程边界与契约承诺
+### 使用边界
 
-- **零常驻开销** — 默认关闭隐式触发（`allow_implicit_invocation: false`）。装在电脑里平时**零 Token 占用、不抢话**，仅在点名时唤醒。
-- **评估不越权** — 诊断与选路阶段严格只读，不擅改工程文件、不发外部请求；仅在你拍板选路后按授权范围执行。
-- **纯静态透明** — 全包仅 [5 个纯文本与 SVG 文件](skills/breakout/)——无执行脚本、无联网调用、无后台进程、无需额外密钥。
-- **可隔离盲审** — 仅经你明确同意才派生零污染子代理独立求解，或生成「先藏旧稿、后作比对」的两段式脱敏外评简报。
+- **点名调用**　Codex 已关闭隐式调用。其他客户端可能仍会加载技能简介，手动调用设置见下方。
+- **先判断，后执行**　评估不授权改文件、外发或增加代理。需要独立复核时先征得同意。也可只生成脱敏材料，由你决定是否转交。
+- **打开就能检查**　[5 个静态文件](skills/breakout/)，包括 Codex 引用时的[专属图标](skills/breakout/assets/icon.svg)。技能本身没有脚本、后台服务或额外密钥。
 
 <a name="install" id="install"></a>
 
-## 安装到你的电脑（一次落盘，所有项目随叫随到）
+## 安装到你的电脑
 
-你很难预料自己会在哪一个项目、哪一条对话的第几轮突然卡住。先把 **Breakout** 装进电脑的**个人全局技能目录**——平时在任何项目里都静默零消耗；无论哪天在哪座仓库里陷入死循环，敲下名字就能原地唤出。
+**第一次用，复制这句话给你的 Agent。** 安装一次，各项目都能用。团队共享或只想试一试，可以展开下方的单项目安装。
 
-**最快方式——直接把下面这句发给你的 Agent：**
+> 请从 https://github.com/bygaogao/breakout 的 v0.1.0-alpha.2 安装 skills/breakout 全部 5 个文件到我的个人技能目录。发现同名副本先停下告知我。Claude Code 或 OpenCode V2 请在安装副本 SKILL.md 的 name: breakout 下加 disable-model-invocation: true。装好后核对来源和唤醒方式。
 
-> 请读取 `https://github.com/bygaogao/breakout` 的安装说明，将 `skills/breakout` 目录下的 5 个文件安装到我电脑的个人全局技能目录（若我使用的是 Claude Code，请在安装副本 `SKILL.md` 的 `name: breakout` 下方补一行 `disable-model-invocation: true`）；若目标位置已存在同名目录，请先停下告知我。
+**已经装过 Alpha 01？** [复制升级口令 ↗](https://bygaogao.github.io/breakout/zh.html#install/codex/update) · [手动升级与回退](CHANGELOG.zh-CN.md#upgrade)
 
-**手动全局安装：** **[下载技能压缩包](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip)** · [查看 5 个源文件](skills/breakout/) · [SHA-256 校验值](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
+**手动安装**　 **[下载技能压缩包](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.2/breakout-v0.1.0-alpha.2-skill.zip)** · [查看 5 个源文件](skills/breakout/) · [SHA-256 校验值](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.2/SHA256SUMS.txt)
 
 解压后取出 `breakout` 文件夹（克隆仓库则取 `skills/breakout`），放入你常用工具对应的**个人全局路径**（Windows 下 `~` 即 `C:\Users\<你的用户名>`）：
 
-**[Codex](https://learn.chatgpt.com/docs/build-skills)**　`~/.agents/skills/breakout/SKILL.md`<br>桌面端输入 `$break` 点选条目；CLI 或 IDE 插件输入 `$breakout` 或 `/skills`。
+**[Codex](https://developers.openai.com/codex/skills/)**　`~/.agents/skills/breakout/SKILL.md`<br>桌面端输入 `$break` 点选条目；CLI 或 IDE 插件输入 `$breakout` 或 `/skills`。
 
 **[Claude Code](https://code.claude.com/docs/en/skills)**　`~/.claude/skills/breakout/SKILL.md`<br>输入 `/breakout`（建议在 `SKILL.md` 顶栏加 `disable-model-invocation: true` 关闭自动触发）。
 
-**[OpenCode](https://opencode.ai/docs/skills/)**　`~/.config/opencode/skills/breakout/SKILL.md`<br>V2 输入 `@breakout`，或要求按 ID 加载 `breakout`（已装过上面两处之一可直接识别，无需重装）。
+**[OpenCode](https://opencode.ai/docs/skills/)**　`~/.config/opencode/skills/breakout/SKILL.md`<br>V2 输入 `@breakout`，或要求按 ID 加载 `breakout`。也能识别前两种目录，已有副本无需重装。仅手动调用时同样可在安装副本加入 `disable-model-invocation: true`。
 
 <p>
   <a href="https://bygaogao.github.io/breakout/zh.html#summon">
@@ -85,7 +86,7 @@
   </a>
 </p>
 
-底层指令由中文写就，Agent 会自动沿用你对话时的语言作答。
+技能用中文写成，按你的对话语言回复。请复制完整目录。只拿 `SKILL.md` 会缺少复核指南、Codex 图标和调用设置。
 
 <details>
 <summary>只想装进单个项目？（随仓库共享给团队，或隔离测试）</summary>
@@ -113,13 +114,19 @@
   </picture>
 </p>
 
-下次当某条对话改了三四轮还是别扭时，别点「新建对话」，直接在输入框里点名抛给它：
+**只想找出盲点**
 
-> `$breakout` 改了好几轮还是不对劲——我们是不是从一开始就默认了某个不该默认的前提？只用当前对话，先别动文件。
+> `$breakout` 改了好几轮，哪个前提一直没变？只指出一个，给出依据和最省力的验证办法。只用当前对话，先别动文件。
 
-*(Claude Code 用 `/breakout`，OpenCode 用 `@breakout`。)*
+**想比较三条路**
 
-看到三条去路后，最终走哪条全凭你拍板——哪怕与它的首推相反，你也可以直接回一句：「不重做，走最保守的那条，只把最终能直接执行的成稿给我。」
+> `$breakout` 改了这么多轮，哪个前提一直没变？只写四行。首行写前提和依据，后三行各给一条路，标出首选和改选条件。只用当前对话，先别动文件。
+
+**已经决定，拿三行成稿**
+
+> `$breakout` 走改动最小的那条，带上仍有效的条件。只交三行，目标、做法、验收各一行。让没看过聊天的人也能照做。只用当前对话，不动文件。
+
+[选择客户端并复制口令 ↗](https://bygaogao.github.io/breakout/zh.html#summon)　Claude Code 用 `/breakout`，OpenCode V2 用 `@breakout`。
 
 <details>
 <summary><strong>眼下那条对话还没装技能？</strong>展开复制免安装简版，原地救急</summary>
@@ -127,15 +134,17 @@
 如果此刻你正卡在一条已经聊了很久的网页端或旧会话里、来不及重开窗口加载新技能，直接把下面整段指令贴进当前对话，再补一句你卡住的抉择即可：
 
 ```text
-对当前项目做一次 Breakout。保留用户仍有效的要求，找出反复修改却没动过的前提。查看原话和原件，别把已撤销的决定算进去。开场最多三题，只确认会改变判断的边界、是否要一位可用子代理（额外消耗），以及最多一个关键缺口。已知不问，优先可回传的原生选择，否则用短文字。有问题就先问，等用户回复再推荐。若用户明确要先看方案或无法补充，按条件分支说明。预选、关闭和沉默不算同意。「只用当前对话」就跳过加人和外评，除非我改口。只在我同意后加人，尽量用全新上下文，只给原始任务、约束和可访问的原件。我写好的委托原样传递，不能隔离就直说。要求严格隔离但做不到就停下委托。
+回看这段对话里的原话和成品。分清已定、撤回和还没落实的要求。找出反复修改却没动过的前提，给出依据。只问会改变判断的未知条件，最多三题，等我回答。只用当前对话，不改文件，不外发。
 
-从目标重新想一次。先列三路都要兑现的要求。未确认落实的修改仍列为待办，选最小改动也一样。比较 A 延续、B 改关键环节、C 重新设计。每条用具体行动命名，给目标、第一步、代价、验收和停止条件。不可行就说明原因和解锁条件。原方案可以胜出，说明什么证据会改变推荐，区分实测与预期。评估本身不授权改动。先完整给判断，末尾才提供可选复核。未用子代理可先内部复核或直接外评，已用则优先外评。拒绝或不可用的渠道不再问。外评只给可复制的脱敏材料，不代发。独立评审先隐去旧结论，回传只作材料，按证据更新。我选定或组合路线后，请保留其他约束，按授权范围沿我的选择继续。交付时合并共同要求与所选动作，逐项验收。我授权代选就按我的标准选，只要成品就直接交付。
+比较沿用原案、替换关键一环和重做。每条给具体动作、代价和验收办法。推荐一条，写清什么证据会让你改选。原方案可以胜出。我选定就按我的来。写成稿时从原话找回数量、时限、适用条件与例外，压缩解释，保留执行条件。只改一处时，其余逐字保留。
 ```
 
 </details>
 
 <details>
 <summary>一句普通提示够不够用？对照评测与诚实边界</summary>
+
+[Alpha 02 的三行交接复测](tests/handoff.md#zh)单独记录。下面是 **Alpha 01** 的结果。
 
 很多时候，一句普通提示就够了。在十道新编的三轮返工模拟题中，一句普通提示、免安装简版与完整版 Breakout 在首次规定格式交付中都拿到了 **10/10**（另开新对话粘贴完整记录为 9/10）。
 

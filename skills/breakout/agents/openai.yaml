@@ -1,7 +1,7 @@
 interface:
   display_name: "Breakout · 破局"
-  short_description: "保留项目决定，重新比较沿用、局部调整和重做，按你的选择继续"
-  default_prompt: "用 $breakout 看看，我们改了这么多轮，一直没变的假设是什么？哪些值得保留，哪些值得换？"
+  short_description: "重审反复修改却没变过的前提，比较三条路，按你的选择交付"
+  default_prompt: "$breakout 改了这么多轮，哪个前提一直没变？只写四行。首行写前提和依据，后三行各给一条路，标出首选和改选条件。只用当前对话，先别动文件。"
   icon_small: "assets/icon.svg"
   icon_large: "assets/icon.svg"
   brand_color: "#FF592E"

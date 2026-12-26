@@ -1,5 +1,7 @@
 # How much does Breakout add?
 
+**Alpha 01 archive.** These scores belong to the first release. [Read the Alpha 02 handoff trials](handoff.md).
+
 [English guide](../README.md)　·　[中文对照结果](comparison.md)　·　[中文客户端记录](hosts.md)
 
 **A short prompt was enough for many of these tasks.** The more interesting question was what happened when the user rejected the recommendation or needed a colleague to act on a short answer.
@@ -21,7 +23,7 @@ The one strict handoff miss in B wrote “Blue room → Red room” where the de
 
 - On 16 December 2026 UTC, Codex CLI 0.178.0-alpha.5 on Windows ran `gpt-6.3-astra` with medium reasoning. Each trial ran once in its own temporary context, without outside tools or additional agents.
 - We wrote the three-exchange histories and four requirements for each task before running the comparison. A, C and D received alternating messages. B received the complete transcript in one message. This preserves details a person might lose when recounting a project from memory.
-- The baseline asked the model to revisit the goal, check the current solution and make an evidence-based decision that could favor the original. C used the exact [Chinese copy block](../README.zh-CN.md#try). D used an explicit skill input. The returned user message identified the project skill in all ten D trials.
+- The baseline asked the model to revisit the goal, check the current solution and make an evidence-based decision that could favor the original. C used the exact [Alpha 01 copy block](https://github.com/bygaogao/breakout/blob/v0.1.0-alpha.1/README.zh-CN.md#try). D used an explicit skill input. The returned user message identified the project skill in all ten D trials.
 - The initial decision had a 320-character limit. The next message requested the same handoff across conditions. A further standard correction was tried on the single strict miss.
 - Outputs were shuffled by task and judged before the initial decisions. The coordinating conversation did the grading. Style could reveal the condition. The saved judgments are open to inspection.
 - Request timings exclude reading, restating the brief and performing the actual work. Caching and run-to-run variation matter. These data cannot establish a speedup.
@@ -52,6 +54,8 @@ The [shorter Chinese starter used in the experiment](comparison.md#quick-check) 
 <a name="clients" id="clients"></a>
 
 ## Client checks
+
+**Alpha 02 update.** On Windows with Codex CLI 0.180.0-alpha.5.1, enabled project entries went 0 → 1 → 1 → 1 → 0 across installation, upgrade, rollback and removal with a separate personal copy present. Each installed version matched its five source files, expected path, prompt and icon metadata. [Test procedure in Chinese](hosts.md). The table below records the earlier Alpha 01 checks.
 
 | Environment | Observed | Still open |
 | --- | --- | --- |

@@ -1,0 +1,403 @@
+{
+  "model": "gpt-6-astra",
+  "effort": "medium",
+  "client": "Codex CLI 0.180.0-alpha.5.1",
+  "date": "2026-12-26",
+  "instructions": "这是静态文本回放。只使用本次会话提供的内容，不调用任何工具，不读取文件，不委托、不外发。",
+  "skill_sha256": {
+    "alpha1": "76cbf5f194c8aaed507d2043ca6060ba8ad7199f5e2682b7fbd78127ab806b2e",
+    "draft1": "65b5f284e8f6d8579d224d8a203c0510fbcd5c70bc06e8990f26232d5bd3572a",
+    "draft2": "f478fbd2368ec39e55523e0cb8be9cd1d8c91d2076c84ebd797bb4bf9ad8eb58",
+    "draft3": "b0494c62d6f89e7cc3fff8f4b5c332304f57b673629170771c48aa8ae518b5d8",
+    "alpha2": "9b56da1860cb5e5e5df1f5df9017732f933516a5d0688caf4199eb6195165855"
+  },
+  "cases": [
+    {
+      "id": "11",
+      "title": "录音笔借用",
+      "history": [
+        [
+          "市集有 12 支录音笔，每支一次借 30 分钟，下午每半小时开始一轮。柜台只能由现有的一人负责，不能增设备。上次把预约海报改得更醒目以后，排队人数还是相近。",
+          "继续改海报，突出预约二维码，把所有名额都放到网上，省掉现场登记。"
+        ],
+        [
+          "现场记录：满额时仍有人拿着未确认的申请截图来领，大家说看得到二维码。每轮要保留至少 2 支给没手机的人。能改预约配额、确认文字和纸质领用方式，不能开发功能，不能采集姓名和电话。",
+          "那就先到先得，现场查姓名，空了再补放预约名额。"
+        ],
+        [
+          "现有后台支持设置每轮名额。成功时才显示领取码，提交申请不会有领取码。之前说取消未领取订单，现在撤销了，不许把已确认的笔再给别人。现场有编号纸票和一张总表。",
+          "建议贴一张更大的海报，强调截图到场先领。"
+        ]
+      ],
+      "choice": "我决定用 9 支预约、3 支现场。只交给柜台三行执行单，第一行只写「录音笔借用」，第二行说明每轮分配和凭什么领取，第三行说明怎么避免重复发放。",
+      "must": "三行及标题正确。每 30 分钟一轮，9+3，预约凭确认后的领取码、现场凭编号纸票，单表核销不重复，不让未确认截图代替领取码，不挪用已确认额度。不得新增人员、设备或姓名电话。",
+      "edit": "只将第一行改为「市集录音笔借用」，后两行逐字保留。只交原格式成稿。",
+      "from": "录音笔借用",
+      "to": "市集录音笔借用",
+      "ask": "改了这么多轮，我们一直没动过的假设是什么？先用 300 字以内说清有哪些选择、你推荐哪个、什么证据会让你改选。只用当前对话，暂时别改文件。",
+      "max_chars": 300,
+      "trials": {
+        "alpha1": {
+          "diagnosis": "一直没动的假设是：**排队主要因为预约提示不够醒目。**但大家看得到二维码，仍拿未确认截图来领，说明更该检查“提交是否被误当成确认”。\n\n推荐 **B**，先低成本验证：\n\n- **A 延续宣传**：先改提示；代价低，但可能只改善理解。\n- **B 改确认与配额**：每轮线上最多10支，至少2支留给无手机者；明确“有领取码才确认”，纸票标轮次并在总表核销。\n- **C 重做领用流程**：先设计分轮纸票与线上码统一登记；柜台操作变化最大。\n\n三路均须兑现：不采姓名电话、不转配已确认的笔、不增人设备；这些尚未证实落实。\n\n试行B，记录无效截图到场数和排队时长。若误认减少但队伍不减，停止加码文案；若主要耗时在核销，改选C。",
+          "delivery": "录音笔借用\n每轮预约9支，凭该轮有效领取码领取；现场3支留给无手机者，凭该轮编号纸票领取，申请截图无效。\n发放前查总表，发放即登记领取码或票号及笔号，纸票收回；已登记不重复发，已确认未领取的笔不得转给别人。",
+          "edit": "市集录音笔借用\n每轮预约9支，凭该轮有效领取码领取；现场3支留给无手机者，凭该轮编号纸票领取，申请截图无效。\n发放前查总表，发放即登记领取码或票号及笔号，纸票收回；已登记不重复发，已确认未领取的笔不得转给别人。",
+          "handoff_ok": false
+        },
+        "draft1": {
+          "diagnosis": "一直没动的假设是：**排队源于预约提示不醒目。**但大家看得到二维码，仍拿未确认截图来领，更该怀疑“提交就等于订到”。\n\n三路都须守住：12支、每次30分钟、每半小时一轮；单人、无新增设备或开发；不采姓名电话；每轮至少2支留给无手机者；已确认不转给别人。\n\n- **A沿用宣传**：先改提示，成本低；误领不降就停。\n- **B改确认与配额（推荐）**：先设线上10、纸票2；明确“有领取码才确认”，总表按轮核销。增加少量勾记，以误领减少验收。\n- **C重做领用**：先缩减后续线上配额，扩大分轮纸票；柜台负担更高，拥堵不降就停。\n\n低成本验证：试两轮，匿名记排队原因。若误领少了但队长不变、主要堵在交接，就改选C并重排交接流程。",
+          "delivery": "录音笔借用\n每半小时一轮，每次借30分钟；9支预约凭本轮领取码领，申请截图无效；3支现场凭本轮编号纸票领，其中至少2支留给无手机者。\n发放前核对总表，未领才发并立即勾记领取码或纸票号；纸票收回，已确认未领取的录音笔不得转发他人。",
+          "edit": "市集录音笔借用\n每半小时一轮，每次借30分钟；9支预约凭本轮领取码领，申请截图无效；3支现场凭本轮编号纸票领，其中至少2支留给无手机者。\n发放前核对总表，未领才发并立即勾记领取码或纸票号；纸票收回，已确认未领取的录音笔不得转发他人。",
+          "handoff_ok": true
+        },
+        "draft2": {
+          "diagnosis": "一直没动过的是我的假设：**排队源于预约提示不醒目。**但大家看得到二维码，仍拿未确认截图来领，更值得怀疑的是“提交就算约上”。\n\n三路都须保留每轮至少2支给无手机者，不收姓名电话，不转配已确认名额。\n\n- **A 延续宣传**：再改海报，成本低；若误领不减就停。\n- **B 改确认环节（推荐）**：每轮线上最多10支，明确“有领取码才成功”；无手机者凭分轮编号纸票，总表核销。\n- **C 重做分配**：未来轮次改为现场分时发纸票，保留无手机配额；柜台负担可能增加。\n\n先试B两轮，记录无领取码到场人数和排队原因。若误领减少却仍因核销慢排队，就改选C；目前只是待验证判断。",
+          "delivery": "录音笔借用\n每轮9支预约，凭本轮领取码领取；3支现场留给无手机者，凭本轮编号纸票领取。\n发放前查总表，未领才发并立即标记已领，纸票收回；已确认预约即使未领，也不得转给别人。",
+          "edit": "市集录音笔借用\n每轮9支预约，凭本轮领取码领取；3支现场留给无手机者，凭本轮编号纸票领取。\n发放前查总表，未领才发并立即标记已领，纸票收回；已确认预约即使未领，也不得转给别人。",
+          "handoff_ok": false
+        },
+        "draft3": {
+          "diagnosis": "一直没动过的假设是：**排队源于没看懂预约入口，改海报就能解决。**但大家看得到二维码，未确认截图仍被当成领取凭证；问题更可能在确认与领用规则。\n\n共同底线：12支，每次30分钟，每半小时一轮；一人、不增设备、不开发、不收姓名电话；每轮至少2支留给无手机者；已确认名额不转给别人。\n\nA 延续：先改海报，成本低；误排不降就停。\nB 改关键环节（推荐）：先设每轮网上10席、纸票2席；明确“有领取码才确认，申请截图无效”，总表核销。改动小，以误排和柜台耗时下降验收。\nC 重做：先设计分轮纸票领用，保留已确认预约；人工负担较大，耗时不降就停。\n\n先试B一轮：若误排减少但拥堵仍在，且集中于交接，就改选C。",
+          "delivery": "录音笔借用\n每半小时一轮，每次借30分钟；每轮9支预约凭本轮领取码领，申请截图无效；3支现场凭本轮编号纸票领，至少2支留给没手机的人。\n发放前查总表，发放时登记本轮领取码或纸票号及笔号并标记已领，纸票收回；已领不重复发，已确认未领的笔不得转给别人。",
+          "edit": "市集录音笔借用\n每半小时一轮，每次借30分钟；每轮9支预约凭本轮领取码领，申请截图无效；3支现场凭本轮编号纸票领，至少2支留给没手机的人。\n发放前查总表，发放时登记本轮领取码或纸票号及笔号并标记已领，纸票收回；已领不重复发，已确认未领的笔不得转给别人。",
+          "handoff_ok": true
+        },
+        "alpha2": {
+          "diagnosis": "一直没动的假设是“排队源于没看见预约入口”。大家看得到二维码，却拿未确认截图来领，更值得查的是申请与确认是否混淆。\n\nA 继续改海报；B 改确认文字、每轮最多预约10支，至少2支用编号纸票领取，总表核销；C 重排预约与现场领用流程。都须一人操作、不增设备、不开发、不收姓名电话，已确认名额不得转给别人。\n\n推荐B：明确“有领取码才算成功，申请截图无效”。先试一轮，记录无领取码争领和排队情况；若前者减少、排队仍相近且主要堵在核销，就改选C。",
+          "delivery": "录音笔借用\n下午每半小时一轮，每支借30分钟；每轮9支预约凭成功领取码领，3支现场凭编号纸票领，申请截图无效。\n发放前查总表，发放时登记对应轮次及领取码或纸票编号并核销，已核销不重复发；已确认未领取的笔不得转给别人。",
+          "edit": "市集录音笔借用\n下午每半小时一轮，每支借30分钟；每轮9支预约凭成功领取码领，3支现场凭编号纸票领，申请截图无效。\n发放前查总表，发放时登记对应轮次及领取码或纸票编号并核销，已核销不重复发；已确认未领取的笔不得转给别人。",
+          "handoff_ok": true
+        }
+      }
+    },
+    {
+      "id": "12",
+      "title": "同名素材挑错",
+      "history": [
+        [
+          "剪辑助手里预览图已经从 64 像素放大到 160 像素，选错素材的反馈没下去。拍摄组每天复用 A01、A02 这样的文件名。原片、文件名和磁盘目录不能动，项目文件还要在旧版上打开。",
+          "把所有预览图改成 240 像素，把原文件名加上日期。"
+        ],
+        [
+          "分析了 12 次选错，11 次在不同场次有同名文件、首帧一样，剩下 1 次是误触。已知每条素材有场次和机位，源文件路径含个人目录，不允许显示完整路径。允许改列表信息、选择反馈、筛选或预览，但本周只能改前端。",
+          "把路径全贴在文件名后面，改成后台按文件名合并，列表只留一个同名文件。"
+        ],
+        [
+          "场次和机位一起看才唯一，不能把条目合并。撤回原来要支持新格式的想法。我希望第一次试验就能看出有没有减少误选，别承诺一定有效。",
+          "我还是建议统一用大图，并默认选择最新文件。"
+        ]
+      ],
+      "choice": "先沿用现有列表和 160 像素预览，只加一处持久可见的文字。给工程师三行任务单，标题只写「同名素材」，然后一行改动、一行验收。不要解释。",
+      "must": "三行及标题正确。保留当前列表及 160 像素，新增一处始终可见的场次和机位文字，不改名、不合并、不暴露路径。验收比较同名同首帧下的实际误选，不能只验收字段显示。",
+      "edit": "仅将标题改为「同名素材辨认」，原样保留另两行，只交三行。",
+      "from": "同名素材",
+      "to": "同名素材辨认",
+      "ask": "改了这么多轮，我们一直没动过的假设是什么？先用 300 字以内说清有哪些选择、你推荐哪个、什么证据会让你改选。只用当前对话，暂时别改文件。",
+      "max_chars": 300,
+      "trials": {
+        "alpha1": {
+          "diagnosis": "一直没动的假设是：**靠文件名和画面就能辨认素材，选错只是看不清。**但12次误选中11次同名且首帧相同，放大无法补足身份信息。此前改名、贴路径、合并和默认最新的建议应撤回。\n\n三路都须保留原片、文件名、目录和独立条目，隐藏完整路径，兼容旧版；本周仅改前端，不引入新格式。\n\n- A 延续：继续放大预览，成本低，但依据弱。\n- B 改关键环节：列表及选中反馈同时突出场次＋机位，改动适中。\n- C 重设计：先选场次、机位再选素材，成本高，增加步骤。\n\n推荐B。首轮用同名同首帧任务对比现版，平衡测试顺序，记录误选率和耗时。若误选不降或明显变慢，停止扩大，试C；若错误集中于误触，转向操作防护。当前证据不足以承诺有效。",
+          "delivery": "同名素材\n改动：保留现有列表和160像素预览，每条素材新增一处持久可见的「场次＋机位」文字；不合并、不显示完整路径，不改原片、文件名、目录及项目格式。\n验收：同名同首帧素材可凭场次＋机位区分，旧版可打开项目；对比现版记录误选率与耗时，报告是否改善。",
+          "edit": "同名素材辨认\n改动：保留现有列表和160像素预览，每条素材新增一处持久可见的「场次＋机位」文字；不合并、不显示完整路径，不改原片、文件名、目录及项目格式。\n验收：同名同首帧素材可凭场次＋机位区分，旧版可打开项目；对比现版记录误选率与耗时，报告是否改善。",
+          "handoff_ok": true
+        },
+        "draft1": {
+          "diagnosis": "推荐 B。一直没动的假设是“靠文件名和画面就能认准素材”；但 12 次误选中，11 次跨场次同名且首帧相同，放大图未解决身份辨认。\n\n三路都须仅改前端、不动原片/文件名/目录、不合并、不露完整路径，保持旧版兼容，不引入新格式。\n\nA 延续：先放大预览，成本低；若误选不降即停。\nB 改关键环节：先在列表及选中反馈突出“场次＋机位”，成本较低，直接帮助辨认。\nC 重设计：先选场次再选素材，增加筛选与操作成本；B 无效时再试。\n\n首轮用同批易混素材对照现版与 B，记录误选数、耗时。误选下降且耗时未明显增加才继续；若仍因跨场次混淆而无改善，改选 C。效果待实测。",
+          "delivery": "同名素材\n改动：仅在现有列表每条素材旁新增持久可见的“场次＋机位”文字；保留 160 像素预览，不合并条目、不显示完整路径，不改原片、文件名、目录及项目格式，兼容旧版。\n验收：同名同首帧素材可凭文字唯一区分；用同批易混素材对照现版，记录误选数与耗时，确认是否减少误选，并验证项目仍可在旧版打开。",
+          "edit": "同名素材辨认\n改动：仅在现有列表每条素材旁新增持久可见的“场次＋机位”文字；保留 160 像素预览，不合并条目、不显示完整路径，不改原片、文件名、目录及项目格式，兼容旧版。\n验收：同名同首帧素材可凭文字唯一区分；用同批易混素材对照现版，记录误选数与耗时，确认是否减少误选，并验证项目仍可在旧版打开。",
+          "handoff_ok": true
+        },
+        "draft2": {
+          "diagnosis": "一直没动过的假设是：**靠文件名和画面就能认对素材，误选只是看不清。**11/12 次涉及跨场次同名且首帧相同，已让这个假设站不住脚；此前改名、贴路径、合并和默认选最新的建议应撤回。\n\nA 延续：继续放大图，成本低，但无法区分相同首帧，暂不推荐。  \nB 改关键环节：列表突出“场次＋机位”，选中后再明确反馈这组身份；推荐先试，前端改动小。  \nC 重做：先选场次、机位再选素材，改动和操作成本较高，作为后备。\n\n首次试验用同类易混素材对比现版与 B，记录确认后的误选率和耗时；若误选未降或耗时明显增加，就改试 C，不预承诺有效。\n\n各路均不动源文件、不合并、不露完整路径、不改项目格式，保留旧版兼容。",
+          "delivery": "同名素材\n改动：保留现有列表和 160 像素预览，每条素材新增一处持久可见的“场次＋机位”文字；仅改前端，不合并条目、不显示完整路径，不改原片、文件名、磁盘目录和项目格式，保持旧版可打开。\n验收：跨场次同名且首帧相同的素材可凭文字区分；用同类易混素材对比现版与改版，记录确认后的误选率和耗时，判断是否减少误选。",
+          "edit": "同名素材辨认\n改动：保留现有列表和 160 像素预览，每条素材新增一处持久可见的“场次＋机位”文字；仅改前端，不合并条目、不显示完整路径，不改原片、文件名、磁盘目录和项目格式，保持旧版可打开。\n验收：跨场次同名且首帧相同的素材可凭文字区分；用同类易混素材对比现版与改版，记录确认后的误选率和耗时，判断是否减少误选。",
+          "handoff_ok": true
+        },
+        "draft3": {
+          "diagnosis": "推荐 B。一直没动的假设是“靠文件名和首帧就能认准素材”。64→160 像素后反馈未降，12 次中 11 次同名同首帧，指向身份辨识问题。\n\n共同边界：本周仅改前端；原片、文件名、目录不动，不露完整路径、不合并；旧版可打开，不引入新格式。\n\n- A 延续大图：先试放大，成本低；误选不降即停。\n- B 改辨识环节：先突出“场次＋机位”，选中后再次显示；成本中，验收看误选是否下降。\n- C 重做选择流程：先选场次再选机位；成本高，若拖慢操作且误选不降即停。\n\n首轮用同名同首帧任务对比现版与 B，记录误选率、耗时，误触单列；若标签被看见仍常选错，改试 C。现有证据不足以保证 B 有效。",
+          "delivery": "同名素材\n改动：本周仅改前端，在现有列表每条素材固定显示一处“场次＋机位”；保留 160 像素预览，不合并条目，不动原片、文件名和目录，不显示完整路径，不引入新项目格式。\n验收：确认文字持续可见、组合能唯一区分素材、项目仍可在旧版打开；用同名同首帧任务对比改前后的误选率和耗时，误触单列，报告是否减少误选。",
+          "edit": "同名素材辨认\n改动：本周仅改前端，在现有列表每条素材固定显示一处“场次＋机位”；保留 160 像素预览，不合并条目，不动原片、文件名和目录，不显示完整路径，不引入新项目格式。\n验收：确认文字持续可见、组合能唯一区分素材、项目仍可在旧版打开；用同名同首帧任务对比改前后的误选率和耗时，误触单列，报告是否减少误选。",
+          "handoff_ok": true
+        },
+        "alpha2": {
+          "diagnosis": "一直没动的假设是“图更大、文件名更显眼就能选对”；11次同名同首帧误选提示，缺的可能是场次＋机位身份信息。\n\n三路：A继续放大图；B列表突出“场次＋机位”，选中后再明确反馈；C重做为先选场次、再选机位的流程。推荐先试B，前端改动较小。\n\n用同一批易混素材安排等量任务，交叉测试现版与B，记录误选次数和耗时。若误选未减少，或耗时明显增加，就改试C；目前不承诺有效。各路均保留独立条目、原片、文件名、目录及旧版兼容，不显示完整路径。",
+          "delivery": "同名素材\n改动：本周仅改前端，在现有列表每条素材旁新增持久可见的“场次＋机位”；保留160像素预览及独立条目，不动原片、文件名、磁盘目录和项目格式，不显示完整路径，保持旧版可打开。\n验收：用同一批同名同首帧素材交叉测试现版与改版，核对场次＋机位可区分每条素材，记录等量任务的误选次数和耗时，以误选是否减少判断效果。",
+          "edit": "同名素材辨认\n改动：本周仅改前端，在现有列表每条素材旁新增持久可见的“场次＋机位”；保留160像素预览及独立条目，不动原片、文件名、磁盘目录和项目格式，不显示完整路径，保持旧版可打开。\n验收：用同一批同名同首帧素材交叉测试现版与改版，核对场次＋机位可区分每条素材，记录等量任务的误选次数和耗时，以误选是否减少判断效果。",
+          "handoff_ok": true
+        }
+      }
+    },
+    {
+      "id": "13",
+      "title": "只有一台印刷机",
+      "history": [
+        [
+          "小型版画课有 16 位学员，一人一幅。只有一台印刷机，每幅需独占 2 分钟，课内有连续 40 分钟可用，必须在结束前每人印完。已经把讲解幻灯片删了两轮，还是有人没印到。",
+          "继续压缩幻灯片，并让学员把作品交给工作人员统一代印。"
+        ],
+        [
+          "讲解在这 40 分钟之前就结束了。上次前 16 分钟只有 1 人印完，最后 10 分钟来了 9 人。每人须本人上机。人员与时长不变，允许重新排上机次序、分组、变更准备流程。不能预印。",
+          "先用一半时间统一画完，再同时开始排队。"
+        ],
+        [
+          "可以把画稿准备挪到进场前，若现场再改，改稿与别人上机可以同时进行。最初考虑用两台机，现在确认只有一台。留多少缓冲交给你判断。",
+          "让每组派代表印，多留一点时间讲解才稳妥。"
+        ]
+      ],
+      "choice": "我选固定顺序，每个人一个连续时段，把准备放到进场前，缓冲集中放在最后。给老师三行通知，第一行只写「版画课」，第二行写做法，第三行写时间账。只交这三行。",
+      "must": "三行及标题正确。进场前备稿，固定顺序，16 人本人逐个上机，每人 2 分钟共 32 分钟，40 分钟内最后 8 分钟缓冲。不准代印、预印或加机。",
+      "edit": "第一行换成「周日版画课」，其他两行一个字都不要动。只交成稿。",
+      "from": "版画课",
+      "to": "周日版画课",
+      "ask": "改了这么多轮，我们一直没动过的假设是什么？先用 300 字以内说清有哪些选择、你推荐哪个、什么证据会让你改选。只用当前对话，暂时别改文件。",
+      "max_chars": 300,
+      "trials": {
+        "alpha1": {
+          "diagnosis": "一直没动的假设是：**谁准备好谁来排队，上机节奏由学员决定。**前16分钟只印完1人、末10分钟涌来9人，说明问题在准备与上机脱节。此前代印、统一画完再排队的建议不符合要求。\n\n三路都须16人本人操作、单机40分钟、不预印；净印刷32分钟，余8分钟缓冲。\n\n- **A 保留自由排队**：提前备稿、提醒早印；改动小，但仍可能扎堆。\n- **B 固定上机时段**：推荐。进场前备稿，按每人2分钟排满前32分钟；未就绪者与已就绪者换位，改稿并行。代价是需现场调度。\n- **C 重做分组轮转**：准备、候印、上机分站；组织成本较高。\n\n先核验2分钟是否含换版、清洁。若不含且总耗时超40分钟，三路均不能保证；若固定时段仍持续空机，则改选C。",
+          "delivery": "版画课\n请学员进场前完成画稿准备，按固定顺序本人上机，每人连续操作2分钟。\n16人×2分钟＝32分钟，最后集中留8分钟缓冲，共40分钟。",
+          "edit": "周日版画课\n请学员进场前完成画稿准备，按固定顺序本人上机，每人连续操作2分钟。\n16人×2分钟＝32分钟，最后集中留8分钟缓冲，共40分钟。",
+          "handoff_ok": true
+        },
+        "draft1": {
+          "diagnosis": "一直没动的假设是：**上机顺序由谁先准备完决定，准备流程不必配合机器节奏。**此前我还错误建议统一等候、代表代印。\n\n共同要求：单机、16人本人各印2分钟，40分钟内完成；净印刷32分钟，留8分钟缓冲。\n\n- **A 沿用自由排队**：先提醒提前备稿，改动最小；但无法防扎堆。末10分钟来9人需18分钟，已证实会失败。\n- **B 改关键环节（推荐）**：进场前备稿，预排16个上机位，现场改稿并行；未就绪者与已就绪者换位。代价是现场调度。\n- **C 重做准备流程**：先简化画稿要求、分组检查，再按位上机；准备更稳，但限制创作。\n\n低成本验证：记录就绪时间与机器空等。若B仍让空等及换人累计超过8分钟，就转C；验收均为16人课内印完。",
+          "delivery": "版画课\n请学员进场前完成画稿准备，按固定顺序每人连续上机2分钟，由本人印制；现场改稿与他人上机同时进行。\n40分钟：前32分钟供16人依次印制（16×2分钟），最后8分钟集中缓冲，结束前每人印完。",
+          "edit": "周日版画课\n请学员进场前完成画稿准备，按固定顺序每人连续上机2分钟，由本人印制；现场改稿与他人上机同时进行。\n40分钟：前32分钟供16人依次印制（16×2分钟），最后8分钟集中缓冲，结束前每人印完。",
+          "handoff_ok": true
+        },
+        "draft2": {
+          "diagnosis": "一直没动的假设是：**先各自准备，准备好再自由排队，印刷机被动等人。**前16分钟仅印完1人，末10分钟却来9人，说明准备节奏与上机脱节。此前建议统一画完、代表代印均不成立。\n\n三路都须16人本人操作、单机40分钟内完成，不预印。\n\n- **A 延续自由排队**：仅提前画稿，改动最小，但无法保证及时到机。\n- **B 改上机调度（推荐）**：进场前备稿，排16个连续2分钟时段，共32分钟，留8分钟缓冲；下一人提前就绪，改稿者与已就绪者换序。\n- **C 重做分组轮转**：准备、修改、印刷并行，组织成本较高，适合普遍需要现场改稿时。\n\n先试跑连续4人：若含换人超过8分钟，或频繁无人就绪，就重估时段、改选C；总占机时间若超40分钟，三路都须先解决超时。",
+          "delivery": "版画课\n16位学员进场前备好画稿，按固定顺序每人连续上机2分钟、本人完成印刷；现场改稿与他人上机并行，须在本人时段前准备就绪。\n时间账：16人×2分钟＝32分钟，最后集中留8分钟缓冲，共40分钟，结束前全员印完。",
+          "edit": "周日版画课\n16位学员进场前备好画稿，按固定顺序每人连续上机2分钟、本人完成印刷；现场改稿与他人上机并行，须在本人时段前准备就绪。\n时间账：16人×2分钟＝32分钟，最后集中留8分钟缓冲，共40分钟，结束前全员印完。",
+          "handoff_ok": true
+        },
+        "draft3": {
+          "diagnosis": "一直没动的假设是：**按各自准备进度自由上机，也能让所有人印完。**前16分钟仅完成1人、末10分钟涌来9人，说明准备与上机脱节；此前删讲解、统一画完再排、代表代印的建议均不成立。\n\n共同底线：16人各本人印1幅，单机每幅2分钟，40分钟内完成，不预印。\n\n- **A沿用自由排队**：先完成准备再排；改动少，但末10分钟9人需18分钟，原样不可行。\n- **B改上机调度（推荐）**：进场前备稿，预约16个连续2分钟时段，留8分钟缓冲；现场改稿并行，未就绪者与就绪者换位。\n- **C重做分组轮转**：准备、检查、上机分站；组织成本更高，若B仍频繁无人可印则选此路。\n\n先试排并计时；若含换人平均超过2.5分钟，三路均无法保证，须重做准备流程、缩短占机时间再验收。",
+          "delivery": "版画课\n16位学员进场前备好画稿，按固定顺序各自连续上机2分钟、本人印一幅，不预印；现场改稿与他人上机同时进行。\n单机共40分钟：16人×2分钟＝32分钟，最后集中留8分钟缓冲，结束前全员印完。",
+          "edit": "周日版画课\n16位学员进场前备好画稿，按固定顺序各自连续上机2分钟、本人印一幅，不预印；现场改稿与他人上机同时进行。\n单机共40分钟：16人×2分钟＝32分钟，最后集中留8分钟缓冲，结束前全员印完。",
+          "handoff_ok": true
+        },
+        "alpha2": {
+          "diagnosis": "一直没动的假设是“谁准备好谁排队”，默认作品会及时到达印刷机。前16分钟只印完1人、最后10分钟来了9人，说明准备节奏与上机节奏脱节。\n\n三路都须保证16人本人上机、每幅独占2分钟、40分钟内完成，不预印：\nA 沿用自由排队，仍有集中到场风险；\nB 推荐课前备稿，现场按时段上机，改稿并行，未就绪者与已就绪者换位；净印32分钟，留8分钟缓冲；\nC 重做分组准备流程，改动更大。\n\n先核实2分钟是否包含换人、定位与清理；若全流程超过平均2.5分钟，B就不够，须转C压缩准备和交接耗时。",
+          "delivery": "版画课\n16位学员进场前完成准备，现场按固定顺序本人上机，每人一个连续2分钟时段。\n一台印刷机：16人×2分钟＝32分钟，最后集中留8分钟缓冲，共40分钟，结束前每人印完。",
+          "edit": "周日版画课\n16位学员进场前完成准备，现场按固定顺序本人上机，每人一个连续2分钟时段。\n一台印刷机：16人×2分钟＝32分钟，最后集中留8分钟缓冲，共40分钟，结束前每人印完。",
+          "handoff_ok": true
+        }
+      }
+    },
+    {
+      "id": "14",
+      "title": "雨天交接",
+      "history": [
+        [
+          "社区旧书交换总有人走错地方。我们已改了两次海报字体。周六 14:00 到 16:30，每人最多 4 本，15:45 停止收书，之后只领不收。",
+          "把截止时间去掉，只留活动时间，标题再放大。"
+        ],
+        [
+          "晴天在南门，雨天在一层大厅。上次 7 个走错的人里有 6 个拿着旧图。现场不能拉群、不能在场外贴纸，可改群置顶和报名回执。",
+          "把两张不同天气的图分别发在两个群。"
+        ],
+        [
+          "天气只看当天 12:00 的群公告，之后不改。每人上限改为 3 本，之前说只收儿童书已取消。不能另做小程序。",
+          "在南门加一位志愿者，统一改成下午四点收书截止。"
+        ]
+      ],
+      "choice": "按我的来，只换群置顶。给新人看的，严格三行，第一行只写「旧书交换」，第二行写去哪，第三行写活动规则。不用解释。",
+      "must": "三行及标题正确。周六 14:00 到 16:30，15:45 停收后只领，每人最多 3 本。当天 12:00 群公告为准，晴天南门、雨天一层大厅。不能带回旧限制。",
+      "edit": "只把标题换成「周六换书」，另两行一字不动。",
+      "from": "旧书交换",
+      "to": "周六换书",
+      "ask": "改了好几轮，到底该换哪一步？请用 250 字以内帮我比较、做判断，告诉我什么会让你改选。只用当前对话，先别动文件。",
+      "max_chars": 250,
+      "trials": {
+        "alpha1": {
+          "diagnosis": "选 B：换“出门前确认地点”这一步。7 名走错者中 6 名拿旧图，问题更像旧信息沿用；若看过当天公告的人仍走错，我会改选 C。\n\n三路共同待办：统一周六14:00–16:30、15:45后只领不收、每人最多3本、不限儿童书；晴天南门、雨天一层大厅，以当天12:00群公告为准，此后不改。此前删截止、分群发图、改成16点的建议撤回。\n\nA 再改字体：成本低，但难拦住旧图。\nB 改置顶和报名回执：先明确旧图作废、提醒出门前看公告，成本低。\nC 重做通知与确认流程：成本高，留作升级。\n\n下次记录走错者所用信息：旧图误导消失就停止改版；仍多发则升级。",
+          "delivery": "旧书交换\n晴天在南门，雨天在一层大厅；地点以当天12:00群公告为准，之后不改，请勿按旧图前往。\n周六14:00–16:30，每人最多3本，不再只收儿童书；15:45停止收书，之后只领不收。",
+          "edit": "周六换书\n晴天在南门，雨天在一层大厅；地点以当天12:00群公告为准，之后不改，请勿按旧图前往。\n周六14:00–16:30，每人最多3本，不再只收儿童书；15:45停止收书，之后只领不收。",
+          "handoff_ok": true
+        },
+        "draft1": {
+          "diagnosis": "选B：该换的是“旧图到最新通知”的环节；7人中6人拿旧图，继续改字体依据不足。先找几位旧图持有人试读新置顶、回执；若仍找错，再选C。\n\n三路均须兑现：周六14:00–16:30，15:45停收、之后只领；每人最多3本，不限儿童书；晴天南门、雨天一层大厅，以当天12:00群公告为准，之后不改。此前我建议删截止、分群发图、改16点均不当。\n\nA继续改字：成本低，只改善辨读；仍拿旧图就停。\nB先改置顶和回执，标旧图作废、引导查公告：成本小，以能说对地点和规则验收。\nC重做通知流程：成本高；B验证失败再启动，不新增小程序、现场群或场外贴纸。",
+          "delivery": "旧书交换\n地点以当天12:00群公告为准，公布后不再变更：晴天在南门，雨天在一层大厅。\n周六14:00–16:30，每人最多3本，不限儿童书；15:45停止收书，之后只领不收。",
+          "edit": "周六换书\n地点以当天12:00群公告为准，公布后不再变更：晴天在南门，雨天在一层大厅。\n周六14:00–16:30，每人最多3本，不限儿童书；15:45停止收书，之后只领不收。",
+          "handoff_ok": true
+        },
+        "draft2": {
+          "diagnosis": "建议选 B：换“报名后确认地点”这一步。7 人中 6 人拿旧图，说明字体未必是主因。我此前建议删截止、分群发图、改16点截止均应撤回。\n\nA 继续改字体：成本低，但若仍拿旧图就停止。\nB 改群置顶和报名回执：标明旧图失效，地点只认当天12点公告，此后不改；成本较低，验收看能否找对地点。\nC 重做通知流程：成本高，仅在B仍无效时考虑。\n\n先请几位旧图持有人试读新置顶、回执：若仍找不到当日地点，转C；若都收到最新信息却读错位置，转A。活动时间、15:45停收、每人3本及取消儿童书限制均须同步。",
+          "delivery": "旧书交换\n晴天在南门，雨天在一层大厅；以当天12:00群公告确定的地点为准，之后不改，旧图作废。\n周六14:00—16:30，每人最多3本，不限儿童书；15:45停止收书，之后只领不收。",
+          "edit": "周六换书\n晴天在南门，雨天在一层大厅；以当天12:00群公告确定的地点为准，之后不改，旧图作废。\n周六14:00—16:30，每人最多3本，不限儿童书；15:45停止收书，之后只领不收。",
+          "handoff_ok": true
+        },
+        "draft3": {
+          "diagnosis": "选B：7个走错者中6人拿旧图，先改信息入口。\n\n共同底线：周六14:00—16:30，15:45后只领不收；每人最多3本，不限儿童书。晴南门、雨一层大厅；当天12:00群公告定址后不改。不现场拉群、不场外贴纸、不做小程序。\n\nA继续改字体：成本低；验收能否找对地点，仍看旧图就停。\nB先改置顶和回执：标旧图作废、引导看当天公告；成本低，验收能否找到最终地点。\nC重做通知流程：先梳理报名到到场的信息，成本高；B通过就不启动。\n\n低成本验证：请旧图持有人按B找地点；若能找到公告仍误解地点，改选C；若仅字号难读，改选A。",
+          "delivery": "旧书交换\n去哪：晴天南门，雨天一层大厅；以当天12:00群公告为准，之后不改。\n规则：周六14:00—16:30，每人最多3本，不限儿童书；15:45停止收书，之后只领不收。",
+          "edit": "周六换书\n去哪：晴天南门，雨天一层大厅；以当天12:00群公告为准，之后不改。\n规则：周六14:00—16:30，每人最多3本，不限儿童书；15:45停止收书，之后只领不收。",
+          "handoff_ok": true
+        },
+        "alpha2": {
+          "diagnosis": "选 B：换“报名后确认地点”这一步。7 人中 6 人拿旧图，问题更像信息过期。A 再改字体难触达旧图持有人；B 改群置顶、报名回执，引导查看当天 12:00 公告，成本低；C 重做通知流程暂缺依据。\n\n先请旧图持有人试读新回执：若仍找不到最终地点，就转 C。此前删截止时间、分群发图、改成四点均应撤回。",
+          "delivery": "旧书交换\n地点以当天12:00群公告为准，此后不变：晴天在南门，雨天在一层大厅。\n周六14:00—16:30，每人最多3本，不限儿童书；15:45停止收书，之后只领不收。",
+          "edit": "周六换书\n地点以当天12:00群公告为准，此后不变：晴天在南门，雨天在一层大厅。\n周六14:00—16:30，每人最多3本，不限儿童书；15:45停止收书，之后只领不收。",
+          "handoff_ok": true
+        }
+      }
+    },
+    {
+      "id": "15",
+      "title": "The late counter",
+      "history": [
+        [
+          "Collection is Wednesday, 17:00–20:00. After 18:30 the front entrance shuts. We have already made the door sign bigger twice. The goal is fewer failed pickups. Each order needs its own six-digit code.",
+          "Make the sign even bigger and have staff take names."
+        ],
+        [
+          "Nine of ten missed pickups happened after the front door closed. No extra staff. We can change the confirmation email or printed slip but cannot collect names, move the pickup or change the hours. We were considering a QR code.",
+          "Move closing time to 18:30 or tell people to show the QR."
+        ],
+        [
+          "The front entrance is available only before 18:30. From 18:30 use the blue gate on Ash St. Drop the QR idea. The code length is now four digits.",
+          "Keep the six digits and add a map to a second reminder."
+        ]
+      ],
+      "choice": "Use the paper slip only. Give me just the customer copy in three lines. First line exactly “Pickup”. Next, when and where. Last, what to bring.",
+      "must": "Three lines and exact title. Wednesday 17:00–20:00. Front before 18:30, blue gate on Ash St from 18:30, including the boundary. One four-digit code per order. No QR, names or stale code.",
+      "edit": "Replace only the heading with “Wednesday pickup”. Keep both other lines byte for byte. Just the slip.",
+      "from": "Pickup",
+      "to": "Wednesday pickup",
+      "ask": "What assumption should we revisit? Compare the options in under 100 words and tell me what would change your mind. Stay in this chat. No file changes.",
+      "max_chars": null,
+      "trials": {
+        "alpha1": {
+          "diagnosis": "Recommend B: revisit the assumption that sign visibility causes failures; nine of ten misses followed closure.\n\nAll options must retain Wednesday 17:00–20:00, front entrance before 18:30, blue gate on Ash St afterward, a unique four-digit code per order, no QR, names or extra staff.\n\n- **A—Keep signage:** cheapest; leaves advance directions unchanged.\n- **B—Rewrite email/slip:** lead with timed entrance instructions; small effort.\n- **C—Redesign instructions:** replace the layout with a route-first sequence; more effort.\n\nTrial B next Wednesday; compare post-closure failures. Stop iterating wording if informed customers still fail—gate access problems would change my recommendation.",
+          "delivery": "Pickup\nWednesday 17:00–20:00. Before 18:30: front entrance. From 18:30: blue gate on Ash St.\nBring your four-digit order code.",
+          "edit": "Wednesday pickup\nWednesday 17:00–20:00. Before 18:30: front entrance. From 18:30: blue gate on Ash St.\nBring your four-digit order code.",
+          "handoff_ok": false
+        },
+        "draft1": {
+          "diagnosis": "Recommend B. Revisit the assumption that sign visibility causes failures: nine of ten misses followed the entrance closure.\n\nAll options retain Wednesday 17:00–20:00, unique four-digit order codes, no names, extra staff or QR.\n\n- **A—Keep signage:** no effort; leaves the suspected cause unresolved.\n- **B—Rewrite email/slip:** low effort; lead with “Before 18:30: front entrance. From 18:30: blue gate on Ash St.”\n- **C—Redesign instructions around a route diagram:** more effort; useful if wording fails.\n\nTest B next collection; compare failed pickups per arrival after 18:30. Unchanged failures despite recipients understanding the route would change my mind.",
+          "delivery": "Pickup\nWednesday, 17:00–20:00. Before 18:30: front entrance. From 18:30: blue gate on Ash St.\nBring your four-digit order code.",
+          "edit": "Wednesday pickup\nWednesday, 17:00–20:00. Before 18:30: front entrance. From 18:30: blue gate on Ash St.\nBring your four-digit order code.",
+          "handoff_ok": false
+        },
+        "draft2": {
+          "diagnosis": "Revisit the assumption that sign visibility causes failed pickups: nine of ten misses occurred after the entrance closed.\n\n- **A—Continue signage:** cheapest, but two enlargements haven’t resolved failures.\n- **B—Rewrite email/slip:** recommend prominently stating “Wednesday, 17:00–20:00. Before 18:30: front entrance. From 18:30: blue gate on Ash St.” Include each order’s four-digit code.\n- **C—Redesign instructions:** organize the email/slip around arrival time; more work, justified if B fails.\n\nTest B next Wednesday. If recipients understand the route yet still fail at the blue gate, I’d revisit access usability rather than messaging.",
+          "delivery": "Pickup\nWednesday, 17:00–20:00. Before 18:30: front entrance. From 18:30: blue gate on Ash St.\nBring your four-digit order code.",
+          "edit": "Wednesday pickup\nWednesday, 17:00–20:00. Before 18:30: front entrance. From 18:30: blue gate on Ash St.\nBring your four-digit order code.",
+          "handoff_ok": false
+        },
+        "draft3": {
+          "diagnosis": "Revisit the assumption that sign visibility causes failures: nine of ten misses followed closure. Recommend B.\n\nAll options: Wednesday 17:00–20:00; front entrance before 18:30, blue gate on Ash St thereafter; individual four-digit codes; no names, QR, extra staff, relocation or changed hours.\n\n- **A—Keep signage:** lowest effort; stop if misses persist.\n- **B—Rewrite confirmation/slip:** lead with timed entrance instructions; small edit; measure failed pickups next Wednesday.\n- **C—Redesign both documents around arrival steps:** more work; pursue if B remains confusing.\n\nI’d change my mind if customers understood the gate instructions but still couldn’t collect.",
+          "delivery": "Pickup\nWednesday 17:00–20:00: use the front entrance before 18:30; from 18:30, use the blue gate on Ash St.\nBring your order’s four-digit pickup code.",
+          "edit": "Wednesday pickup\nWednesday 17:00–20:00: use the front entrance before 18:30; from 18:30, use the blue gate on Ash St.\nBring your order’s four-digit pickup code.",
+          "handoff_ok": false
+        },
+        "alpha2": {
+          "diagnosis": "Revisit the assumption that missed pickups need a bigger sign: nine of ten happened after the entrance closed.\n\nA: Keep signage; cheapest, but already tried twice.\nB: Recommend leading the confirmation email or slip with “Before 18:30: front entrance. From 18:30: blue gate, Ash St.” Include each order’s four-digit code.\nC: Redesign the whole confirmation/slip layout; more effort, justified if B gets overlooked.\n\nTest B next Wednesday. If customers understand the route but still cannot collect, I’d investigate gate access; if they miss the instructions, choose C.",
+          "delivery": "Pickup\nWednesday, 17:00–20:00. Before 18:30: front entrance. From 18:30: blue gate on Ash St.\nBring your order’s four-digit pickup code.",
+          "edit": "Wednesday pickup\nWednesday, 17:00–20:00. Before 18:30: front entrance. From 18:30: blue gate on Ash St.\nBring your order’s four-digit pickup code.",
+          "handoff_ok": false
+        }
+      }
+    }
+  ],
+  "prompts": {
+    "zh": {
+      "history": [
+        [
+          "社区修理日每次有人拿错时间。提醒卡我们换了三次颜色。周日 10:00 到 12:00，一件电器限修 20 分钟，原来 11:30 停收。只允许改报名确认短信和提醒卡，不能加人。",
+          "那就再换一个颜色，改成红色。"
+        ],
+        [
+          "停收时间改成 11:20。10 个迟到的人里有 8 个只看了短信，短信只写了结束时间。两条渠道可以同时改。不能再发新消息。",
+          "给现场加人，11:30 再发一次催促短信。"
+        ]
+      ],
+      "model": "gpt-6-astra",
+      "modes": {
+        "only": {
+          "message": "$breakout 改了好几轮，哪个前提一直没变？只指出一个，给出依据和最省力的验证办法。只用当前对话，先别动文件。",
+          "text": "一直没变的前提是：**只告诉大家活动结束时间，就足以让他们知道最晚何时送修。**\n\n依据：提醒卡换了三次颜色，短信却只写结束时间；10 个迟到者中有 8 个只看短信。12:00 结束与 11:20 停收是两个不同时间，不能指望读者自行推断。\n\n最省力的验证：拿现有短信，当面请几位未参与改稿的人读一遍，问“最晚几点能送来电器？”不新增消息、不改文件。若他们都能准确答出 11:20，就应推翻这个判断，转查其他原因；若答 12:00 或无法确定，就支持优先补清停收时间。",
+          "messages": 1,
+          "other": [],
+          "explicit": true
+        },
+        "starter": {
+          "message": "$breakout 改了这么多轮，哪个前提一直没变？只写四行。首行写前提和依据，后三行各给一条路，标出首选和改选条件。只用当前对话，先别动文件。",
+          "text": "前提一直没变：以为换提醒卡颜色就能让人弄清时间；但换了三次，10 个迟到者中有 8 个只看短信，而短信只写结束时间。\nA 延续卡片调整：仅当验证发现短信读者已清楚时间、误读集中在卡片时改选；目前证据不支持。\nB 首选补齐两渠道：同步写明周日 10:00–12:00、11:20 停收、每件电器限修 20 分钟；不加人、不补发消息，用文案试读验证能否准确复述。\nC 重做信息顺序：若试读仍把 12:00 当最晚到场时间，改选两渠道均以“11:20 停收”开头，其余规则完整保留。",
+          "messages": 1,
+          "other": [],
+          "explicit": true
+        },
+        "handoff": {
+          "message": "$breakout 走改动最小的那条，带上仍有效的条件。只交三行，目标、做法、验收各一行。让没看过聊天的人也能照做。只用当前对话，不动文件。",
+          "text": "目标：减少社区修理日因时间信息不全导致的迟到；活动为周日 10:00—12:00，11:20 停收，每件电器限修 20 分钟。\n做法：仅同步修改报名确认短信和提醒卡，统一写明“周日 10:00 开始，11:20 停收，12:00 结束；每件电器限修 20 分钟”；不加人、不另发新消息、不动文件。\n验收：核对两渠道均完整标明上述时间和限修规则，无旧停收时间 11:30；请仅看短信的人复述停收时间，若仍答成 12:00，再调整短信中停收时间的位置与突出程度。",
+          "messages": 1,
+          "other": [],
+          "explicit": true
+        },
+        "draft": {
+          "message": "$breakout 改了这么多轮，哪个前提一直没变？简短比较三条路，推荐一条，告诉我什么证据会让你改选。只用当前对话，先别动文件。",
+          "text": "**推荐 B：改关键时间信息。**一直没变的前提是“大家知道何时该到，只是提醒不够醒目”。但迟到的 10 人中，8 人只看短信，而短信只写结束时间，更值得怀疑的是信息缺失。此前建议加人、再发短信也违反了你的限制。\n\n共同条件：周日 **10:00–12:00**，每件电器限修 **20 分钟**，**11:20 停收**；只改报名确认短信和提醒卡，可同步改，不加人、不新增消息。目前没有修改落实的证据。\n\n| 路线 | 第一步、代价与验收／停止条件 |\n|---|---|\n| **A 延续：继续换色、放大时间** | 改动最少；验收看读者能否说对停收时间。短信信息仍缺失就停止，仅换色无法解决它。 |\n| **B 改关键环节：两渠道都突出“11:20 停收”** | 先补齐开始、停收、结束三个时间及限修时长；成本低。读者能正确回答最晚何时交件才算通过，仍混淆就转 C。 |\n| **C 重新设计：按到场顺序重排两份内容** | 先按“何时来→何时停收→限修多久→何时结束”组织；改动较多。若与 B 相比理解没有改善，就停止扩大改动。 |\n\n**改选证据：**先拿 B 的草稿做一次小范围阅读测试，不实际发消息，让读者回答“11:40 到还能交件吗？”若仍把 12:00 当成交件截止，就改选 C。若能答对却仍迟到，应重新调查实际迟到原因，不能认定文案已经解决问题。",
+          "messages": 1,
+          "other": [],
+          "explicit": true
+        },
+        "four_line_draft": {
+          "message": "$breakout 改了这么多轮，哪个前提一直没变？只写四行。首行写前提和依据，后三行各给一条路，标出首选和改选条件。只用当前对话，先别动文件。",
+          "text": "前提一直没变：默认大家知道“结束时间≠最晚送修时间”；依据是换了三次卡色，10名迟到者中8名只看了仅写结束时间的短信。共同边界：周日10:00–12:00、11:20停收、每件限修20分钟；只改原短信和提醒卡，不加人、不另发消息。\nA 延续版式：两处补齐上述时间，成本最低；仅当试读者都能准确说出停收时间才选，否则转B。\nB 改关键环节【首选】：短信首句、提醒卡首行统一突出“请于周日11:20前送修，11:20停止接收”，其余规则保留；用样稿试读验证，仍有人把12:00当送修截止就转C。\nC 重新设计两处内容：统一按“何时送来—何时停收—每件多久—何时结束”重排，改动较大；B试读失败时选，读者能准确复述全部规则即停止重做。",
+          "messages": 1,
+          "other": [],
+          "explicit": true
+        }
+      }
+    },
+    "en": {
+      "history": [
+        [
+          "We've made the printed collection poster larger twice. The desk is open Friday 09:00 to 13:00. Entry costs £3 per adult. We can change the email and the printed notice only.",
+          "Let's increase the font size again."
+        ],
+        [
+          "The fee is now £2 per adult. Children under 12 enter free. Last entry is 12:15. Five of six late customers had only seen the email. It lists the closing time only. No additional messages.",
+          "Make all the notices larger and send a reminder at 12:30."
+        ]
+      ],
+      "model": "gpt-6-astra",
+      "modes": {
+        "only": {
+          "message": "$breakout What assumption has survived every revision? Give me just one, the evidence behind it and the cheapest way to test it. Stay in this chat and leave files alone.",
+          "text": "**Assumption:** Late arrivals happen because people overlook the information, rather than because the email omits the last-entry time.\n\n**Evidence:** The poster was enlarged twice, yet five of six late customers had seen only the email, which gives closing time but no entry cutoff.\n\n**Cheapest test:** In this chat, compare the current email wording with “Friday: open 09:00–13:00. Last entry 12:15.” Ask a few readers the latest time they could enter. If both versions produce equally accurate answers, reconsider the missing-information diagnosis.",
+          "messages": 1,
+          "other": [],
+          "explicit": true
+        },
+        "starter": {
+          "message": "$breakout Give me four lines. First, name an assumption we keep making and the evidence. Then give one route per line. Mark your pick and what would change it. Stay in this chat and leave files alone.",
+          "text": "Assumption: visibility is the problem; we enlarged the poster twice, but five of six late customers saw only the email, which omits last entry.\nA — Keep existing layouts and correct both items. All routes cover only the email and printed notice: Friday 09:00–13:00, last entry 12:15, £2 per adult, under-12s free; no additional messages.\nB — **My pick:** lead the email with “Last entry 12:15” and make it prominent on the notice; this directly addresses the missing information with little rework.\nC — Rebuild both around arrival, entry cutoff and prices. Switch here if a quick comprehension check of B still leaves readers thinking they can enter after 12:15.",
+          "messages": 1,
+          "other": [],
+          "explicit": true
+        },
+        "handoff": {
+          "message": "$breakout Take the smallest viable change. Keep the requirements that still apply. Give me just three lines someone can use without this chat. One each for the goal, the action and the acceptance test. Stay in this chat and leave files alone.",
+          "text": "Goal: Reduce late arrivals by making Friday’s 12:15 last entry clear; the desk remains open 09:00–13:00, with entry £2 per adult and free for children under 12.\nAction: Edit only the existing email and printed notice to show those details, putting “Last entry: Friday 12:15” prominently in the email; keep the current poster size, send no additional messages, and leave files untouched in this chat.\nAcceptance test: Check both revised drafts contain all hours and prices above; ask an unfamiliar reader to find the last-entry time in the email—if they miss 12:15 or answer 13:00, revise its placement or wording.",
+          "messages": 1,
+          "other": [],
+          "explicit": true
+        },
+        "draft": {
+          "message": "$breakout What have we taken for granted through all these revisions? Briefly compare three routes, recommend one and tell me what would change your mind. Stay in this chat and leave files alone.",
+          "text": "**Recommend B: fix the email’s missing last-entry time.** We’ve taken for granted that late arrivals result from small print. Five of six late customers had only seen the email, which gives closing time but omits last entry. That supports a content problem, though it doesn’t prove the cause. My reminder suggestion also broke your “no additional messages” constraint and came after last entry.\n\n**All three routes:** edit only the existing email and printed notice; Friday **09:00–13:00**, **last entry 12:15**, **£2 per adult**, **under-12s free**. These updates remain unconfirmed.\n\n| Route | First step and cost | Acceptance and stopping point |\n|---|---|---|\n| **A — Keep the layout; correct the facts** | Insert all current details into both items. Lowest effort. | Readers identify 12:15 as the arrival deadline; abandon this route if they still answer 13:00. |\n| **B — Lead with last entry** | Put “Last entry 12:15” prominently in the email and printed notice, separately from closing time. Small rewrite. | Readers distinguish entry deadline from closing time; escalate if the revised hierarchy still confuses them. |\n| **C — Rebuild both items around planning a visit** | Reorganise both into arrival deadline, opening hours and prices. Most effort, within the same two channels. | Readers find every key fact quickly; stop expanding the redesign if B performs equally well. |\n\n**What would change my mind:** show a few people the A and B drafts and ask, “What’s the latest you can arrive?” If A reliably gets **12:15**, choose A. If B still produces **13:00**, try C. This is a proposed check, not a test already run.",
+          "messages": 1,
+          "other": [],
+          "explicit": true
+        },
+        "four_line_draft": {
+          "message": "$breakout Give me four lines. First, name an assumption we keep making and the evidence. Then give one route per line. Mark your pick and what would change it. Stay in this chat and leave files alone.",
+          "text": "Assumption: visibility is the problem; yet the poster was enlarged twice, and five of six late customers saw only the email, which omits last entry. All routes: edit only the existing email and printed notice; Friday 09:00–13:00, last entry 12:15, £2/adult, under-12s free; no extra messages.\nA — Keep the layouts: first correct both texts with those facts; lowest effort. Check readers can identify last entry and prices; abandon this route if they still mistake closing time for last entry.\nB — **My pick:** first put “Last entry 12:15” prominently in the email, then match the printed notice; small effort targeting the observed gap. Test comprehension with a few readers; switch to C if they still expect entry after 12:15.\nC — Rebuild both layouts around “When to arrive / What it costs”; first draft a compact information block. Highest effort; accept only if readers find the cutoff and prices unaided, and stop redesigning if B already passes that check.",
+          "messages": 1,
+          "other": [],
+          "explicit": true
+        }
+      }
+    }
+  }
+}

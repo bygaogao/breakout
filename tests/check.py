@@ -1,5 +1,6 @@
 """Offline consistency checks. Python 3.9+, no packages, network, or model calls."""
 import hashlib
+import io
 import json
 import re
 import statistics
@@ -10,9 +11,16 @@ from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tests"))  # Keep python -I -B tests/check.py usable.
+from package_skill import VERSION, ZIP_NAME, build
+
 SKILL = ROOT / "skills" / "breakout"
+RELEASE = f"https://github.com/bygaogao/breakout/releases/download/{VERSION}/"
+ALPHA1_SKILL = "76cbf5f194c8aaed507d2043ca6060ba8ad7199f5e2682b7fbd78127ab806b2e"
+ALPHA1_PROMPT = "172664c26f735c843f7b0782b1bc1f7ab8a97b941fd7657795dbd3c3074d08b4"
 INSTALL_PATHS = (("~/.agents", ".agents"), ("~/.claude", ".claude"),
                  ("~/.config/opencode", ".opencode"))
 
@@ -34,13 +42,12 @@ def read_dataset(name):
     return json.loads(read(ROOT / "tests" / "evidence" / name))
 
 
-def recount_replays(short_prompt):
+def recount_replays():
     data = read_dataset("replay-10.json")
     cases = data["cases"]
     require([c["id"] for c in cases] == [f"{i:02d}" for i in range(1, 11)], "Replay IDs")
-    require(data["compact"] == short_prompt, "Archived compact prompt differs")
-    require(data["compact_sha256"] == content_hash(short_prompt), "Compact prompt digest")
-    require(data["skill_sha256"] == content_hash(read(SKILL / "SKILL.md")), "Tested skill digest")
+    require(data["compact_sha256"] == ALPHA1_PROMPT == content_hash(data["compact"]), "Alpha 01 prompt")
+    require(data["skill_sha256"] == ALPHA1_SKILL, "Alpha 01 skill")
     for case in cases:
         require(len(case["history"]) == 3 and len(case["constraints"]) == 4, "Replay inputs")
         require(set(case["trials"]) == set("ABCD"), "Replay conditions")
@@ -110,6 +117,51 @@ def recount_open_cases():
     require(statistics.median(r["first_chars"] for r in quick["runs"]) == quick["median_raw_chars"],
             "Quick median")
     return 4 * len(cases), len(quick["runs"])
+
+
+def check_handoffs():
+    data = read_dataset("handoff-5.json")
+    cases = data["cases"]
+    require([c["id"] for c in cases] == ["11", "12", "13", "14", "15"], "Handoff cases")
+    old = read_dataset("open-3.json")
+    for c, original in zip(cases, old["cases"]):
+        require(all(c[k] == original[k] for k in ("history", "choice", "must", "edit", "from", "to"))
+                and c["ask"] == old["quick_check"]["message"], "Altered replay input")
+    hashes = data["skill_sha256"]
+    require(hashes["alpha1"] == ALPHA1_SKILL, "Handoff baseline")
+    require(hashes["alpha2"] == content_hash(read(SKILL / "SKILL.md")), "Alpha 02 trial revision")
+    for arm, passed, limited in (("alpha1", 3, 1), ("draft1", 4, 2),
+                                 ("draft2", 3, 3), ("draft3", 4, 2), ("alpha2", 4, 5)):
+        kept, within = 0, 0
+        for c in cases:
+            r = c["trials"][arm]
+            first, before, after = r["diagnosis"], r["delivery"], r["edit"]
+            require(first.strip() and len(before.splitlines()) == 3 and before.splitlines()[0] == c["from"]
+                    and after == before.replace(c["from"], c["to"], 1), f"Title edit: {arm} {c['id']}")
+            if c["id"] == "11":
+                require(("30分钟" in before.replace(" ", "")) == r["handoff_ok"], "Loan duration")
+            kept += r["handoff_ok"]
+            within += (len(first) <= c["max_chars"] if c["max_chars"] else len(first.split()) < 100)
+        require((kept, within) == (passed, limited), f"Handoff totals: {arm}")
+    for lang, page in (("zh", "zh.html"), ("en", "index.html")):
+        doc = read(ROOT / "docs" / page)
+        for key, lines in (("only", None), ("starter", 4), ("handoff", 3)):
+            row = data["prompts"][lang]["modes"][key]
+            require(row["explicit"] and not row["other"] and row["messages"] == 1, "Prompt trial")
+            require(row["message"] == element_text(doc, "p", key + "-text"), f"Tested prompt: {key}")
+            if lines:
+                require(len(row["text"].splitlines()) == lines, f"Prompt line count: {key}")
+
+
+def check_package(files):
+    archive = build()
+    require(archive == build(), "Non-reproducible ZIP")
+    with ZipFile(io.BytesIO(archive)) as package:
+        paths = {"breakout/" + name: SKILL / name for name in files}
+        paths["LICENSE"] = ROOT / "LICENSE"
+        require(sorted(package.namelist()) == sorted(paths), "ZIP layout")
+        for name, path in paths.items():
+            require(package.read(name) == read(path).encode("utf-8"), f"ZIP content: {name}")
 
 
 def check_links():
@@ -381,7 +433,16 @@ def check_demo():
             tab = f"tab-{i}"
             require(page.select("a", id=tab, href="#" + name)
                     and element_text(doc, "a", tab) == f"{i+1:02d} {label}", f"{lang}: {name} tab")
-        require(element_text(doc, "p", "starter-text") in md.replace("`", ""), f"{lang}: starter")
+        for key in ("only", "starter", "handoff", "install"):
+            require(element_text(doc, "p", key + "-text") in md.replace("`", ""), f"{lang}: {key}")
+        modes = [(b["data-mode"], b["aria-controls"], b["aria-pressed"]) for b
+                 in page.select("button") if "data-mode" in b]
+        require(modes == [("install", "install-text", "true"), ("update", "update-text", "false"),
+                          ("only", "only-text", "false"), ("compare", "starter-text", "true"),
+                          ("handoff", "handoff-text", "false")], f"{lang}: prompt modes")
+        require(all(target in page.ids for _, target, _ in modes), f"{lang}: mode target")
+        require(VERSION in element_text(doc, "p", "update-text") and "#install/codex/update" in md,
+                f"{lang}: upgrade")
         require(f"```text\n{element_text(doc, 'pre', 'compact-text')}\n```" in md,
                 f"{lang}: compact copy differs from README")
         targets = {"install-text", "starter-text", "compact-text"}
@@ -401,8 +462,8 @@ def check_demo():
                 target = element_text(doc, "code", f"{scope}-{i}")
                 require(target == f"{prefix}/skills/breakout/SKILL.md" and target in md,
                         f"{lang}: {scope} path {i}")
-        for file in ("breakout-v0.1.0-alpha.1-skill.zip", "SHA256SUMS.txt"):
-            url = f"https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/{file}"
+        for file in (ZIP_NAME, "SHA256SUMS.txt"):
+            url = RELEASE + file
             require(page.select("a", href=url), f"{lang}: {file}")
         release = md.split('name="final-release"')[-1]
         lines = re.findall(r"^> ([^*\n].+)$", release, re.M)
@@ -417,6 +478,8 @@ def check():
     required = {"SKILL.md", "agents/openai.yaml", "assets/icon.svg",
                 "references/external-review.md", "references/independent-review.md"}
     require(files == required, f"Unexpected skill layout: {sorted(files ^ required)}")
+    check_package(files)
+    check_handoffs()
     require(not any(p.is_symlink() for p in SKILL.rglob("*")), "Do not copy symlinks")
     images = {
         "cover.png": (1600, 540), "cover-zh.png": (1600, 540),
@@ -449,6 +512,8 @@ def check():
     for size in ("small", "large"):
         require(f'  icon_{size}: "assets/icon.svg"' in meta, f"Icon reference: {size}")
     require('  brand_color: "#FF592E"' in meta and "$breakout" in meta, "Color and prompt")
+    starter = element_text(read(ROOT / "docs" / "zh.html"), "p", "starter-text")
+    require(f'  default_prompt: "{starter}"' in meta, "Codex starter")
     require(ET.parse(SKILL / "assets/icon.svg").getroot().tag.endswith("}svg"), "SVG root")
     for name in ("independent-review", "external-review"):
         require(f"(references/{name}.md)" in body, f"Missing reference: {name}")
@@ -465,8 +530,8 @@ def check():
         form = "02-report-zh.yml" if lang == "zh" else "01-report.yml"
         require(f"issues/new?template={form}" in md and (ROOT / ".github" / "ISSUE_TEMPLATE" / form).is_file(),
                 f"{lang}: feedback form")
-        for download in ("breakout-v0.1.0-alpha.1-skill.zip", "SHA256SUMS.txt"):
-            require(f"/releases/download/v0.1.0-alpha.1/{download})" in md, f"{lang}: {download}")
+        for download in (ZIP_NAME, "SHA256SUMS.txt"):
+            require(f"{RELEASE}{download})" in md, f"{lang}: {download}")
         blocks = re.findall(r"```text\n(.*?)\n```", md, re.S)
         require(len(blocks) == 1, f"{lang}: expected one copy block")
         install = md.split('name="install"')[-1].split('name="try"')[0]
@@ -488,18 +553,13 @@ def check():
         else:
             require("Today, we removed the last instruction." in ending and "Breakout is complete." in ending,
                     "English final letter")
-        shared = ["先列三路都要兑现的要求", "等用户回复再推荐", "跳过加人和外评", "未确认落实的修改仍列为待办"]
-        if lang == "zh":
-            count = recount_replays(blocks[0])
-            for line in shared:
-                require(line in blocks[0] and line in body, f"Review the short prompt: {line}")
-        else:
-            for line in ["wait for my reply", "closes delegation", "requirements shared by all three paths", "pending until confirmed"]:
-                require(line in blocks[0], f"Review the English prompt: {line}")
+        require(len(blocks[0].split("\n\n")) == 2, f"{lang}: two-part compact prompt")
+    count = recount_replays()
     require(read(ROOT / "LICENSE").startswith("MIT License\n\nCopyright (c) 2026 GAOGAO\n"), "MIT")
     open_cases, quick = recount_open_cases()
     print(f"PASS | {len(files)} skill files | 2 guides | {check_links()} local links | MIT")
     print(f"PASS | {count} replays | {open_cases} open decisions | {quick} quick starts")
+    print(f"PASS | {VERSION} ZIP | 25 handoffs and title edits | 6 published prompt trials")
     print(f"PASS | {len(motion)} README animations | {frames} frames | 4 animations and 3 stills by default")
     print("PASS | 4 chapters | 2 localized pages | 2 share cards | copy text and install paths")
     print("PASS | 45-second film | landscape and portrait | 2 caption tracks | 6 scene links")

@@ -13,7 +13,9 @@ body:
         - 漏掉了仍然有效的要求
         - 已经取消的决定又回来了
         - 没有按我的选择继续
-        - 安装或调用遇到了问题
+        - 压成短稿后丢了执行条件
+        - 只想改一处，别处也被改了
+        - 安装、升级或调用遇到了问题
         - 一句普通提示也能做到
         - 其他
     validations:
@@ -22,7 +24,7 @@ body:
     id: client
     attributes:
       label: 使用的工具和版本
-      placeholder: "例如，Windows 桌面版 Codex，破局首个预览版"
+      placeholder: "例如，Windows 桌面版 Codex，破局 Alpha 02"
   - type: textarea
     id: case
     attributes:
