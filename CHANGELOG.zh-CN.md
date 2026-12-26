@@ -2,30 +2,34 @@
 
 [中文首页](README.zh-CN.md)　·　[英文版](CHANGELOG.md)
 
-## [Alpha 02 · v0.1.0-alpha.2](https://github.com/bygaogao/breakout/releases/tag/v0.1.0-alpha.2)
+## [Alpha 01 · 留住来路，破开定式。](https://github.com/bygaogao/breakout/releases/tag/v0.1.0-alpha.1)
 
-**改主意，别漏条件。**　2026-12-26 · [下载 5 文件技能包](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.2/breakout-v0.1.0-alpha.2-skill.zip) · [SHA-256](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.2/SHA256SUMS.txt)
+![Breakout Alpha 01](assets/release.png)
 
-![Breakout Alpha 02，橙线穿过一束不断分合的细线。](assets/release.png)
+### 2026-12-26 · 文件更新
+
+[下载当前技能包](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-skill-20261226.zip) · [SHA-256](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-skill-20261226.sha256)
 
 - 只想找前提，就给一个前提、证据和验证办法。已经选定就接着交付。需要比较时，默认口令用四行摆出前提和三条路。
 - 短交付回到原话，先放进数量、时限、触发条件和例外。只改一处时，对照上一版核对其他文字。[实测结果与失败记录](tests/handoff.md#zh)
-- [双语交互页](https://bygaogao.github.io/breakout/zh.html#summon)增加三种用途和独立的升级入口。免安装简版缩为只用当前对话的两段提示。
+- [双语交互页](https://bygaogao.github.io/breakout/zh.html#summon)增加三种用途和独立的更新入口。免安装简版缩为只用当前对话的两段提示。
 - Codex 沿用专属图标和显式调用。其他客户端按各自方式加载，取消跨客户端的零消耗承诺。
 
 <a name="upgrade" id="upgrade"></a>
 
-### 升级与回退
+### 更新与回退
 
-[复制升级口令](https://bygaogao.github.io/breakout/zh.html#install/codex/update)，或按以下顺序手动操作。
+[复制更新口令](https://bygaogao.github.io/breakout/zh.html#install/codex/update)，或按以下顺序手动操作。
 
-1. 确认当前生效的是个人版还是项目版。先核对来源和原有文件。存在多份、本地改动或链接时，先理清差异。
+1. 确认当前生效的是个人版还是项目版。先核对来源和原有文件，内容相同就无需更新。存在多份、本地改动或链接时，先理清差异。
 2. 将旧文件夹移到所有技能目录以外。把新包的整个 `breakout` 文件夹放回原位。保留原先客户端的手动调用设置，详见[安装说明](README.zh-CN.md#install)。
 3. 打开新会话，核对来源、路径和唤醒口令。Codex 的默认提示包含「只写四行」。如需回退，移出新版后把旧文件夹放回同一位置，再检查一次。
 
 使用技能无需 Python。维护者可在仓库根目录运行 `python -B tests/check.py` 校验，运行 `python -B tests/package_skill.py ../dist` 在仓库外的空目录生成压缩包和校验值。
 
-## v0.1.0-alpha.1 · Alpha 01
+### 2026-12-16 · 首次发布
+
+[首发存档](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip) · [首发校验值](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
 
 首个公开预览版 · 2026 年 12 月 16 日（协调世界时）完成本轮对照
 
@@ -57,7 +61,7 @@
 
 ## 已知边界
 
-- Linux 隔离测试覆盖 Codex CLI 0.172.0-alpha.2 的项目发现、同名副本、展示字段、同版替换和移除。未连接模型。尚未验证跨版本升级。
+- Linux 隔离测试覆盖 Codex CLI 0.172.0-alpha.2 的项目发现、同名副本、展示字段、同版替换和移除。未连接模型。尚未验证跨版本更新。
 - Windows 文本交互已有模拟试用。原生点选和关闭回传待核。Claude Code 只做了项目命令发现，OpenCode 只核对了文档。
 - 模拟试验只涵盖文字交付，不能说明真实长期项目的效果。
 - 本次模拟不涉及新增子代理、真实外评、上传或对外发送。

@@ -28,21 +28,19 @@
   </picture>
 </p>
 
-**Breakout · 破局** 就是为这一刻写的 Agent Skill。在原对话里唤出它，留住已经拍板的事，找出那个改了五轮却从没动过的前提。
+**Breakout · 破局** 就是为这一刻写的 Agent Skill。不必另起炉灶，就在原对话里点名唤出它。守住仍然有效的来路与约束，揪出那个历经数轮修补却从未被怀疑过的前提，为你摆出三条真正不同的去路。
 
-**Alpha 02 · 改主意，别漏条件。** 你可以只问一个前提，也可以要三条去路。等你选定，哪怕最后只交三行，写给接手人的条件也要从原话里找回来。
-
-[选一句带回你的对话 ↗](https://bygaogao.github.io/breakout/zh.html#summon) · [看看这次改了什么](CHANGELOG.zh-CN.md) · [读那封预写的终版说明](#final-release)
+平时静默，只在你点名时登场。就在发布第一个预览版的那天，我们已经替它写好了[把自身彻底删空的那封终版说明](#final-release)。
 
 <a name="how-it-works" id="how-it-works"></a>
 
 ## 一次点名，三步破局
 
-唤出 **Breakout** 时，判断先于动手。你可以走完三步，也可以从卡住的那一步开始。
+唤出 **Breakout** 时，它会先按住改文件的手，在原对话里和你一起退回最初的目标。
 
-1. **先清底牌**　对照原话、成品和反馈，分清已经拍板的、已经撤回的、提过还没做的。只有缺了答案会改变判断时才问，最多三题。
-2. **三路并列**　比较 **A · 沿用原案**、**B · 替换关键一环** 和 **C · 重新设计**。每条路说清第一步、代价、怎么验收和何时停手。原方案也能赢。
-3. **交还拍板权**　推荐一条路，也写明**什么证据会让它改选**。你可以驳回、混搭或授权代选。写短稿时，先安放数量、时限与例外，再删解释。只改一处时，其他文字原样保留。
+1. **先清底牌**　回看你的原话和手里的成品，剔除已经撤回的决定，把提过还没落实的修改记在一起。哪怕最后只改一处，也知道还有哪些事没做完。只在关键边界不明时追问，至多三题。
+2. **三路并列**　把 **A · 沿用原案**、**B · 替换关键一环** 和 **C · 重新设计** 摆在同一张桌上。各自从哪一步开始，要付出什么，怎么验收，何时停手。原方案依然可以胜出。
+3. **交还拍板权**　给出首推，也亮明**什么证据会让它改选**。你可以采纳、混搭，或直接驳回。拍板之后，哪怕只交三行，也要把接手人看不到的那些条件，从你的原话里带回来。
 
 <p>
   <picture>
@@ -63,11 +61,11 @@
 
 **第一次用，复制这句话给你的 Agent。** 安装一次，各项目都能用。团队共享或只想试一试，可以展开下方的单项目安装。
 
-> 请从 https://github.com/bygaogao/breakout 的 v0.1.0-alpha.2 安装 skills/breakout 全部 5 个文件到我的个人技能目录。发现同名副本先停下告知我。Claude Code 或 OpenCode V2 请在安装副本 SKILL.md 的 name: breakout 下加 disable-model-invocation: true。装好后核对来源和唤醒方式。
+> 请从 https://github.com/bygaogao/breakout 的主分支安装 skills/breakout 全部 5 个文件到我的个人技能目录。发现同名副本先停下告知我。Claude Code 或 OpenCode V2 请在安装副本 SKILL.md 的 name: breakout 下加 disable-model-invocation: true。装好后核对来源和唤醒方式。
 
-**已经装过 Alpha 01？** [复制升级口令 ↗](https://bygaogao.github.io/breakout/zh.html#install/codex/update) · [手动升级与回退](CHANGELOG.zh-CN.md#upgrade)
+**已经装过？** [复制更新口令 ↗](https://bygaogao.github.io/breakout/zh.html#install/codex/update) · [手动更新与回退](CHANGELOG.zh-CN.md#upgrade)
 
-**手动安装**　 **[下载技能压缩包](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.2/breakout-v0.1.0-alpha.2-skill.zip)** · [查看 5 个源文件](skills/breakout/) · [SHA-256 校验值](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.2/SHA256SUMS.txt)
+**手动安装**　**[下载技能压缩包](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-skill-20261226.zip)** · [查看 5 个源文件](skills/breakout/) · [SHA-256 校验值](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-skill-20261226.sha256)
 
 解压后取出 `breakout` 文件夹（克隆仓库则取 `skills/breakout`），放入你常用工具对应的**个人全局路径**（Windows 下 `~` 即 `C:\Users\<你的用户名>`）：
 
@@ -144,7 +142,7 @@
 <details>
 <summary>一句普通提示够不够用？对照评测与诚实边界</summary>
 
-[Alpha 02 的三行交接复测](tests/handoff.md#zh)单独记录。下面是 **Alpha 01** 的结果。
+[三行交接复测](tests/handoff.md#zh)记录了这次文件更新前后的表现。下面保留首发时的对照结果。
 
 很多时候，一句普通提示就够了。在十道新编的三轮返工模拟题中，一句普通提示、免安装简版与完整版 Breakout 在首次规定格式交付中都拿到了 **10/10**（另开新对话粘贴完整记录为 9/10）。
 

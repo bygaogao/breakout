@@ -2,34 +2,34 @@
 
 [English guide](README.md)　·　[中文版本记录](CHANGELOG.zh-CN.md)
 
-## [Alpha 02 · v0.1.0-alpha.2](https://github.com/bygaogao/breakout/releases/tag/v0.1.0-alpha.2)
+## [Alpha 01 · Keep the context. Break the pattern.](https://github.com/bygaogao/breakout/releases/tag/v0.1.0-alpha.1)
 
-**Change your mind. Keep the details.**　2026-12-26 · [Skill ZIP](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.2/breakout-v0.1.0-alpha.2-skill.zip) · [SHA-256](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.2/SHA256SUMS.txt)
+![Breakout Alpha 01](assets/release.png)
 
-![Breakout Alpha 02. An orange line holds its course through a bundle of diverging strands.](assets/release.png)
+### 2026-12-26 · File update
+
+[Current skill ZIP](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-skill-20261226.zip) · [SHA-256](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-skill-20261226.sha256)
 
 - Ask for a single assumption, compare three routes in four lines, or go straight to a handoff once you have chosen.
 - Short handoffs go back to your words for quantities, deadlines, conditions and exceptions. A one-line correction is checked against the preceding draft. [Results and misses](tests/handoff.md)
-- The [interactive guide](https://bygaogao.github.io/breakout/#summon) now offers three prompts, a separate upgrade option and a shorter two-paragraph fallback for a chat without the skill.
+- The [interactive guide](https://bygaogao.github.io/breakout/#summon) now offers three prompts, a separate update option and a shorter two-paragraph fallback for a chat without the skill.
 - The Codex icon and explicit invocation policy stay in place. The guides now describe client-specific loading behavior.
 
 <a name="upgrade" id="upgrade"></a>
 
-### Upgrade and rollback
+### Update and rollback
 
-[Copy an upgrade prompt](https://bygaogao.github.io/breakout/#install/codex/update) or follow these steps.
+[Copy an update prompt](https://bygaogao.github.io/breakout/#install/codex/update) or follow these steps.
 
-1. Check the active source and the five installed files. Resolve duplicates, local edits and links first.
+1. Check the active source and the five installed files. Skip the update if they match. Resolve duplicates, local edits and links first.
 2. Back up the old folder outside all skill discovery paths. Put the complete new `breakout` folder in its place. Preserve any [manual invocation setting](README.md#install) used by your client.
 3. Check the source, path and command in a fresh session. To roll back, move the new folder out, restore the old one at its original path and check again.
 
 Python is optional. Maintainers can run `python -B tests/check.py` from the repository root and `python -B tests/package_skill.py ../dist` to reproduce the ZIP and checksum in an empty directory outside the checkout.
 
-## [Alpha 01 · v0.1.0-alpha.1](https://github.com/bygaogao/breakout/releases/tag/v0.1.0-alpha.1)
+### 2026-12-16 · Original preview
 
-First public prerelease. [Skill ZIP](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip) · [SHA-256](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
-
-![Breakout Alpha 01](https://raw.githubusercontent.com/bygaogao/breakout/v0.1.0-alpha.1/assets/release.png)
+[Original skill ZIP](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-v0.1.0-alpha.1-skill.zip) · [SHA-256](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt)
 
 ### What you can do
 

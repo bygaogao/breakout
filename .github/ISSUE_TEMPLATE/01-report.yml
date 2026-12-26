@@ -24,7 +24,7 @@ body:
     id: client
     attributes:
       label: Client and version
-      placeholder: "For example, Codex on Windows · Alpha 02"
+      placeholder: "For example, Codex on Windows · Alpha 01"
   - type: textarea
     id: case
     attributes:

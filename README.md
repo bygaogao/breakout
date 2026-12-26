@@ -28,21 +28,19 @@ Once an agent commits to a starting move, it easily gets trapped inside the orbi
   </picture>
 </p>
 
-**Breakout** is an agent skill for that moment. Call it in the thread you already have. Keep the decisions you made together and question the one assumption that survived five rounds of edits.
+**Breakout** is an agent skill for that moment. Call it in the conversation you already have. It keeps the decisions that still hold, surfaces the premise that survived every patch and lays out three genuinely different ways forward.
 
-**Alpha 02 · Change your mind. Keep the details.** Ask for one assumption or three ways forward. When you pick a route, Breakout goes back to your words for the details someone else will need, even in a three-line handoff.
-
-[Pick a prompt for your thread ↗](https://bygaogao.github.io/breakout/#summon) · [What's new](CHANGELOG.md) · [A release note for the future](#final-release)
+It waits for you to call its name. And on the day we shipped the first preview, we wrote [the release note for the day we delete its last instruction](#final-release).
 
 <a name="how-it-works" id="how-it-works"></a>
 
 ## One call. Three moves.
 
-**Breakout** pauses before editing. Walk through all three moves or start at the one you need.
+When you call **Breakout**, it pauses before editing and returns to the goal you set together.
 
-1. **Check the brief.** Compare your words with the work. Separate decisions that stand, decisions you withdrew and edits still owed. Ask at most three questions, only when an answer could change the call.
-2. **Compare three routes.** **A · Keep the plan**, **B · Change one key step**, or **C · Redesign**. Each route gets a first move, a cost, a test and a stopping point. The original can win.
-3. **Make the call.** See a recommendation and **what would overturn it**. Reject it, mix routes or delegate the choice. Short handoffs make room for quantities, deadlines and exceptions before explanations. A one-line correction leaves the other lines alone.
+1. **Check what still stands.** Read the original brief against the work in front of you. Set aside decisions you withdrew and keep track of unfinished edits, even if you end up choosing the smallest change. Ask at most three questions, only when an answer could change the call.
+2. **Put three routes side by side.** **A · Keep the plan**, **B · Change one key part**, or **C · Redesign**. What comes first, what will it cost, how will you test it and when should you stop? The original can still win.
+3. **Return the last word.** Get a recommendation and **the evidence that would overturn it**. Take it, mix routes or overrule it. Once you decide, even a three-line handoff should carry the details someone outside this conversation will need.
 
 <p>
   <picture>
@@ -63,11 +61,11 @@ Once an agent commits to a starting move, it easily gets trapped inside the orbi
 
 **First time? Send this to your agent.** For a team repository or an isolated trial, see the single-project option below.
 
-> Install all five files in skills/breakout from v0.1.0-alpha.2 at https://github.com/bygaogao/breakout in my personal skills directory. If you find an existing copy, stop and tell me. For Claude Code or OpenCode V2, add disable-model-invocation: true below name: breakout in the installed SKILL.md. Verify the path and how to invoke it.
+> Install all five files in skills/breakout from the main branch of https://github.com/bygaogao/breakout in my personal skills directory. If you find an existing copy, stop and tell me. For Claude Code or OpenCode V2, add disable-model-invocation: true below name: breakout in the installed SKILL.md. Verify the path and how to invoke it.
 
-**Already on Alpha 01?** [Copy the upgrade prompt ↗](https://bygaogao.github.io/breakout/#install/codex/update) · [Manual upgrade and rollback](CHANGELOG.md#upgrade)
+**Already installed?** [Copy the update prompt ↗](https://bygaogao.github.io/breakout/#install/codex/update) · [Manual update and rollback](CHANGELOG.md#upgrade)
 
-**Manual install** **[Download the skill ZIP](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.2/breakout-v0.1.0-alpha.2-skill.zip)** · [Inspect the 5 files](skills/breakout/) · [SHA-256 checksums](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.2/SHA256SUMS.txt)
+**Manual install** · **[Download the skill ZIP](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-skill-20261226.zip)** · [Inspect the 5 files](skills/breakout/) · [SHA-256 checksums](https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-skill-20261226.sha256)
 
 Unzip the archive and place the `breakout` folder (or `skills/breakout` from a repo clone) into your client's **user-level path** (on Windows, `~` is `C:\Users\<you>`):
 
@@ -144,7 +142,7 @@ Compare keeping the plan, changing one key step and redesigning. Give an action,
 <details>
 <summary>Would a plain prompt do just as well? Benchmarks & limits</summary>
 
-[See the Alpha 02 handoff trials](tests/handoff.md). The figures below refer to **Alpha 01**.
+[See the handoff retest](tests/handoff.md) for the latest file update. The figures below are from the original preview.
 
 Often, yes. Across ten synthetic three-turn revision histories, a one-line prompt, the compact prompt, and the full skill each passed **10/10** structured first-pass handoffs (a fresh chat given the full transcript scored 9/10).
 

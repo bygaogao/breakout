@@ -65,7 +65,7 @@
       <div id="chapters" tabindex="-1">
         <section class="chapter" id="protocol" aria-labelledby="title-0" tabindex="-1">
           <header class="section-heading">
-            <p class="kicker">01 / THE PROTOCOL　·　ALPHA 02</p>
+            <p class="kicker">01 / THE PROTOCOL</p>
             <h2 id="title-0">One call. Three moves<span class="stop">.</span></h2>
             <p class="lead">Five revisions in, you may want a fresh approach. You still need every decision you made along the way.</p>
           </header>
@@ -83,18 +83,18 @@
         </section>
         <section class="chapter" id="install" aria-labelledby="title-1" tabindex="-1">
           <header class="section-heading">
-            <p class="kicker">02 / INSTALL　·　ALPHA 02</p>
+            <p class="kicker">02 / INSTALL</p>
             <h2 id="title-1">Install once. Ready everywhere<span class="stop">.</span></h2>
-            <p class="lead">Send the prompt to your agent to install Breakout for all your projects. Already have Alpha 01? Choose Upgrade.</p>
+            <p class="lead">Send the prompt to your agent to install Breakout for all your projects. Already installed? Choose Update.</p>
           </header>
           <div class="prompt" data-panel="setup">
-            <div class="prompt-heading"><div class="modes" role="group" aria-label="Choose setup" hidden><button type="button" data-mode="install" aria-pressed="true" aria-controls="install-text">Install</button><button type="button" data-mode="update" aria-pressed="false" aria-controls="update-text">Upgrade</button></div><button type="button" class="copy-btn" data-copy="install-text" aria-label="Copy selected prompt" hidden><svg class="glyph copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16h-.5A1.5 1.5 0 0 1 3 14.5V4.7C3 3.8 3.8 3 4.7 3h9.6c1 0 1.7.8 1.7 1.7V5"/></svg><svg class="glyph check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5.5 5.5L20 6"/></svg><span>Copy</span></button></div>
-              <p class="copy-text" id="install-text" data-label="Install">Install all five files in <code>skills/breakout</code> from <code>v0.1.0-alpha.2</code> at <code>https://github.com/bygaogao/breakout</code> in my personal skills directory. If you find an existing copy, stop and tell me. For Claude Code or OpenCode V2, add <code>disable-model-invocation: true</code> below <code>name: breakout</code> in the installed <code>SKILL.md</code>. Verify the path and how to invoke it.</p>
-              <p class="copy-text" id="update-text" data-label="Upgrade">Upgrade Breakout from Alpha 01 to <code>v0.1.0-alpha.2</code> at <code>https://github.com/bygaogao/breakout</code>. Check the active path and all five old files first. Stop on duplicates, links, unknown files or local edits. Back up outside discovery paths, replace in place and preserve manual invocation settings. Check the path and version. Restore the backup if verification fails.</p>
+            <div class="prompt-heading"><div class="modes" role="group" aria-label="Choose setup" hidden><button type="button" data-mode="install" aria-pressed="true" aria-controls="install-text">Install</button><button type="button" data-mode="update" aria-pressed="false" aria-controls="update-text">Update</button></div><button type="button" class="copy-btn" data-copy="install-text" aria-label="Copy selected prompt" hidden><svg class="glyph copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16h-.5A1.5 1.5 0 0 1 3 14.5V4.7C3 3.8 3.8 3 4.7 3h9.6c1 0 1.7.8 1.7 1.7V5"/></svg><svg class="glyph check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5.5 5.5L20 6"/></svg><span>Copy</span></button></div>
+              <p class="copy-text" id="install-text" data-label="Install">Install all five files in <code>skills/breakout</code> from the main branch of <code>https://github.com/bygaogao/breakout</code> in my personal skills directory. If you find an existing copy, stop and tell me. For Claude Code or OpenCode V2, add <code>disable-model-invocation: true</code> below <code>name: breakout</code> in the installed <code>SKILL.md</code>. Verify the path and how to invoke it.</p>
+              <p class="copy-text" id="update-text" data-label="Update">Compare my active Breakout files with <code>skills/breakout</code> on the main branch of <code>https://github.com/bygaogao/breakout</code>. Skip identical files. Stop on duplicates, links or local edits. Back up outside discovery paths, update in place and preserve manual invocation settings. Verify the source and all five files. Roll back if verification fails.</p>
           </div>
           <div class="files">
-            <a href="https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.2/breakout-v0.1.0-alpha.2-skill.zip"><svg class="glyph download" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Download skill ZIP (v0.1.0-alpha.2)</a>
-            <a href="https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.2/SHA256SUMS.txt">SHA-256 checksums <svg class="glyph out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a href="https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-skill-20261226.zip"><svg class="glyph download" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Download skill ZIP · Alpha 01</a>
+            <a href="https://github.com/bygaogao/breakout/releases/download/v0.1.0-alpha.1/breakout-skill-20261226.sha256">SHA-256 checksums <svg class="glyph out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
           </div>
           <div class="host-list">
             <div class="client-picker" role="group" aria-label="Choose a client" hidden>

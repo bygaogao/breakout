@@ -1,18 +1,18 @@
 # Can someone use the handoff without reading the chat?
 
-[English guide](../README.md) · [简体中文](#zh) · [Inputs and answers](evidence/handoff-5.json) · [Alpha 01 archive](results.md)
+[English guide](../README.md) · [简体中文](#zh) · [Inputs and answers](evidence/handoff-5.json) · [Original preview archive](results.md)
 
-**Alpha 02 recovered a missing loan period. It still left one rule open to interpretation.** All five title-only edits kept the rest of the answer byte for byte. We count explicit line breaks, not lines wrapped by the screen.
+**The updated skill recovered a missing loan period. It still left one rule open to interpretation.** All five title-only edits kept the rest of the answer byte for byte. We count explicit line breaks, not lines wrapped by the screen.
 
 | Same five tasks | First answer within limit | Handoff met the written rubric | Only title changed |
 | --- | ---: | ---: | ---: |
-| Alpha 01, rerun | 1/5 | 3/5 | 5/5 |
+| 16 Dec files, rerun | 1/5 | 3/5 | 5/5 |
 | Draft 1 | 2/5 | 4/5 | 5/5 |
 | Draft 2 | 3/5 | 3/5 | 5/5 |
 | Draft 3 | 2/5 | 4/5 | 5/5 |
-| **Alpha 02** | **5/5** | **4/5** | **5/5** |
+| **26 Dec files** | **5/5** | **4/5** | **5/5** |
 
-- **11 · Recorder checkout.** Alpha 01 and Draft 2 lost the 30-minute term. Alpha 02 included both the loan duration and the 9/3 split. The rubric required on-site numbered tickets. The final slip did not explicitly reserve two for people without phones. If that extra line must appear, score Alpha 02 **3/5**.
+- **11 · Recorder checkout.** The original skill and Draft 2 lost the 30-minute term. The update included both the loan duration and the 9/3 split. The rubric required on-site numbered tickets. The final slip did not explicitly reserve two for people without phones. If that extra line must appear, score the update **3/5**.
 - **12–14.** The new handoffs kept the wrong-selection comparison on identical first frames, the eight-minute print buffer, and the revised book limit and weather cutoff.
 - **15 · Collection.** All versions specified the route at 18:30 and the corrected four-digit code. None explicitly told a customer with multiple orders to bring one code **per order**. We marked all five responses down on that distinction.
 
@@ -30,9 +30,9 @@ We also ran the three [guide prompts](https://bygaogao.github.io/breakout/#summo
 
 [回到中文首页](../README.zh-CN.md) · [逐题原文和评分](evidence/handoff-5.json) · [首版历史数据](comparison.md)
 
-**新版补回了 30 分钟的借用时长，仍有一处适用范围没说透。** 上表依次统计首答符合字数、交接满足题面、只改标题的次数。首版复跑分别为 1、3、5 次，Alpha 02 为 5、4、5 次。每组五题。
+**更新后补回了 30 分钟的借用时长，仍有一处适用范围没说透。** 上表依次统计首答符合字数、交接满足题面、只改标题的次数。首版复跑分别为 1、3、5 次，更新后为 5、4、5 次。每组五题。
 
-- **第 11 题**　首版和中间的第二稿漏了借用时长。新版写明每支借 30 分钟、每轮预约 9 支、现场 3 支凭编号纸票领。按事先写下的交接标准通过。若再要求明写「至少 2 支留给无手机者」，新版还要扣一题，按这个更严的标准是 **3/5**。
+- **第 11 题**　首版和中间的第二稿漏了借用时长。更新后写明每支借 30 分钟、每轮预约 9 支、现场 3 支凭编号纸票领。按事先写下的交接标准通过。若再要求明写「至少 2 支留给无手机者」，更新后还要扣一题，按这个更严的标准是 **3/5**。
 - **第 12–14 题**　保留了在同名同首帧素材上对比误选这一验收方法、版画课最后 8 分钟的缓冲，以及换书活动改过的上限与天气公告时间。
 - **第 15 题**　五版都守住了 18:30 的换门时点和四位码，但没有明写多笔订单需要逐单带码。按严格标准都扣这一题。
 

@@ -1,6 +1,6 @@
 # How much does Breakout add?
 
-**Alpha 01 archive.** These scores belong to the first release. [Read the Alpha 02 handoff trials](handoff.md).
+**Alpha 01 archive.** These scores belong to the first release. [Read the follow-up handoff trials](handoff.md).
 
 [English guide](../README.md)　·　[中文对照结果](comparison.md)　·　[中文客户端记录](hosts.md)
 
@@ -55,7 +55,7 @@ The [shorter Chinese starter used in the experiment](comparison.md#quick-check) 
 
 ## Client checks
 
-**Alpha 02 update.** On Windows with Codex CLI 0.180.0-alpha.5.1, enabled project entries went 0 → 1 → 1 → 1 → 0 across installation, upgrade, rollback and removal with a separate personal copy present. Each installed version matched its five source files, expected path, prompt and icon metadata. [Test procedure in Chinese](hosts.md). The table below records the earlier Alpha 01 checks.
+**Alpha 01 file update · 26 December 2026.** On Windows with Codex CLI 0.180.0-alpha.5.1, enabled project entries went 0 → 1 → 1 → 1 → 0 across installation, upgrade, rollback and removal with a separate personal copy present. Each installed version matched its five source files, expected path, prompt and icon metadata. [Test procedure in Chinese](hosts.md). The table below records the earlier Alpha 01 checks.
 
 | Environment | Observed | Still open |
 | --- | --- | --- |

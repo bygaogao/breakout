@@ -7,8 +7,11 @@ from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "breakout"
-VERSION = "v0.1.0-alpha.2"
-ZIP_NAME = f"breakout-{VERSION}-skill.zip"
+VERSION = "v0.1.0-alpha.1"
+# Date maintenance builds so the original Alpha 01 downloads stay intact.
+BUILD = "breakout-skill-20261226"
+ZIP_NAME = BUILD + ".zip"
+CHECKSUM_NAME = BUILD + ".sha256"
 FILES = ("SKILL.md", "agents/openai.yaml", "assets/icon.svg",
          "references/external-review.md", "references/independent-review.md")
 
@@ -40,7 +43,7 @@ def main():
     dest.mkdir(parents=True, exist_ok=True)
     with (dest / ZIP_NAME).open("xb") as out:
         out.write(data)
-    with (dest / "SHA256SUMS.txt").open("xb") as out:
+    with (dest / CHECKSUM_NAME).open("xb") as out:
         out.write(f"{digest}  {ZIP_NAME}\n".encode("ascii"))
     print(f"{digest}  {ZIP_NAME} ({len(data)} bytes)")
 

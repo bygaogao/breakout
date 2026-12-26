@@ -15,7 +15,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))  # Keep python -I -B tests/check.py usable.
-from package_skill import VERSION, ZIP_NAME, build
+from package_skill import CHECKSUM_NAME, VERSION, ZIP_NAME, build
 
 SKILL = ROOT / "skills" / "breakout"
 RELEASE = f"https://github.com/bygaogao/breakout/releases/download/{VERSION}/"
@@ -128,10 +128,10 @@ def check_handoffs():
         require(all(c[k] == original[k] for k in ("history", "choice", "must", "edit", "from", "to"))
                 and c["ask"] == old["quick_check"]["message"], "Altered replay input")
     hashes = data["skill_sha256"]
-    require(hashes["alpha1"] == ALPHA1_SKILL, "Handoff baseline")
-    require(hashes["alpha2"] == content_hash(read(SKILL / "SKILL.md")), "Alpha 02 trial revision")
-    for arm, passed, limited in (("alpha1", 3, 1), ("draft1", 4, 2),
-                                 ("draft2", 3, 3), ("draft3", 4, 2), ("alpha2", 4, 5)):
+    require(hashes["initial"] == ALPHA1_SKILL, "Handoff baseline")
+    require(hashes["updated"] == content_hash(read(SKILL / "SKILL.md")), "Current handoff trial revision")
+    for arm, passed, limited in (("initial", 3, 1), ("draft1", 4, 2),
+                                 ("draft2", 3, 3), ("draft3", 4, 2), ("updated", 4, 5)):
         kept, within = 0, 0
         for c in cases:
             r = c["trials"][arm]
@@ -441,7 +441,7 @@ def check_demo():
                           ("only", "only-text", "false"), ("compare", "starter-text", "true"),
                           ("handoff", "handoff-text", "false")], f"{lang}: prompt modes")
         require(all(target in page.ids for _, target, _ in modes), f"{lang}: mode target")
-        require(VERSION in element_text(doc, "p", "update-text") and "#install/codex/update" in md,
+        require("skills/breakout" in element_text(doc, "p", "update-text") and "#install/codex/update" in md,
                 f"{lang}: upgrade")
         require(f"```text\n{element_text(doc, 'pre', 'compact-text')}\n```" in md,
                 f"{lang}: compact copy differs from README")
@@ -462,7 +462,7 @@ def check_demo():
                 target = element_text(doc, "code", f"{scope}-{i}")
                 require(target == f"{prefix}/skills/breakout/SKILL.md" and target in md,
                         f"{lang}: {scope} path {i}")
-        for file in (ZIP_NAME, "SHA256SUMS.txt"):
+        for file in (ZIP_NAME, CHECKSUM_NAME):
             url = RELEASE + file
             require(page.select("a", href=url), f"{lang}: {file}")
         release = md.split('name="final-release"')[-1]
@@ -530,7 +530,7 @@ def check():
         form = "02-report-zh.yml" if lang == "zh" else "01-report.yml"
         require(f"issues/new?template={form}" in md and (ROOT / ".github" / "ISSUE_TEMPLATE" / form).is_file(),
                 f"{lang}: feedback form")
-        for download in (ZIP_NAME, "SHA256SUMS.txt"):
+        for download in (ZIP_NAME, CHECKSUM_NAME):
             require(f"{RELEASE}{download})" in md, f"{lang}: {download}")
         blocks = re.findall(r"```text\n(.*?)\n```", md, re.S)
         require(len(blocks) == 1, f"{lang}: expected one copy block")

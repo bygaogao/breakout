@@ -24,7 +24,7 @@ body:
     id: client
     attributes:
       label: 使用的工具和版本
-      placeholder: "例如，Windows 桌面版 Codex，破局 Alpha 02"
+      placeholder: "例如，Windows 桌面版 Codex，破局 Alpha 01"
   - type: textarea
     id: case
     attributes:
